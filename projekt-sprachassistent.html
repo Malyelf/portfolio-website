@@ -53,6 +53,8 @@
         </ul>
         <p>Aufgaben, die über die festen Fernseher-Werkzeuge hinausgehen (etwa Menüs, Titel wählen oder Texteingabe), gehen als Auftrag an einen „Kopf“: einen zweiten, stärkeren KI-Agenten. Zuerst wird Claude Code angesprochen; steht dieser Weg nicht zur Verfügung, übernimmt Codex.</p>
         <p>Über den Kopf kann der Assistent auch bei der Untersuchung des Heimnetzes helfen, zum Beispiel Zustände und Fehler von Geräten und Diensten abfragen und erklären. Dafür gilt eine feste Regel: Diagnose geschieht direkt, Änderungen an Netz und Servern erst nach einer kurzen gesprochenen Bestätigung.</p>
+        <h3>Ein- und Ausschalten am Fernseher</h3>
+        <p>Auf dem Fernseher liegt eine kleine eigene App. Sie zeigt, ob der Assistent aus ist, startet oder läuft, und hat eine einzige Schaltfläche: „Starten“ oder „Beenden“. Nach dem Starten schließt sie sich von selbst, damit sie das Fernsehbild nicht verdeckt. So lässt sich der Assistent mit der Fernbedienung ein- und ausschalten, ohne dass ein Rechner nötig ist.</p>
         <p>Zum Gesamtprojekt gehört außerdem ein Web-Dashboard als Fernbedienung für Mac und Android, mit Tasten, Eingängen, einer App-Suche mit 20 gemeldeten Apps und einer Seite „Bild &amp; Kino“ mit Live-Bildwerten.</p>
       </section>
 
@@ -116,6 +118,7 @@
           <li><strong>Rückfrage vor heiklen Eingriffen.</strong> Aufträge an den Kopf starten sofort, außer bei einer geschützten Maßnahme (Kosten, E-Mail-Versand, Löschen, Installieren, Änderungen an Netzwerk und Servern, Konten und Rechte). Dann spricht der Assistent die Maßnahme aus, und es gilt erst ein gesprochenes oder getipptes Ja, das nur nach einer neuen Äußerung und einer eindeutigen Mitschrift akzeptiert wird.</li>
           <li><strong>Eingeschränkter Kopf.</strong> Claude Code läuft in einem Modus, der alles verweigert, was eine Rückfrage bräuchte. Dazu kommen eine Liste verbotener Optionen, Schreibrechte nur im Projektordner, eine Sperre für Verzeichnisse mit Zugangsdaten und eine Shell nur in einer Sandbox oder über eine feste Positivliste von Befehlsanfängen. Ehrliche Grenze: Ein Skript aus der Direktliste läuft unbeschränkt; die Direktliste ist die eigentliche Vertrauensgrenze.</li>
           <li><strong>Geschützte Regeln.</strong> Die Verhaltensregeln und die Konfiguration des Assistenten sind Dateien, die der Assistent selbst nicht ändern kann. Regeln lassen sich also nicht per Sprache umschreiben.</li>
+          <li><strong>Schalter mit nur drei Befehlen.</strong> Die App am Fernseher spricht mit einem kleinen Schalterdienst im Container. Er kennt genau drei Befehle (Zustand abfragen, starten, beenden), nimmt Anfragen nur vom Fernseher und nur mit einem geheimen Schlüssel an und kann nichts anderes als den Assistenten starten und beenden.</li>
           <li><strong>Zugangsdaten</strong> liegen in einer Datei mit eng gesetzten Rechten. Der Client verweigert den Start bei falschen Rechten und gibt den Schlüssel nie aus.</li>
           <li><strong>Diagnoseprotokoll ohne Gesprächsinhalt.</strong> Ein zusätzliches Gesprächsprotokoll für die Fehlersuche ist lokal und abschaltbar.</li>
         </ul>
@@ -137,6 +140,7 @@
         <h3>Läuft und ist belegt</h3>
         <ul>
           <li>Fernbedienungs-Dashboard in Home Assistant.</li>
+          <li>Ein- und Ausschalten des Assistenten über die App am Fernseher.</li>
           <li>Echte Fernseher-Befehle über Home Assistant: Aus und Ein, Lautstärke, Apps, Eingänge.</li>
           <li>Im Container: Mikrofon und Ausgabe über das Bluetooth-Headset; ein gesprochenes „Stimme aus“ beendet die Sitzung.</li>
           <li>Gemini-Live-Sitzung stumm gegen den echten Dienst getestet, einschließlich Google-Suche, Werkzeugaufrufen und Wiederaufnahme.</li>
