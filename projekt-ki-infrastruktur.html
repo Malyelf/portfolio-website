@@ -7,12 +7,13 @@
   <meta name="description" content="Referenzprojekt von Martin Kempa: Infrastruktur, in der KI-Agenten Aufträge planen, ausführen und prüfen lassen.">
   <link rel="icon" href="bilder/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/stil.css">
+  <script src="js/seite.js" defer></script>
 </head>
 <body>
   <a class="sprunglink" href="#inhalt">Zum Inhalt springen</a>
   <header class="kopf">
     <div class="rahmen kopf-innen">
-      <a class="marke" href="index.html">Martin Kempa</a>
+      <a class="marke" href="index.html"><span class="punkt" aria-hidden="true"></span>Martin Kempa</a>
       <nav aria-label="Hauptnavigation">
         <ul>
           <li><a href="index.html">Start</a></li>
@@ -25,48 +26,207 @@
   </header>
   <main id="inhalt" tabindex="-1">
     <div class="rahmen">
-      <p class="zurueck"><a href="projekte.html">Zurück zur Projektübersicht</a></p>
-
-      <h1>KI-Agenten-Infrastruktur (Referenzprojekt)</h1>
-      <p>Eine selbst gebaute Infrastruktur, in der KI-Agenten Aufträge planen, ausführen und prüfen lassen.</p>
-
-      <section aria-labelledby="arbeitsweise">
-        <h2 id="arbeitsweise">Arbeitsweise</h2>
-        <blockquote class="leitsatz">
-          <p>Die KI arbeitet selbstständig bis zu festgelegten Freigabepunkten. Veröffentlichung, Kosten und Eingriffe in Systeme gibt der Mensch frei.</p>
-        </blockquote>
-        <p><strong>Offen gesagt:</strong> Ziel und Architektur stammen vom Inhaber, die Umsetzung ist KI-gestützt.</p>
-      </section>
-
-      <section aria-labelledby="ablauf">
-        <h2 id="ablauf">Ablaufkette</h2>
-        <p>Vereinfachte eigene Darstellung der Bausteine, ohne Adressen und Hostnamen.</p>
-        <ol class="kette">
-          <li><span class="kette-titel">Auftrag</span> <span class="kette-text">an die KI-Agenten</span></li>
-          <li><span class="kette-titel">Kostenwächter</span> <span class="kette-text">Prüfung vor jedem Start</span></li>
-          <li><span class="kette-titel">Planen und Ausführen</span> <span class="kette-text">durch KI-Agenten</span></li>
-          <li><span class="kette-titel">Prüfumgebung</span> <span class="kette-text">Container mit headless-Browser</span></li>
-          <li><span class="kette-titel">Zweitprüfung</span> <span class="kette-text">zweiter, unabhängiger Agent</span></li>
-          <li><span class="kette-titel">Register</span> <span class="kette-text">Schritte, Abnahmen und Belege je Auftrag</span></li>
-          <li class="kette-mensch"><span class="kette-titel">Freigabepunkt</span> <span class="kette-text">Der Mensch gibt frei</span></li>
-        </ol>
-      </section>
-
-      <section aria-labelledby="belege">
-        <h2 id="belege">Messbare Belege</h2>
-        <ul class="belege">
-          <li><strong>31,7 GB</strong> Bitgenaue Wiederherstellung einer Raspberry-Pi-Systemkarte, Gleichheit per SHA-256 nachgewiesen.</li>
-          <li><strong>Über 350</strong> automatisierte Tests für die Sicherungs- und Steuerwerkzeuge.</li>
-          <li><strong>0 EUR</strong> Zusatzkosten im Betrieb (bestehende Abos, kostenlose Modelle, Kostenwächter vor jedem Start).</li>
-          <li><strong>Unabhängige Zweitprüfung</strong> Jede Änderung prüft ein zweiter, unabhängiger Agent.</li>
-          <li><strong>Prüfumgebung und Register</strong> Prüfumgebung im Container mit headless-Browser, Register mit Schritten, Abnahmen und Belegen je Auftrag.</li>
+      <div class="seitenkopf">
+        <p class="zurueck"><a href="projekte.html">Zurück zur Projektübersicht</a></p>
+        <p class="vorzeile">Fallstudie</p>
+        <h1>KI-Agenten-Infrastruktur (Referenzprojekt)</h1>
+        <p class="lead">Eine selbst gebaute Infrastruktur, in der KI-Agenten Aufträge planen, ausführen und prüfen lassen.</p>
+        <dl class="kurzfassung">
+          <div><dt>Aufgabe</dt><dd>KI-Agenten sollen Aufträge planen, ausführen und prüfen lassen.</dd></div>
+          <div><dt>Lösung</dt><dd>Kostenwächter vor jedem Start, Prüfumgebung im Container mit headless-Browser, unabhängige Zweitprüfung und ein Register mit Schritten, Abnahmen und Belegen je Auftrag.</dd></div>
+          <div><dt>Ergebnis</dt><dd>Bitgenaue Wiederherstellung einer Raspberry-Pi-Systemkarte nachgewiesen, über 350 automatisierte Tests, 0 EUR Zusatzkosten im Betrieb.</dd></div>
+        </dl>
+      </div>
+        <ul class="zahlenband" aria-label="Kennzahlen">
+          <li><b>31,7 GB</b> <span>bitgenau wiederhergestellt, Gleichheit per SHA-256 nachgewiesen</span></li>
+          <li><b>&gt; 350</b> <span>automatisierte Tests für die Sicherungs- und Steuerwerkzeuge</span></li>
+          <li><b>0 EUR</b> <span>Zusatzkosten im Betrieb</span></li>
         </ul>
-      </section>
 
-      <section aria-labelledby="weiteres">
-        <h2 id="weiteres">Weiteres Projekt</h2>
-        <p><a href="projekt-sprachassistent.html">Sprachassistent mit Fernseher-Bedienung</a>: ein privates Projekt im eigenen Heimnetz, zu Hause im Einsatz. Der Assistent hört auf Deutsch zu, antwortet und bedient einen LG-Fernseher mit webOS.</p>
-      </section>
+      <div class="fall">
+        <aside class="verzeichnis">
+          <nav class="verzeichnis-innen" aria-label="Inhalt dieser Seite">
+            <p class="etikett">Auf dieser Seite</p>
+            <ol>
+              <li><a href="#arbeitsweise">Arbeitsweise</a></li>
+              <li><a href="#architektur">Architektur</a></li>
+              <li><a href="#atlas">Atlas</a></li>
+              <li><a href="#ablauf">Ablaufkette</a></li>
+              <li><a href="#belege">Messbare Belege</a></li>
+              <li><a href="#weiteres">Weiteres Projekt</a></li>
+            </ol>
+          </nav>
+        </aside>
+        <div class="lesespalte">
+          <section aria-labelledby="arbeitsweise">
+            <h2 id="arbeitsweise">Arbeitsweise</h2>
+            <blockquote class="leitsatz">
+              <p>Die KI arbeitet selbstständig bis zu festgelegten Freigabepunkten. Veröffentlichung, Kosten und Eingriffe in Systeme gibt der Mensch frei.</p>
+            </blockquote>
+            <p><strong>Offen gesagt:</strong> Ziel und Architektur stammen vom Inhaber, die Umsetzung ist KI-gestützt.</p>
+          </section>
+              <section aria-labelledby="architektur">
+            <h2 id="architektur">Architektur</h2>
+            <p>Die Grafik zeigt die zwölf Bausteine der Infrastruktur in sechs Gruppen und die Verbindungen zwischen ihnen, jeweils mit Status. In der Mitte der oberen Reihe steht der Orchestrator Fable 5.2: Er übernimmt Auftrag und vorhandene Ergebnisse, gibt Arbeit an weitere Agenten ab und prüft, was zurückkommt. Darunter folgen Browserprüfung, Build und Freigabe, ganz unten das isolierte Staging mit Sicherung und Wiederherstellung.</p>
+            <p class="stand"><strong>Stand 06.12.2026:</strong> 11 Bausteine „Fertig“, 1 „Geplant“. Zwei Verbindungen stehen auf „Teilweise umgesetzt“ („Tests in Sandbox · Korrektur“ und „Rückmeldung an Fable“), alle übrigen auf „Fertig“.</p>
+            <div class="grafikrahmen" role="region" aria-label="Architektur-Grafik, bei schmalem Bildschirm seitlich verschiebbar" tabindex="0">
+            <svg class="arch" viewBox="0 0 1050 722" role="img" aria-labelledby="arch-titel arch-beschr">
+            <title id="arch-titel">KI-Agenten-Infrastruktur: Ist und offene Integrationen</title>
+            <desc id="arch-beschr">Zwölf Bausteine in sechs Gruppen und sechzehn Verbindungen, jeweils mit Status. Elf Bausteine sind fertig, einer ist geplant. Vierzehn Verbindungen sind fertig, zwei teilweise umgesetzt. Alle Bausteine und Verbindungen stehen als Text unter der Grafik.</desc>
+            <defs>
+            <marker id="pfeil-fertig" class="pfeil-fertig" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker>
+            <marker id="pfeil-teil" class="pfeil-teil" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker>
+            </defs>
+            <path class="kante kante-fertig" data-von="herdr" data-nach="fable" data-text="Sitzungskontext" data-status="Fertig" d="M270,66 L398,66" marker-end="url(#pfeil-fertig)"/>
+            <path class="kante kante-fertig" data-von="fable" data-nach="subagents" data-text="Delegation / High-Auswahl" data-status="Fertig" d="M440,108 C440,150 145,170 145,212" marker-end="url(#pfeil-fertig)"/>
+            <path class="kante kante-fertig" data-von="fable" data-nach="opencode" data-text="Auftrag / Ergebnisprüfung" data-status="Fertig" d="M480,108 L480,212" marker-end="url(#pfeil-fertig)"/>
+            <path class="kante kante-fertig" data-von="fable" data-nach="astra" data-text="Fachfrage / API-Rückgabe" data-status="Fertig" d="M650,66 L778,66" marker-end="url(#pfeil-fertig)"/>
+            <path class="kante kante-fertig" data-von="opencode" data-nach="routing" data-text="Kostenlose Modellroute" data-status="Fertig" d="M650,256 L778,256" marker-end="url(#pfeil-fertig)"/>
+            <path class="kante kante-fertig" data-von="opencode" data-nach="workbench" data-text="Entwicklung / Tests" data-status="Fertig" d="M525,298 L525,412" marker-end="url(#pfeil-fertig)"/>
+            <path class="kante kante-fertig" data-von="subagents" data-nach="harness" data-text="Browserprüfung" data-status="Fertig" d="M145,298 L145,412" marker-end="url(#pfeil-fertig)"/>
+            <path class="kante kante-fertig" data-von="harness" data-nach="workbench" data-text="Lokale Browserbelege" data-status="Fertig" d="M270,456 L398,456" marker-end="url(#pfeil-fertig)"/>
+            <path class="kante kante-fertig" data-von="workbench" data-nach="security" data-text="Build / Qualität" data-status="Fertig" d="M650,456 L778,456" marker-end="url(#pfeil-fertig)"/>
+            <path class="kante kante-fertig" data-von="routing" data-nach="security" data-text="Security-Rollen verfügbar?" data-status="Fertig" d="M905,298 L905,412" marker-end="url(#pfeil-fertig)"/>
+            <path class="kante kante-fertig" data-von="security" data-nach="proxmox" data-text="Zielgebundene Releasefreigabe" data-status="Fertig" d="M905,498 C905,545 580,565 580,612" marker-end="url(#pfeil-fertig)"/>
+            <path class="kante kante-fertig" data-von="proxmox" data-nach="pbs" data-text="Backup / Zielrestore" data-status="Fertig" d="M650,656 L778,656" marker-end="url(#pfeil-fertig)"/>
+            <path class="kante kante-fertig" data-von="workbench" data-nach="proxmox" data-text="Remoteexecutor / x86_64" data-status="Fertig" d="M495,498 L495,612" marker-end="url(#pfeil-fertig)"/>
+            <path class="kante kante-fertig" data-von="fable" data-nach="routing" data-text="Geprüfte Gratisdelegation" data-status="Fertig" d="M640,108 C640,150 905,170 905,212" marker-end="url(#pfeil-fertig)"/>
+            <path class="kante kante-teil" data-von="opencode" data-nach="fable" data-text="Tests in Sandbox · Korrektur" data-status="Teilweise umgesetzt" d="M605,214 L605,110" marker-end="url(#pfeil-teil)"/>
+            <path class="kante kante-teil" data-von="harness" data-nach="fable" data-text="Rückmeldung an Fable" data-status="Teilweise umgesetzt" d="M210,414 C210,370 335,380 335,335 L335,200 C335,150 415,165 415,110" marker-end="url(#pfeil-teil)"/>
+            <text class="kb kb-fertig" x="335" y="55">Sitzungskontext</text>
+            <text class="kb kb-fertig" x="213" y="147">Delegation / High-Auswahl</text>
+            <text class="kb kb-fertig" x="480" y="157">Auftrag /</text>
+            <text class="kb kb-fertig" x="480" y="173">Ergebnisprüfung</text>
+            <text class="kb kb-fertig" x="715" y="39">Fachfrage /</text>
+            <text class="kb kb-fertig" x="715" y="55">API-Rückgabe</text>
+            <text class="kb kb-fertig" x="715" y="229">Kostenlose</text>
+            <text class="kb kb-fertig" x="715" y="245">Modellroute</text>
+            <text class="kb kb-fertig" x="525" y="360">Entwicklung / Tests</text>
+            <text class="kb kb-fertig" x="145" y="360">Browserprüfung</text>
+            <text class="kb kb-fertig" x="335" y="429">Lokale</text>
+            <text class="kb kb-fertig" x="335" y="445">Browserbelege</text>
+            <text class="kb kb-fertig" x="715" y="445">Build / Qualität</text>
+            <text class="kb kb-fertig" x="905" y="360">Security-Rollen verfügbar?</text>
+            <text class="kb kb-fertig" x="792" y="587">Zielgebundene Releasefreigabe</text>
+            <text class="kb kb-fertig" x="715" y="629">Backup /</text>
+            <text class="kb kb-fertig" x="715" y="645">Zielrestore</text>
+            <text class="kb kb-fertig" x="495" y="560">Remoteexecutor / x86_64</text>
+            <text class="kb kb-fertig" x="838" y="147">Geprüfte Gratisdelegation</text>
+            <text class="kb kb-teil" x="605" y="157">Tests in Sandbox ·</text>
+            <text class="kb kb-teil" x="605" y="173">Korrektur</text>
+            <text class="kb kb-teil" x="335" y="252">Rückmeldung</text>
+            <text class="kb kb-teil" x="335" y="268">an Fable</text>
+            <g class="knoten knoten-fertig" data-baustein="herdr" data-gruppe="Agenten" data-name="Herdr · Sitzungen" data-status="Fertig" transform="translate(20,24)"><rect class="flaeche" width="250" height="84" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="58" rx="2"/><text class="gruppe" x="18" y="25">Agenten</text><text class="name" x="18" y="48">Herdr · Sitzungen</text><circle class="lampe" cx="22" cy="65" r="4"/><text class="status" x="33" y="70">Fertig</text></g>
+            <g class="knoten knoten-fertig" data-baustein="fable" data-gruppe="Agenten" data-name="Fable 5.2 · Orchestrator" data-status="Fertig" transform="translate(400,24)"><rect class="flaeche" width="250" height="84" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="58" rx="2"/><text class="gruppe" x="18" y="25">Agenten</text><text class="name" x="18" y="48">Fable 5.2 · Orchestrator</text><circle class="lampe" cx="22" cy="65" r="4"/><text class="status" x="33" y="70">Fertig</text></g>
+            <g class="knoten knoten-fertig" data-baustein="astra" data-gruppe="Agenten" data-name="Astra 6.2 · Spezialist" data-status="Fertig" transform="translate(780,24)"><rect class="flaeche" width="250" height="84" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="58" rx="2"/><text class="gruppe" x="18" y="25">Agenten</text><text class="name" x="18" y="48">Astra 6.2 · Spezialist</text><circle class="lampe" cx="22" cy="65" r="4"/><text class="status" x="33" y="70">Fertig</text></g>
+            <g class="knoten knoten-fertig" data-baustein="subagents" data-gruppe="Agenten" data-name="Native Codex-Subagenten" data-status="Fertig" transform="translate(20,214)"><rect class="flaeche" width="250" height="84" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="58" rx="2"/><text class="gruppe" x="18" y="25">Agenten</text><text class="name" x="18" y="48">Native Codex-Subagenten</text><circle class="lampe" cx="22" cy="65" r="4"/><text class="status" x="33" y="70">Fertig</text></g>
+            <g class="knoten knoten-fertig" data-baustein="opencode" data-gruppe="Agenten" data-name="OpenCode · Rollen" data-status="Fertig" transform="translate(400,214)"><rect class="flaeche" width="250" height="84" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="58" rx="2"/><text class="gruppe" x="18" y="25">Agenten</text><text class="name" x="18" y="48">OpenCode · Rollen</text><circle class="lampe" cx="22" cy="65" r="4"/><text class="status" x="33" y="70">Fertig</text></g>
+            <g class="knoten knoten-fertig" data-baustein="routing" data-gruppe="Routing" data-name="FreeLLMAPI / OpenRouter" data-status="Fertig" transform="translate(780,214)"><rect class="flaeche" width="250" height="84" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="58" rx="2"/><text class="gruppe" x="18" y="25">Routing</text><text class="name" x="18" y="48">FreeLLMAPI / OpenRouter</text><circle class="lampe" cx="22" cy="65" r="4"/><text class="status" x="33" y="70">Fertig</text></g>
+            <g class="knoten knoten-fertig" data-baustein="harness" data-gruppe="Browser" data-name="BrowserHarness / Chrome" data-status="Fertig" transform="translate(20,414)"><rect class="flaeche" width="250" height="84" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="58" rx="2"/><text class="gruppe" x="18" y="25">Browser</text><text class="name" x="18" y="48">BrowserHarness / Chrome</text><circle class="lampe" cx="22" cy="65" r="4"/><text class="status" x="33" y="70">Fertig</text></g>
+            <g class="knoten knoten-fertig" data-baustein="workbench" data-gruppe="Browser" data-name="Webwerkbank / Container" data-status="Fertig" transform="translate(400,414)"><rect class="flaeche" width="250" height="84" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="58" rx="2"/><text class="gruppe" x="18" y="25">Browser</text><text class="name" x="18" y="48">Webwerkbank / Container</text><circle class="lampe" cx="22" cy="65" r="4"/><text class="status" x="33" y="70">Fertig</text></g>
+            <g class="knoten knoten-fertig" data-baustein="security" data-gruppe="Security" data-name="Blue Team / Releasegates" data-status="Fertig" transform="translate(780,414)"><rect class="flaeche" width="250" height="84" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="58" rx="2"/><text class="gruppe" x="18" y="25">Security</text><text class="name" x="18" y="48">Blue Team / Releasegates</text><circle class="lampe" cx="22" cy="65" r="4"/><text class="status" x="33" y="70">Fertig</text></g>
+            <g class="knoten knoten-geplant" data-baustein="future" data-gruppe="Geplant · ohne Umsetzungsauftrag" data-name="Dedizierte Hardware / Cloud" data-status="Geplant" transform="translate(20,614)"><rect class="flaeche" width="250" height="84" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="58" rx="2"/><text class="gruppe" x="18" y="25">Geplant · ohne Umsetzungsauftrag</text><text class="name" x="18" y="48">Dedizierte Hardware / Cloud</text><circle class="lampe" cx="22" cy="65" r="4"/><text class="status" x="33" y="70">Geplant</text></g>
+            <g class="knoten knoten-fertig" data-baustein="proxmox" data-gruppe="Proxmox" data-name="Proxmox · isoliertes Staging" data-status="Fertig" transform="translate(400,614)"><rect class="flaeche" width="250" height="84" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="58" rx="2"/><text class="gruppe" x="18" y="25">Proxmox</text><text class="name" x="18" y="48">Proxmox · isoliertes Staging</text><circle class="lampe" cx="22" cy="65" r="4"/><text class="status" x="33" y="70">Fertig</text></g>
+            <g class="knoten knoten-fertig" data-baustein="pbs" data-gruppe="Proxmox" data-name="PBS / Zielrestore" data-status="Fertig" transform="translate(780,614)"><rect class="flaeche" width="250" height="84" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="58" rx="2"/><text class="gruppe" x="18" y="25">Proxmox</text><text class="name" x="18" y="48">PBS / Zielrestore</text><circle class="lampe" cx="22" cy="65" r="4"/><text class="status" x="33" y="70">Fertig</text></g>
+            </svg>
+            </div>
+            <p class="schiebehinweis"><span aria-hidden="true">↔</span> Die Grafik lässt sich seitlich verschieben.</p>
+            <ul class="legende" aria-label="Legende der Statusfarben">
+            <li><span class="probe probe-fertig" aria-hidden="true"></span>Fertig (im benannten Umfang), Linie durchgezogen</li>
+            <li><span class="probe probe-teil" aria-hidden="true"></span>Teilweise umgesetzt, Linie gestrichelt</li>
+            <li><span class="probe probe-geplant" aria-hidden="true"></span>Geplant, Rahmen gestrichelt</li>
+            </ul>
+            <details class="textfassung" open>
+            <summary>Bausteine mit Status als Text (12)</summary>
+            <ul class="statusliste">
+            <li><span class="sl-name">Herdr · Sitzungen</span> <span class="sl-gruppe">Gruppe: Agenten</span> <span class="sl-status sl-fertig">Fertig</span></li>
+            <li><span class="sl-name">Fable 5.2 · Orchestrator</span> <span class="sl-gruppe">Gruppe: Agenten</span> <span class="sl-status sl-fertig">Fertig</span></li>
+            <li><span class="sl-name">Astra 6.2 · Spezialist</span> <span class="sl-gruppe">Gruppe: Agenten</span> <span class="sl-status sl-fertig">Fertig</span></li>
+            <li><span class="sl-name">Native Codex-Subagenten</span> <span class="sl-gruppe">Gruppe: Agenten</span> <span class="sl-status sl-fertig">Fertig</span></li>
+            <li><span class="sl-name">OpenCode · Rollen</span> <span class="sl-gruppe">Gruppe: Agenten</span> <span class="sl-status sl-fertig">Fertig</span></li>
+            <li><span class="sl-name">FreeLLMAPI / OpenRouter</span> <span class="sl-gruppe">Gruppe: Routing</span> <span class="sl-status sl-fertig">Fertig</span></li>
+            <li><span class="sl-name">BrowserHarness / Chrome</span> <span class="sl-gruppe">Gruppe: Browser</span> <span class="sl-status sl-fertig">Fertig</span></li>
+            <li><span class="sl-name">Webwerkbank / Container</span> <span class="sl-gruppe">Gruppe: Browser</span> <span class="sl-status sl-fertig">Fertig</span></li>
+            <li><span class="sl-name">Blue Team / Releasegates</span> <span class="sl-gruppe">Gruppe: Security</span> <span class="sl-status sl-fertig">Fertig</span></li>
+            <li><span class="sl-name">Dedizierte Hardware / Cloud</span> <span class="sl-gruppe">Gruppe: Geplant · ohne Umsetzungsauftrag</span> <span class="sl-status sl-geplant">Geplant</span></li>
+            <li><span class="sl-name">Proxmox · isoliertes Staging</span> <span class="sl-gruppe">Gruppe: Proxmox</span> <span class="sl-status sl-fertig">Fertig</span></li>
+            <li><span class="sl-name">PBS / Zielrestore</span> <span class="sl-gruppe">Gruppe: Proxmox</span> <span class="sl-status sl-fertig">Fertig</span></li>
+            </ul>
+            </details>
+            <details class="textfassung" open>
+            <summary>Verbindungen mit Status als Text (16)</summary>
+            <ul class="statusliste">
+            <li><span class="sl-name">Herdr · Sitzungen → Fable 5.2 · Orchestrator</span> <span class="sl-gruppe">Sitzungskontext</span> <span class="sl-status sl-fertig">Fertig</span></li>
+            <li><span class="sl-name">Fable 5.2 · Orchestrator → Native Codex-Subagenten</span> <span class="sl-gruppe">Delegation / High-Auswahl</span> <span class="sl-status sl-fertig">Fertig</span></li>
+            <li><span class="sl-name">Fable 5.2 · Orchestrator → OpenCode · Rollen</span> <span class="sl-gruppe">Auftrag / Ergebnisprüfung</span> <span class="sl-status sl-fertig">Fertig</span></li>
+            <li><span class="sl-name">Fable 5.2 · Orchestrator → Astra 6.2 · Spezialist</span> <span class="sl-gruppe">Fachfrage / API-Rückgabe</span> <span class="sl-status sl-fertig">Fertig</span></li>
+            <li><span class="sl-name">OpenCode · Rollen → FreeLLMAPI / OpenRouter</span> <span class="sl-gruppe">Kostenlose Modellroute</span> <span class="sl-status sl-fertig">Fertig</span></li>
+            <li><span class="sl-name">OpenCode · Rollen → Webwerkbank / Container</span> <span class="sl-gruppe">Entwicklung / Tests</span> <span class="sl-status sl-fertig">Fertig</span></li>
+            <li><span class="sl-name">Native Codex-Subagenten → BrowserHarness / Chrome</span> <span class="sl-gruppe">Browserprüfung</span> <span class="sl-status sl-fertig">Fertig</span></li>
+            <li><span class="sl-name">BrowserHarness / Chrome → Webwerkbank / Container</span> <span class="sl-gruppe">Lokale Browserbelege</span> <span class="sl-status sl-fertig">Fertig</span></li>
+            <li><span class="sl-name">Webwerkbank / Container → Blue Team / Releasegates</span> <span class="sl-gruppe">Build / Qualität</span> <span class="sl-status sl-fertig">Fertig</span></li>
+            <li><span class="sl-name">FreeLLMAPI / OpenRouter → Blue Team / Releasegates</span> <span class="sl-gruppe">Security-Rollen verfügbar?</span> <span class="sl-status sl-fertig">Fertig</span></li>
+            <li><span class="sl-name">Blue Team / Releasegates → Proxmox · isoliertes Staging</span> <span class="sl-gruppe">Zielgebundene Releasefreigabe</span> <span class="sl-status sl-fertig">Fertig</span></li>
+            <li><span class="sl-name">Proxmox · isoliertes Staging → PBS / Zielrestore</span> <span class="sl-gruppe">Backup / Zielrestore</span> <span class="sl-status sl-fertig">Fertig</span></li>
+            <li><span class="sl-name">Webwerkbank / Container → Proxmox · isoliertes Staging</span> <span class="sl-gruppe">Remoteexecutor / x86_64</span> <span class="sl-status sl-fertig">Fertig</span></li>
+            <li><span class="sl-name">Fable 5.2 · Orchestrator → FreeLLMAPI / OpenRouter</span> <span class="sl-gruppe">Geprüfte Gratisdelegation</span> <span class="sl-status sl-fertig">Fertig</span></li>
+            <li><span class="sl-name">OpenCode · Rollen → Fable 5.2 · Orchestrator</span> <span class="sl-gruppe">Tests in Sandbox · Korrektur</span> <span class="sl-status sl-teil">Teilweise umgesetzt</span></li>
+            <li><span class="sl-name">BrowserHarness / Chrome → Fable 5.2 · Orchestrator</span> <span class="sl-gruppe">Rückmeldung an Fable</span> <span class="sl-status sl-teil">Teilweise umgesetzt</span></li>
+            </ul>
+            </details>
+            <p class="hinweis">Eigene Fassung der Architektur-Ansicht aus dem Atlas, ohne Adressen. Zum Orchestrator hält der Atlas fest: „Fable hat am 06.12.2026 einen echten Auftrag (Portfolio-Website) über die Infrastruktur von der Planung über Bau, Prüfung und Korrektur bis zur Veröffentlichung geführt; Abnahme grün.“ Das ist diese Website selbst.</p>
+          </section>
+              <section aria-labelledby="atlas">
+            <h2 id="atlas">Atlas</h2>
+            <p>Der Atlas ist eine lokale Übersichtsseite der KI-Infrastruktur. Sie beantwortet drei Fragen: Was funktioniert, was ist offen, welche Entscheidung hilft weiter. Die Grafik oben ist seine Architektur-Ansicht; dazu gehören eine Liste der Aufträge mit Abnahmen und eine Nachweis-Ansicht.</p>
+            <ol class="kette kette-drei" aria-label="Schema: von den Quellen zur Ansicht">
+              <li><span class="kette-titel">Quellen</span> <span class="kette-text">Auftragsregister und Belegdateien</span></li>
+              <li><span class="kette-titel">Prüfung der Belege</span> <span class="kette-text">„Fertig“ nur, wenn ein Beleg vorliegt</span></li>
+              <li><span class="kette-titel">Ansicht</span> <span class="kette-text">Architektur, Aufträge mit Abnahmen, Nachweise</span></li>
+            </ol>
+            <div class="bindung" role="group" aria-label="Schema: Bindung der Programme an Prüfsummen">
+              <p class="bindung-kasten"><span class="kette-titel">Programme des Atlas</span> <span class="kette-text">über Prüfsummen gebunden</span></p>
+              <p class="bindung-band"><span>SHA-256</span></p>
+              <p class="bindung-kasten"><span class="kette-titel">Geprüfte Fassung</span> <span class="kette-text">Bei einer Änderung hält der Atlas an, bis sie geprüft und ausdrücklich übernommen ist</span></p>
+            </div>
+            <h3>Was ihn besonders macht</h3>
+            <ul class="belege">
+              <li><strong>Belege statt Behauptungen</strong> Der Atlas erzeugt seine Anzeige aus dem Auftragsregister und aus Belegdateien. Ein Baustein wird nur „Fertig“, wenn ein Beleg dazu vorliegt. Es gibt vier Statusklassen (Fertig, Teilweise umgesetzt, Blockiert, Geplant), dazu „Beleg veraltet“.</li>
+              <li><strong>Aktualisiert sich selbst</strong> Ein kleiner Dienst auf dem Rechner des Inhabers bemerkt geänderte Quellen und erzeugt die Ansicht neu. Ein geöffneter Browser lädt den neuen Stand automatisch.</li>
+              <li><strong>An Prüfsummen gebunden</strong> Die eigenen Programme des Atlas sind über Prüfsummen (SHA-256) an eine geprüfte Fassung gebunden. Wird ein Programm geändert, hält der Atlas an, bis die Änderung geprüft und ausdrücklich übernommen ist. Bei fehlerhaften Quellen bleibt die letzte gültige Ansicht stehen.</li>
+              <li><strong>Nur lokal</strong> Der Atlas läuft nur lokal und ist nicht aus dem Internet erreichbar.</li>
+              <li><strong>252 automatische Tests</strong> für den Atlas (Stand 06.12.2026).</li>
+            </ul>
+          </section>
+              <section aria-labelledby="ablauf">
+            <h2 id="ablauf">Ablaufkette</h2>
+            <p>Der Weg eines Auftrags in sieben Schritten, stark vereinfacht. Die technischen Bausteine zeigt die <a href="#architektur">Architektur-Grafik</a>.</p>
+            <ol class="kette">
+              <li><span class="kette-titel">Auftrag</span> <span class="kette-text">an die KI-Agenten</span></li>
+              <li><span class="kette-titel">Kostenwächter</span> <span class="kette-text">Prüfung vor jedem Start</span></li>
+              <li><span class="kette-titel">Planen und Ausführen</span> <span class="kette-text">durch KI-Agenten</span></li>
+              <li><span class="kette-titel">Prüfumgebung</span> <span class="kette-text">Container mit headless-Browser</span></li>
+              <li><span class="kette-titel">Zweitprüfung</span> <span class="kette-text">zweiter, unabhängiger Agent</span></li>
+              <li><span class="kette-titel">Register</span> <span class="kette-text">Schritte, Abnahmen und Belege je Auftrag</span></li>
+              <li class="kette-mensch"><span class="kette-titel">Freigabepunkt</span> <span class="kette-text">Der Mensch gibt frei</span></li>
+            </ol>
+          </section>
+              <section aria-labelledby="belege">
+            <h2 id="belege">Messbare Belege</h2>
+            <ul class="belege">
+              <li><strong>31,7 GB</strong> Bitgenaue Wiederherstellung einer Raspberry-Pi-Systemkarte, Gleichheit per SHA-256 nachgewiesen.</li>
+              <li><strong>Über 350</strong> automatisierte Tests für die Sicherungs- und Steuerwerkzeuge.</li>
+              <li><strong>0 EUR</strong> Zusatzkosten im Betrieb (bestehende Abos, kostenlose Modelle, Kostenwächter vor jedem Start).</li>
+              <li><strong>Unabhängige Zweitprüfung</strong> Jede Änderung prüft ein zweiter, unabhängiger Agent.</li>
+              <li><strong>Prüfumgebung und Register</strong> Prüfumgebung im Container mit headless-Browser, Register mit Schritten, Abnahmen und Belegen je Auftrag.</li>
+            </ul>
+          </section>
+              <section aria-labelledby="weiteres">
+            <h2 id="weiteres">Weiteres Projekt</h2>
+            <p><a href="projekt-sprachassistent.html">Sprachassistent mit Fernseher-Bedienung</a>: ein privates Projekt im eigenen Heimnetz, zu Hause im Einsatz. Der Assistent hört auf Deutsch zu, antwortet und bedient einen LG-Fernseher mit webOS.</p>
+          </section>
+            </div>
+      </div>
     </div>
   </main>
   <footer class="fuss">
@@ -77,7 +237,7 @@
           <li><a href="datenschutz.html">Datenschutz</a></li>
         </ul>
       </nav>
-      <p>Diese Seite verwendet keine Cookies, kein Tracking und keine externen Ressourcen.</p>
+      <p><span class="punkt" aria-hidden="true"></span>Diese Seite verwendet keine Cookies, kein Tracking und keine externen Ressourcen.</p>
     </div>
   </footer>
 </body>

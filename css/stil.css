@@ -1,504 +1,441 @@
-/* Gemeinsames dunkles Design. Keine fremden Schriften, keine externen Ressourcen. */
+/* Portfolio-Website, Gestaltungssystem „Leitstand“.
+   Reines CSS, nur Systemschriften, keine externen Ressourcen.
+   Begründung der Muster: docs/gestaltung.md */
 
 :root {
+  --grund: #080c11;
+  --ebene-1: #0e141b;
+  --ebene-2: #141c26;
+  --linie: rgba(255, 255, 255, 0.1);
+  --linie-stark: rgba(255, 255, 255, 0.2);
+  --text: #e9eef4;
+  --leise: #a8b3c1;
+  --akzent: #5eead4;
+  --akzent-tief: #0f766e;
+  --warm: #fbbf24;
+  --auf-akzent: #04211c;
+  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI Variable Display", "Segoe UI", "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Menlo, Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace;
+  --breite: 76rem;
+  --rand: clamp(1.15rem, 4vw, 3rem);
+  --radius: 14px;
   color-scheme: dark;
-  --grund: #0f1419;
-  --flaeche: #182028;
-  --flaeche-hell: #1f2a35;
-  --rand: #3a4a5a;
-  --text: #e6e9ee;
-  --text-leise: #b7c0cc;
-  --link: #7cc4ff;
-  --akzent: #8ad8a4;
-  --warnung: #ffd166;
-  --fokus: #ffd166;
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+*, *::before, *::after { box-sizing: border-box; }
 
 html {
-  font-size: 100%;
-  scroll-padding-top: 1rem;
+  scroll-padding-top: 6rem;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
   background-color: var(--grund);
   color: var(--text);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--sans);
   font-size: 1.0625rem;
   line-height: 1.65;
   overflow-wrap: break-word;
+  position: relative;
+  min-height: 100vh;
+}
+
+/* Feines Punktraster als unterste Ebene (Pseudoelement, kein Hintergrund hinter Text-Vorfahren) */
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 62rem;
+  max-height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.11) 1px, transparent 1.4px);
+  background-size: 28px 28px;
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 70% 0%, #000 0%, transparent 72%);
+  mask-image: radial-gradient(ellipse 85% 75% at 70% 0%, #000 0%, transparent 72%);
 }
 
 .rahmen {
   width: 100%;
-  max-width: 56rem;
-  margin: 0 auto;
-  padding: 0 1.25rem;
+  max-width: calc(var(--breite) + 2 * var(--rand));
+  margin-inline: auto;
+  padding-inline: var(--rand);
 }
 
-/* Sprunglink: erst bei Fokus sichtbar */
-.sprunglink {
-  position: absolute;
-  left: 0.75rem;
-  top: 0.75rem;
-  z-index: 10;
-  padding: 0.6rem 1rem;
-  background-color: var(--warnung);
-  color: #0f1419;
-  font-weight: 700;
-  border-radius: 0.4rem;
-  transform: translateY(-300%);
+h1, h2, h3 { line-height: 1.12; margin: 0; font-weight: 700; letter-spacing: -0.022em; text-wrap: balance; }
+h1 { font-size: clamp(2.2rem, 5.2vw, 4.1rem); letter-spacing: -0.035em; }
+h2 { font-size: clamp(1.45rem, 2.4vw, 2rem); }
+h3 { font-size: 1.15rem; letter-spacing: -0.01em; }
+p { margin: 0 0 1.1em; }
+ul, ol { margin: 0 0 1.2em; padding-left: 1.25em; }
+li { margin-bottom: 0.45em; }
+strong { font-weight: 650; color: #ffffff; }
+code { font-family: var(--mono); font-size: 0.9em; padding: 0.1em 0.4em; border: 1px solid var(--linie); border-radius: 6px; background-color: var(--ebene-2); }
+address { font-style: normal; }
+
+a { color: var(--akzent); text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; text-decoration-color: rgba(94, 234, 212, 0.45); }
+a:hover { text-decoration-color: currentColor; }
+a:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--warm); outline-offset: 3px; border-radius: 6px; }
+main:focus { outline: none; }
+::selection { background-color: var(--akzent); color: var(--auf-akzent); }
+
+.sprunglink { position: absolute; left: 1rem; top: -6rem; z-index: 50; padding: 0.7rem 1.1rem; border-radius: 10px; background-color: var(--akzent); color: var(--auf-akzent); font-weight: 650; text-decoration: none; }
+.sprunglink:focus { top: 0.75rem; }
+
+/* Kleine Kennzeichnung in Mono: Vorzeilen, Etiketten */
+.vorzeile, .etikett { font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--akzent); margin: 0 0 1.1rem; }
+.etikett { color: var(--leise); margin-bottom: 0.6rem; }
+
+.punkt { display: inline-block; width: 0.55rem; height: 0.55rem; border-radius: 50%; background-color: var(--akzent); margin-right: 0.6rem; position: relative; vertical-align: 0.05em; }
+.punkt::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 1px solid var(--akzent); opacity: 0; }
+.punkt-warm { background-color: var(--warm); }
+.fest { white-space: nowrap; }
+.vorzeile .punkt { margin-right: 0.95rem; margin-left: 0.3rem; }
+
+/* ---------- Kopf ---------- */
+.kopf { position: sticky; top: 0; z-index: 20; background-color: rgba(8, 12, 17, 0.86); -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%); border-bottom: 1px solid var(--linie); }
+.kopf-innen { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.25rem; }
+.marke { color: var(--text); text-decoration: none; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; }
+.kopf nav ul { display: flex; align-items: center; gap: 0.35rem; list-style: none; margin: 0; padding: 0; }
+.kopf nav li { margin: 0; }
+.kopf nav a { display: block; padding: 0.45rem 0.8rem; border-radius: 999px; color: var(--leise); text-decoration: none; font-size: 0.95rem; }
+.kopf nav a:hover { color: var(--text); background-color: var(--ebene-2); }
+.kopf nav a[aria-current="page"] { color: var(--text); box-shadow: inset 0 0 0 1px var(--linie-stark); }
+.kopf nav a[href^="mailto:"] { background-color: var(--akzent); color: var(--auf-akzent); font-weight: 650; margin-left: 0.5rem; padding-inline: 1rem; }
+.kopf nav a[href^="mailto:"]:hover { background-color: #99f6e4; color: var(--auf-akzent); }
+
+/* ---------- Inhalt allgemein ---------- */
+main { display: block; padding-bottom: clamp(4rem, 9vw, 8rem); overflow-x: clip; }
+.abschnitt { padding-top: clamp(4rem, 9vw, 7.5rem); }
+.abschnitt-kopf { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap; padding-bottom: 1.4rem; margin-bottom: 2rem; border-bottom: 1px solid var(--linie); }
+.abschnitt-kopf p { margin: 0; }
+.leise { color: var(--leise); }
+.pfeil-link { font-family: var(--mono); font-size: 0.9rem; text-decoration: none; white-space: nowrap; }
+.pfeil-link::after { content: " →"; }
+.pfeil-link:hover { text-decoration: underline; }
+
+.knopf { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.85rem 1.4rem; border-radius: 999px; background-color: var(--akzent); color: var(--auf-akzent); font-weight: 650; text-decoration: none; border: 1px solid var(--akzent); }
+.knopf:hover { background-color: #99f6e4; }
+.knopf-still { background-color: transparent; color: var(--text); border-color: var(--linie-stark); }
+.knopf-still:hover { background-color: var(--ebene-2); border-color: var(--akzent); }
+.knopfzeile { display: flex; flex-wrap: wrap; gap: 0.8rem; margin: 0; }
+
+/* ---------- Startseite: Einstieg ---------- */
+.auftakt { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem; padding-top: clamp(3rem, 8vw, 6.5rem); align-items: end; }
+.auftakt h1 { font-size: clamp(4.9rem, 11.5vw, 9.2rem); line-height: 0.92; letter-spacing: -0.03em; font-weight: 800; margin-bottom: 1.6rem; }
+.auftakt h1 span { display: block; }
+.auftakt h1 .hohl { color: var(--akzent); }
+.unterzeile { font-size: clamp(1.3rem, 2.6vw, 2rem); line-height: 1.2; letter-spacing: -0.02em; font-weight: 600; margin-bottom: 0.9rem; }
+.aussage { color: var(--leise); max-width: 34rem; font-size: 1.125rem; margin-bottom: 2rem; }
+
+/* Porträt: einzige Fotodatei der Seite. Die Datei bleibt unverändert; Rahmen, Schein und die Dämpfung
+   des hellen Bildrands liegen nur im CSS (Pseudoelement, die Bildmitte mit dem Gesicht bleibt frei). */
+.namenszeile { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: clamp(1rem, 3vw, 2.5rem); margin-bottom: 1.6rem; }
+.namenszeile h1 { margin-bottom: 0; }
+.portraet { position: relative; margin: 0; width: min(100%, clamp(6.25rem, 4.5rem + 10vw, 14rem)); border-radius: calc(var(--radius) + 2px); border: 1px solid rgba(94, 234, 212, 0.55); background-color: var(--ebene-2); box-shadow: 0 0 0 5px rgba(94, 234, 212, 0.07), 0 0 46px -10px rgba(94, 234, 212, 0.32), 0 30px 60px -30px rgba(0, 0, 0, 0.9); overflow: hidden; }
+.portraet img { display: block; width: 100%; height: auto; }
+.portraet::after { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(ellipse 62% 60% at 50% 28%, transparent 50%, rgba(8, 12, 17, 0.46) 100%), linear-gradient(to top, rgba(8, 12, 17, 0.4), transparent 24%); }
+.portraet-klein::after { background-image: radial-gradient(ellipse 66% 64% at 50% 28%, transparent 55%, rgba(8, 12, 17, 0.28) 100%), linear-gradient(to top, rgba(8, 12, 17, 0.3), transparent 22%); }
+.kopfzeile { display: flex; align-items: center; gap: clamp(1rem, 2.4vw, 1.75rem); margin-bottom: 1.4rem; }
+.kopfzeile h1 { margin-bottom: 0; }
+.portraet-klein { flex: none; width: 4.25rem; border-radius: 12px; box-shadow: 0 0 0 4px rgba(94, 234, 212, 0.07), 0 0 28px -10px rgba(94, 234, 212, 0.32); }
+
+.buehne { position: relative; }
+.topologie { position: absolute; right: -6%; top: -42%; width: 128%; height: auto; z-index: 0; pointer-events: none; opacity: 0.9; }
+.topologie .leitung { fill: none; stroke: rgba(255, 255, 255, 0.38); stroke-width: 1; }
+.topologie .signal { fill: none; stroke: var(--akzent); stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 46 1400; stroke-dashoffset: -300; }
+.topologie .knoten { fill: var(--ebene-1); stroke: rgba(255, 255, 255, 0.6); stroke-width: 1; }
+.topologie .knoten-an { fill: var(--akzent); stroke: none; }
+
+/* Statusanzeige (Leitidee) */
+.anzeige { position: relative; z-index: 1; background-color: var(--ebene-1); border: 1px solid var(--linie-stark); border-radius: var(--radius); box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.9), 0 0 0 6px rgba(255, 255, 255, 0.025); overflow: hidden; }
+.anzeige-kopf { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.8rem 1.15rem; border-bottom: 1px solid var(--linie); background-color: var(--ebene-2); }
+.anzeige-kopf h2 { font-family: var(--mono); font-size: 0.8rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--leise); }
+.anzeige-lampen { display: flex; gap: 0.4rem; }
+.anzeige-lampen i { width: 0.6rem; height: 0.6rem; border-radius: 50%; background-color: rgba(255, 255, 255, 0.16); }
+.anzeige-lampen i:last-child { background-color: var(--akzent); }
+.anzeige ul { list-style: none; margin: 0; padding: 0.35rem 1.15rem 0.6rem; }
+.anzeige li { display: grid; grid-template-columns: 1.2rem minmax(0, 1fr); gap: 0.1rem 0.4rem; padding: 0.85rem 0; margin: 0; border-bottom: 1px dashed var(--linie); font-size: 0.98rem; line-height: 1.45; }
+.anzeige li:last-child { border-bottom: 0; }
+.anzeige li .punkt { margin: 0.5em 0 0; }
+.anzeige li small { grid-column: 2; font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.04em; color: var(--leise); }
+
+.studium { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem 3rem; }
+.studium .gross { font-size: clamp(1.25rem, 2.3vw, 1.75rem); line-height: 1.4; letter-spacing: -0.012em; margin-bottom: 1.5rem; max-width: 50rem; }
+
+/* ---------- Kachelraster („Bento“) ---------- */
+.kacheln { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+.kachel { position: relative; margin: 0; padding: 1.6rem; border: 1px solid var(--linie); border-radius: var(--radius); background-color: var(--ebene-1); display: flex; flex-direction: column; gap: 0.8rem; min-height: 15rem; overflow: hidden; }
+.kachel::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 1px; background-image: linear-gradient(90deg, var(--akzent), transparent 70%); opacity: 0.55; }
+.kachel:hover { border-color: rgba(94, 234, 212, 0.55); background-color: var(--ebene-2); }
+.kachel h3 { font-size: clamp(1.25rem, 2vw, 1.6rem); }
+.kachel h3 a { color: var(--text); text-decoration: none; }
+.kachel h3 a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+.kachel:focus-within { border-color: var(--warm); }
+.kachel p { margin: 0; color: var(--leise); max-width: 38rem; }
+.kachel .nummer { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.08em; color: var(--leise); margin: 0; }
+.kachel .kennzahl { margin-top: auto; padding-top: 1.2rem; display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.2rem 0.8rem; }
+.kennzahl b { font-size: clamp(2.6rem, 5.5vw, 4.4rem); line-height: 1; font-weight: 800; letter-spacing: -0.05em; color: var(--text); font-variant-numeric: tabular-nums; }
+.kennzahl span { font-family: var(--mono); font-size: 0.875rem; color: var(--leise); max-width: 16rem; line-height: 1.4; }
+.kachel-gross .kennzahl b { font-size: clamp(3.6rem, 9vw, 7.5rem); color: var(--akzent); }
+.marken { list-style: none; margin: auto 0 0; padding: 1.2rem 0 0; display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.marken li, .eckdaten li, .marke-status { margin: 0; font-family: var(--mono); font-size: 0.8rem; padding: 0.3rem 0.7rem; border: 1px solid var(--linie-stark); border-radius: 999px; color: var(--text); background-color: var(--ebene-2); }
+.marke-status { display: inline-block; white-space: nowrap; border-color: rgba(94, 234, 212, 0.5); color: var(--akzent); }
+.kachel-offen { border-style: dashed; background-color: transparent; min-height: 0; }
+.kachel-offen::before { display: none; }
+.kachel-offen:hover { border-color: var(--linie); background-color: transparent; }
+.kachel-offen .marke-status { border-color: rgba(251, 191, 36, 0.5); color: var(--warm); align-self: flex-start; }
+
+/* ---------- Kontaktfläche ---------- */
+.kontakt { position: relative; border: 1px solid var(--linie-stark); border-radius: calc(var(--radius) + 6px); background-color: var(--ebene-1); padding: clamp(2rem, 6vw, 4.5rem); overflow: hidden; }
+.kontakt::before { content: ""; position: absolute; right: -10rem; top: -12rem; width: 32rem; height: 32rem; border-radius: 50%; background-image: radial-gradient(closest-side, rgba(94, 234, 212, 0.2), transparent); pointer-events: none; }
+.kontakt h2 { font-size: clamp(2rem, 6vw, 4.2rem); letter-spacing: -0.045em; margin-bottom: 1rem; position: relative; }
+.kontakt p { position: relative; }
+.kontakt .knopf { font-size: clamp(1rem, 2.4vw, 1.3rem); padding: 1rem 1.6rem; max-width: 100%; }
+
+/* ---------- Seitenkopf der Unterseiten ---------- */
+.seitenkopf { padding-top: clamp(2.5rem, 6vw, 5rem); padding-bottom: clamp(2rem, 4vw, 3rem); border-bottom: 1px solid var(--linie); }
+.seitenkopf h1 { max-width: 60rem; margin-bottom: 1.4rem; }
+.seitenkopf .lead { font-size: clamp(1.1rem, 1.8vw, 1.35rem); color: var(--leise); max-width: 46rem; margin-bottom: 1.4rem; }
+.zurueck { margin: 0 0 2rem; font-family: var(--mono); font-size: 0.85rem; }
+.zurueck a { text-decoration: none; }
+.zurueck a::before { content: "← "; }
+.zurueck a:hover { text-decoration: underline; }
+.eckdaten { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+/* Kurzfassung: Aufgabe, Lösung, Ergebnis */
+.kurzfassung { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; margin: clamp(2rem, 4vw, 3rem) 0 0; padding: 0; border: 1px solid var(--linie); border-radius: var(--radius); background-color: var(--ebene-1); }
+.kurzfassung div { padding: 1.4rem 1.6rem; border-bottom: 1px solid var(--linie); }
+.kurzfassung div:last-child { border-bottom: 0; }
+.kurzfassung dt { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--akzent); margin-bottom: 0.6rem; }
+.kurzfassung dd { margin: 0; line-height: 1.55; }
+
+/* Zahlenband */
+.zahlenband { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-bottom: 1px solid var(--linie); }
+.zahlenband li { margin: 0; padding: 1.5rem 1rem 1.5rem 0; }
+.zahlenband li:nth-child(n+3) { border-top: 1px solid var(--linie); }
+.zahlenband b { display: block; font-size: clamp(2rem, 4.4vw, 3.4rem); line-height: 1.05; font-weight: 800; letter-spacing: -0.045em; color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.zahlenband b::after { content: ""; display: block; width: 2rem; height: 3px; margin-top: 0.7rem; background-color: var(--akzent); border-radius: 2px; }
+.zahlenband span { display: block; margin-top: 0.7rem; font-family: var(--mono); font-size: 0.875rem; line-height: 1.45; color: var(--leise); max-width: 17rem; }
+
+/* Fallstudie: Inhaltsverzeichnis am Rand und Lesespalte */
+.fall { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 4rem; }
+.verzeichnis { display: none; }
+.lesespalte { grid-column: -2 / -1; min-width: 0; }
+.lesespalte > section, .lesespalte > .block { padding-top: clamp(3rem, 6vw, 5rem); }
+.lesespalte > section > h2 { padding-bottom: 1rem; margin-bottom: 1.6rem; border-bottom: 1px solid var(--linie); }
+.lesespalte h3 { margin: 2.4rem 0 1rem; color: var(--text); }
+.lesespalte > section > p, .lesespalte > p, .lesespalte > section > ul, .lesespalte > section > ol, .lesespalte > section > address { max-width: 46rem; }
+
+/* Listen in der Lesespalte: Zeilen mit Haarlinie statt Aufzählungspunkten */
+.zeilen, .lesespalte section > ul:not([class]) { list-style: none; padding: 0; }
+.zeilen > li, .lesespalte section > ul:not([class]) > li { margin: 0; padding: 0.85rem 0 0.85rem 1.4rem; border-top: 1px solid var(--linie); position: relative; }
+.zeilen > li::before, .lesespalte section > ul:not([class]) > li::before { content: ""; position: absolute; left: 0; top: 1.55rem; width: 0.6rem; height: 1px; background-color: var(--akzent); }
+.lesespalte section > ol:not([class]) { list-style: none; padding: 0; counter-reset: schritt; }
+.lesespalte section > ol:not([class]) > li { counter-increment: schritt; margin: 0; padding: 0.95rem 0 0.95rem 3.2rem; border-top: 1px solid var(--linie); position: relative; }
+.lesespalte section > ol:not([class]) > li::before { content: counter(schritt, decimal-leading-zero); position: absolute; left: 0; top: 1.05rem; font-family: var(--mono); font-size: 0.82rem; color: var(--akzent); }
+
+.hinweis { border-left: 2px solid var(--warm); padding: 0.2rem 0 0.2rem 1.1rem; color: var(--leise); max-width: 46rem; margin: 1.6rem 0 0; }
+.leitsatz { margin: 0 0 1.6rem; padding: 0; border: 0; }
+.leitsatz p { font-size: clamp(1.35rem, 2.6vw, 2.05rem); line-height: 1.3; letter-spacing: -0.02em; font-weight: 600; margin: 0; padding-left: 1.4rem; border-left: 3px solid var(--akzent); max-width: 48rem; }
+
+/* Ablaufkette als Diagramm: Diagramme und Belegkacheln nutzen die volle Spalte, nur Fließtext bleibt schmal */
+.lesespalte > section > .kette, .lesespalte > section > .belege, .lesespalte > section > .bausteine { max-width: none; }
+.kette { list-style: none; margin: 2rem 0 2.6rem; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.2rem 2.2rem; counter-reset: glied; }
+.kette li { counter-increment: glied; position: relative; margin: 0; padding: 2.6rem 1.1rem 1.2rem; border: 1px solid var(--linie-stark); border-radius: 12px; background-color: var(--ebene-1); box-shadow: 0 14px 30px -18px rgba(0, 0, 0, 0.9); }
+.kette li::before { content: counter(glied, decimal-leading-zero); position: absolute; left: 1.1rem; top: 0.9rem; font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.08em; color: var(--akzent); }
+.kette-titel { display: block; font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; }
+.kette-text { display: block; margin-top: 0.3rem; font-size: 0.9rem; line-height: 1.45; color: var(--leise); }
+.kette li:not(:last-child)::after { content: "↓"; position: absolute; left: 1.1rem; right: auto; bottom: -1.95rem; width: 1.4rem; height: 1.6rem; line-height: 1.6rem; text-align: center; font-family: var(--mono); color: var(--akzent); }
+.kette .kette-mensch { border-color: var(--warm); background-color: #1c1708; }
+.kette .kette-mensch::before { color: var(--warm); }
+
+/* ---------- Architektur-Grafik (eingebettetes SVG) ---------- */
+.lesespalte > section > .grafikrahmen, .lesespalte > section > .legende, .lesespalte > section > .textfassung, .lesespalte > section > .bindung { max-width: none; }
+.stand { color: var(--leise); }
+.grafikrahmen { margin: 1.8rem 0 0; border: 1px solid var(--linie-stark); border-radius: var(--radius); background-color: var(--ebene-1); overflow-x: auto; overscroll-behavior-x: contain; box-shadow: 0 14px 30px -18px rgba(0, 0, 0, 0.9); }
+.arch { display: block; width: 100%; min-width: 60rem; height: auto; font-family: var(--sans); }
+.arch text { fill: currentColor; }
+.arch .kante { fill: none; stroke-width: 1.6; stroke-linecap: round; }
+.arch .kante-fertig { stroke: #2fa893; }
+.arch .kante-teil { stroke: var(--warm); stroke-width: 2; stroke-dasharray: 6 5; }
+.arch .pfeil-fertig path { fill: #2fa893; }
+.arch .pfeil-teil path { fill: var(--warm); }
+.arch .kb { font-size: 13px; text-anchor: middle; color: var(--leise); stroke: var(--ebene-1); stroke-width: 5px; stroke-linejoin: round; paint-order: stroke; }
+.arch .kb-teil { color: var(--warm); font-weight: 600; }
+.arch .flaeche { fill: var(--ebene-2); stroke: var(--linie-stark); }
+.arch .streifen, .arch .lampe { fill: var(--akzent); }
+.arch .gruppe { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--leise); }
+.arch .name { font-size: 15.5px; font-weight: 650; color: var(--text); }
+.arch .status { font-family: var(--mono); font-size: 12.5px; color: var(--akzent); }
+.arch .knoten-geplant .flaeche { fill: var(--ebene-1); stroke: var(--leise); stroke-dasharray: 5 4; }
+.arch .knoten-geplant .streifen, .arch .knoten-geplant .lampe { fill: var(--leise); }
+.arch .knoten-geplant .status { color: var(--leise); }
+.arch .knoten[data-baustein="fable"] .flaeche { stroke: var(--akzent); }
+.schiebehinweis { margin: 0.6rem 0 0; font-family: var(--mono); font-size: 0.8rem; color: var(--warm); }
+.legende { list-style: none; margin: 1rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.8rem; font-family: var(--mono); font-size: 0.82rem; color: var(--leise); }
+.legende li { margin: 0; display: flex; align-items: center; gap: 0.6rem; }
+.probe { display: inline-block; flex: none; width: 1.8rem; height: 0; border-top: 2px solid #2fa893; }
+.probe-teil { border-top: 2px dashed var(--warm); }
+.probe-geplant { height: 0.8rem; width: 1.4rem; border: 1px dashed var(--leise); border-radius: 3px; }
+.textfassung { margin: 1.4rem 0 0; border: 1px solid var(--linie); border-radius: 12px; background-color: var(--ebene-1); }
+.textfassung summary { cursor: pointer; padding: 0.9rem 1.2rem; font-weight: 650; }
+.textfassung summary:focus-visible { outline: 3px solid var(--warm); outline-offset: 3px; border-radius: 6px; }
+.statusliste { list-style: none; margin: 0; padding: 0 1.2rem 0.6rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 2.4rem; }
+.statusliste li { margin: 0; padding: 0.6rem 0; border-top: 1px solid var(--linie); display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.8rem; font-size: 0.95rem; line-height: 1.4; }
+.sl-name { font-weight: 600; flex: 1 1 100%; }
+.sl-gruppe { font-family: var(--mono); font-size: 0.8rem; color: var(--leise); flex: 1 1 auto; }
+.sl-status { font-family: var(--mono); font-size: 0.8rem; color: var(--akzent); white-space: nowrap; }
+.sl-teil { color: var(--warm); }
+.sl-geplant { color: var(--leise); }
+.lesespalte > section > .hinweis { margin-top: 1.6rem; }
+
+/* Atlas-Schema: Bindung der Programme an Prüfsummen */
+.bindung { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; margin: 0 0 2.6rem; }
+.bindung p { margin: 0; }
+.bindung-kasten { padding: 1.1rem; border: 1px solid var(--linie-stark); border-radius: 12px; background-color: var(--ebene-1); }
+.bindung-kasten + .bindung-band + .bindung-kasten { border-color: var(--akzent); }
+.bindung-band { display: flex; align-items: center; justify-content: center; min-height: 3.2rem; position: relative; }
+.bindung-band::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 2px dotted var(--akzent); }
+.bindung-band span { position: relative; padding: 0.15rem 0.7rem; border: 1px solid var(--akzent); border-radius: 999px; background-color: var(--grund); font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.06em; color: var(--akzent); }
+
+/* Miniatur der Architektur auf der Projektkachel (rein dekorativ) */
+.kachel-mini { position: absolute; right: 1.4rem; top: 1.25rem; width: 5.4rem; height: auto; pointer-events: none; }
+.kachel-mini .km-l { fill: none; stroke: var(--akzent); stroke-width: 0.8; opacity: 0.55; }
+.kachel-mini .km-t { fill: none; stroke: var(--warm); stroke-width: 0.9; stroke-dasharray: 2 1.6; }
+.kachel-mini .km-k rect { fill: var(--ebene-2); stroke: var(--akzent); stroke-width: 0.7; }
+.kachel-mini .km-k .km-mitte { fill: var(--akzent); }
+.kachel-mini .km-k .km-geplant { stroke: var(--leise); stroke-dasharray: 1.6 1.4; }
+
+.belege { list-style: none; margin: 0 0 1.4rem; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+.belege li { margin: 0; padding: 1.3rem 1.4rem; border: 1px solid var(--linie); border-radius: 12px; background-color: var(--ebene-1); color: var(--leise); line-height: 1.55; }
+.belege strong { display: block; font-size: 1.25rem; letter-spacing: -0.02em; color: var(--text); margin-bottom: 0.4rem; }
+
+.bausteine { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; counter-reset: baustein; }
+.bausteine li { counter-increment: baustein; margin: 0; padding: 3.4rem 1.4rem 1.4rem; border: 1px solid var(--linie-stark); border-radius: var(--radius); background-color: var(--ebene-1); position: relative; font-size: clamp(1.3rem, 2.2vw, 1.7rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+.bausteine li::before { content: counter(baustein, decimal-leading-zero); position: absolute; left: 1.4rem; top: 1.2rem; font-family: var(--mono); font-size: 0.78rem; font-weight: 400; letter-spacing: 0.08em; color: var(--akzent); }
+
+/* ---------- Werdegang: Zeitleiste ---------- */
+.zeitleiste { list-style: none; margin: clamp(2.5rem, 5vw, 4rem) 0 0; padding: 0; position: relative; }
+.zeitleiste::before { content: ""; position: absolute; left: 0.3rem; top: 0.6rem; bottom: 0; width: 1px; background-image: linear-gradient(var(--akzent), var(--linie-stark) 30%, transparent); }
+.zeitleiste > li { position: relative; margin: 0; padding: 0 0 clamp(2.6rem, 5vw, 4rem) 2.2rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem 3rem; }
+.zeitleiste > li::before { content: ""; position: absolute; left: 0; top: 0.42rem; width: 0.7rem; height: 0.7rem; border-radius: 50%; background-color: var(--grund); border: 2px solid var(--akzent); }
+.zeitleiste > li.ohne-jahr::before { border-color: var(--leise); }
+.zeit { font-family: var(--mono); font-size: 0.9rem; letter-spacing: 0.04em; color: var(--akzent); margin: 0; padding-top: 0.15rem; }
+.ohne-jahr .zeit { color: var(--leise); }
+.station h2 { margin-bottom: 0.7rem; font-size: clamp(1.35rem, 2.3vw, 1.85rem); }
+.station h3 { margin: 1.6rem 0 0.8rem; font-family: var(--mono); font-size: 0.8rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--leise); }
+.station p { max-width: 44rem; margin-bottom: 0.7rem; }
+.station .zeilen { max-width: 44rem; margin-bottom: 0; }
+
+/* ---------- Fuß ---------- */
+.fuss { border-top: 1px solid var(--linie); background-color: var(--ebene-1); }
+.fuss-innen { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding-block: 2rem; }
+.fuss ul { display: flex; gap: 1.4rem; list-style: none; margin: 0; padding: 0; }
+.fuss li { margin: 0; }
+.fuss p { margin: 0; font-family: var(--mono); font-size: 0.8rem; color: var(--leise); }
+
+/* ---------- Breiten ---------- */
+@media (max-width: 34.99rem) {
+  .kopf { position: static; }
+  .kopf-innen { flex-wrap: wrap; gap: 0.2rem 1rem; padding-block: 0.7rem; }
+  .kopf nav { width: 100%; }
+  .kopf nav ul { justify-content: space-between; gap: 0; margin-inline: -0.6rem; }
+  .kopf nav a { padding: 0.45rem 0.6rem; }
+  .kopf nav a[href^="mailto:"] { margin-left: 0; padding-inline: 0.9rem; }
+  .topologie { width: 150%; right: -30%; top: -20%; }
+  /* Netzplan endet sauber an den Bildschirmrändern statt als angeschnittener Rest */
+  .buehne { overflow: hidden; margin: 0 calc(-1 * var(--rand)); padding: 2.4rem var(--rand) 2.6rem; }
 }
 
-.sprunglink:focus {
-  transform: translateY(0);
+/* Sehr schmale Bildschirme: Schriftzug etwas kleiner, damit das Porträt daneben erkennbar bleibt */
+@media (max-width: 21.99rem) {
+  .auftakt h1 { font-size: 3.9rem; }
 }
 
-/* Sichtbarer Fokus für alle Bedienelemente */
-a:focus-visible,
-[tabindex]:focus-visible {
-  outline: 3px solid var(--fokus);
-  outline-offset: 3px;
-  border-radius: 0.2rem;
+@media (min-width: 40rem) {
+  .kette { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kette li:not(:last-child)::after { content: "→"; left: auto; right: -1.8rem; bottom: auto; top: calc(50% - 0.8rem); }
+  .kette li:nth-child(2n):not(:last-child)::after { content: "↙"; right: 1rem; top: auto; bottom: -1.95rem; }
+  .kurzfassung { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .kurzfassung div { border-bottom: 0; border-right: 1px solid var(--linie); }
+  .kurzfassung div:last-child { border-right: 0; }
+  .zahlenband { grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); }
+  .zahlenband li:nth-child(n+3) { border-top: 0; }
+  .belege { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bausteine { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .statusliste { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bindung { grid-template-columns: minmax(0, 1fr) 9rem minmax(0, 1fr); align-items: stretch; }
+  .bindung-band::before { left: 0; right: 0; top: 50%; bottom: auto; border-left: 0; border-top: 2px dotted var(--akzent); }
+  .kacheln { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kachel-gross, .kachel-breit { grid-column: span 2; }
 }
 
-main:focus {
-  outline: none;
+@media (min-width: 56rem) {
+  .auftakt { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: 4rem; }
+  .auftakt-text { padding-bottom: 1rem; }
+  .studium { grid-template-columns: 14rem minmax(0, 1fr); }
+  .kacheln { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: minmax(13.5rem, auto); }
+  .kachel { grid-column: span 2; }
+  .kachel-gross { grid-column: span 4; padding: 2.2rem; }
+  .kachel-halb { grid-column: span 3; }
+  .kachel-gross h3 { font-size: clamp(1.8rem, 3vw, 2.6rem); max-width: 46rem; }
+  .kacheln:has(> .kachel-offen) { grid-auto-rows: auto; }
+  .kachel-gross p { font-size: 1.1rem; }
+  .kachel-breit { grid-column: span 3; }
+  .kachel-ganz { grid-column: 1 / -1; }
+  .kachel-offen { flex-direction: row; align-items: center; justify-content: space-between; }
+
+  .portraet-klein { width: 6rem; }
+  .zeitleiste > li { grid-template-columns: 12rem minmax(0, 1fr); }
+  .kette { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .kette-drei { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .kette li:nth-child(2n):not(:last-child)::after { content: "→"; left: auto; right: -1.8rem; bottom: auto; top: calc(50% - 0.8rem); }
+  .schiebehinweis { display: none; }
+  .arch { min-width: 48rem; }
+  .kette li:nth-child(4n):not(:last-child)::after { content: "↙"; right: 1rem; top: auto; bottom: -1.95rem; }
 }
 
-a {
-  color: var(--link);
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
+@media (min-width: 70rem) {
+  .fall { grid-template-columns: 13rem minmax(0, 1fr); }
+  .belege { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .belege:has(> li:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .verzeichnis { display: block; padding-top: clamp(3rem, 6vw, 5rem); }
+  .verzeichnis-innen { position: sticky; top: 6.5rem; }
+  .verzeichnis ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--linie); }
+  .verzeichnis li { margin: 0; }
+  .verzeichnis a { display: block; padding: 0.4rem 0 0.4rem 1rem; margin-left: -1px; border-left: 1px solid transparent; color: var(--leise); text-decoration: none; font-size: 0.9rem; line-height: 1.35; }
+  .verzeichnis a:hover { color: var(--text); }
+  .verzeichnis a[aria-current="true"] { color: var(--akzent); border-left-color: var(--akzent); }
 }
 
-a:hover {
-  color: #b3dcff;
+/* Sehr breite Bildschirme: das ganze System wächst mit, statt in der Mitte klein zu bleiben */
+@media (min-width: 110rem) {
+  html { font-size: 112.5%; }
+  :root { --breite: 84rem; }
 }
 
-/* Kopf und Navigation */
-.kopf {
-  background-color: var(--flaeche);
-  border-bottom: 1px solid var(--rand);
-}
-
-.kopf-innen {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem 1.5rem;
-  padding-top: 0.9rem;
-  padding-bottom: 0.9rem;
-}
-
-.marke {
-  color: var(--text);
-  font-weight: 700;
-  font-size: 1.15rem;
-  text-decoration: none;
-}
-
-nav ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1.25rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-nav a {
-  display: inline-block;
-  padding: 0.35rem 0;
-}
-
-.kopf nav a {
-  color: var(--text);
-  text-decoration: none;
-  border-bottom: 2px solid transparent;
-}
-
-.kopf nav a:hover {
-  border-bottom-color: var(--link);
-}
-
-.kopf nav a[aria-current="page"] {
-  color: var(--akzent);
-  border-bottom-color: var(--akzent);
-}
-
-/* Inhalt */
-main {
-  flex: 1;
-  padding: 2rem 0 3rem;
-}
-
-h1,
-h2,
-h3 {
-  line-height: 1.25;
-  color: var(--text);
-}
-
-h1 {
-  font-size: clamp(1.7rem, 4.5vw, 2.4rem);
-  margin: 0.5rem 0 1rem;
-}
-
-h2 {
-  font-size: 1.4rem;
-  margin: 2.5rem 0 0.75rem;
-  padding-bottom: 0.3rem;
-  border-bottom: 1px solid var(--rand);
-}
-
-h3 {
-  font-size: 1.1rem;
-  margin: 1.25rem 0 0.5rem;
-}
-
-p,
-ul,
-ol,
-dl {
-  margin: 0 0 1rem;
-}
-
-ul,
-ol {
-  padding-left: 1.4rem;
-}
-
-li {
-  margin-bottom: 0.4rem;
-}
-
-/* Startseite */
-.auftakt {
-  padding: 1.5rem 0 0.5rem;
-}
-
-.auftakt h1 {
-  font-size: clamp(2.1rem, 7vw, 3.2rem);
-  margin-bottom: 0.25rem;
-}
-
-.vorzeile {
-  margin: 0;
-  color: var(--akzent);
-  font-weight: 600;
-  letter-spacing: 0.04em;
-}
-
-.unterzeile {
-  font-size: 1.3rem;
-  color: var(--text-leise);
-}
-
-.knopf {
-  display: inline-block;
-  padding: 0.65rem 1.1rem;
-  background-color: var(--flaeche-hell);
-  border: 1px solid var(--link);
-  border-radius: 0.5rem;
-  color: var(--link);
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.knopf:hover {
-  background-color: #263545;
-}
-
-/* Karten */
-.karten {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-  gap: 1rem;
-  padding: 0;
-  list-style: none;
-}
-
-.karte {
-  margin: 0;
-  padding: 1rem 1.1rem;
-  background-color: var(--flaeche);
-  border: 1px solid var(--rand);
-  border-radius: 0.6rem;
-}
-
-.karte h3 {
-  margin-top: 0;
-}
-
-.karte p {
-  margin-bottom: 0;
-  color: var(--text-leise);
-}
-
-.marke-status {
-  display: inline-block;
-  padding: 0.1rem 0.6rem;
-  border: 1px solid var(--warnung);
-  border-radius: 1rem;
-  color: var(--warnung);
-  font-size: 0.9rem;
-  font-weight: 600;
-}
-
-/* Werdegang */
-.stationen div {
-  padding: 0.8rem 1rem;
-  margin-bottom: 0.75rem;
-  background-color: var(--flaeche);
-  border-left: 4px solid var(--akzent);
-  border-radius: 0.3rem;
-}
-
-.stationen dt {
-  font-weight: 700;
-}
-
-.stationen dd {
-  margin: 0;
-  color: var(--text-leise);
-}
-
-/* Projektseiten */
-.zurueck {
-  margin-bottom: 0.5rem;
-  font-size: 0.95rem;
-}
-
-.eckdaten {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  padding: 0;
-  list-style: none;
-}
-
-.eckdaten li {
-  margin: 0;
-  padding: 0.25rem 0.75rem;
-  background-color: var(--flaeche);
-  border: 1px solid var(--rand);
-  border-radius: 1rem;
-  font-size: 0.95rem;
-}
-
-.hinweis {
-  padding: 0.7rem 1rem;
-  background-color: var(--flaeche);
-  border-left: 4px solid var(--rand);
-  border-radius: 0.3rem;
-  color: var(--text-leise);
-}
-
-.entwurf {
-  padding: 0.9rem 1rem;
-  background-color: var(--flaeche);
-  border: 2px solid var(--warnung);
-  border-radius: 0.5rem;
-  color: var(--warnung);
-}
-
-code {
-  padding: 0.05rem 0.3rem;
-  background-color: var(--flaeche-hell);
-  border-radius: 0.25rem;
-  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
-  font-size: 0.92em;
-}
-
-.leitsatz {
-  margin: 0 0 1rem;
-  padding: 0.9rem 1.1rem;
-  background-color: var(--flaeche);
-  border-left: 4px solid var(--akzent);
-  border-radius: 0.3rem;
-  font-size: 1.15rem;
-}
-
-.leitsatz p {
-  margin: 0;
-}
-
-/* Ablaufkette als reine CSS-Grafik */
-/* Raster mit fester Spaltenzahl, damit das Zeilenende bekannt ist:
-   der Pfeil am Zeilenende zeigt schräg nach unten in die nächste Zeile
-   und ragt nicht in den Seitenrand. */
-.kette {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.9rem;
-  padding: 0;
-  list-style: none;
-  counter-reset: schritt;
-}
-
-.kette li {
-  position: relative;
-  margin: 0;
-  padding: 0.7rem 0.9rem;
-  background-color: var(--flaeche);
-  border: 1px solid var(--rand);
-  border-radius: 0.5rem;
-  counter-increment: schritt;
-}
-
-.kette li::before {
-  content: counter(schritt);
-  display: inline-block;
-  width: 1.6rem;
-  height: 1.6rem;
-  margin-right: 0.4rem;
-  border-radius: 50%;
-  background-color: var(--flaeche-hell);
-  border: 1px solid var(--link);
-  color: var(--link);
-  font-size: 0.9rem;
-  font-weight: 700;
-  line-height: 1.5rem;
-  text-align: center;
-}
-
-.kette li:not(:last-child)::after {
-  content: "→";
-  position: absolute;
-  right: -1.45rem;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--text-leise);
-  font-size: 1.2rem;
-}
-
-.kette li:nth-child(4n):not(:last-child)::after {
-  content: "↙";
-  right: auto;
-  left: 1.2rem;
-  top: auto;
-  bottom: -1.85rem;
-  transform: none;
-}
-
-.kette-titel {
-  font-weight: 700;
-}
-
-.kette-text {
-  display: block;
-  color: var(--text-leise);
-  font-size: 0.95rem;
-}
-
-.kette .kette-mensch {
-  border-color: var(--akzent);
-  border-width: 2px;
-}
-
-.belege {
-  padding: 0;
-  list-style: none;
-}
-
-.belege li {
-  padding: 0.7rem 1rem;
-  margin-bottom: 0.6rem;
-  background-color: var(--flaeche);
-  border: 1px solid var(--rand);
-  border-radius: 0.5rem;
-}
-
-.belege strong {
-  display: block;
-  color: var(--akzent);
-  font-size: 1.15rem;
-}
-
-address {
-  font-style: normal;
-  padding: 0.8rem 1rem;
-  background-color: var(--flaeche);
-  border-left: 4px solid var(--akzent);
-  border-radius: 0.3rem;
-}
-
-/* Fuß */
-.fuss {
-  background-color: var(--flaeche);
-  border-top: 1px solid var(--rand);
-  color: var(--text-leise);
-  font-size: 0.95rem;
-}
-
-.fuss-innen {
-  padding-top: 1rem;
-  padding-bottom: 1rem;
-}
-
-.fuss p {
-  margin: 0.4rem 0 0;
-}
-
-/* Mittlere Breite: zwei Spalten, Zeilenende nach jedem zweiten Baustein */
-@media (max-width: 54rem) {
-  .kette {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .kette li:nth-child(2n):not(:last-child)::after {
-    content: "↙";
-    right: auto;
-    left: 1.2rem;
-    top: auto;
-    bottom: -1.85rem;
-    transform: none;
-  }
-}
-
-/* Mobil */
-@media (max-width: 40rem) {
-  body {
-    font-size: 1rem;
-  }
-
-  .kette {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.7rem;
-  }
-
-  .kette li:not(:last-child)::after,
-  .kette li:nth-child(2n):not(:last-child)::after,
-  .kette li:nth-child(4n):not(:last-child)::after {
-    content: "↓";
-    right: auto;
-    left: 1.2rem;
-    top: auto;
-    bottom: -1.65rem;
-    transform: none;
-  }
-}
-
+/* ---------- Bewegung: nur ohne „Bewegung reduzieren“ ---------- */
 @media (prefers-reduced-motion: no-preference) {
-  .sprunglink {
-    transition: transform 0.15s ease-out;
-  }
+  html { scroll-behavior: smooth; }
+  a, .kachel, .knopf, .kopf nav a { transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease; }
+  .kachel:hover { transform: translateY(-3px); }
+  .knopf:hover { transform: translateY(-1px); }
+  .punkt-lebt::after { animation: puls 2.6s ease-out infinite; }
+  .topologie .signal { animation: signal 7s linear infinite; }
+  .topologie .signal-2 { animation-duration: 9s; animation-delay: -4s; }
+  /* Einblenden beim Scrollen: Klassen setzt js/seite.js; ohne JavaScript bleibt alles sichtbar */
+  .ein { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .ein.da { opacity: 1; transform: none; }
 }
+@keyframes puls { 0% { opacity: 0.9; transform: scale(0.6); } 100% { opacity: 0; transform: scale(2.1); } }
+@keyframes signal { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -1446; } }
 
 @media print {
-  .sprunglink,
-  nav {
-    display: none;
-  }
+  .kopf, .verzeichnis, .topologie { display: none; }
+  .portraet { box-shadow: none; }
+  .portraet::after { display: none; }
+  body { background-color: #fff; color: #000; }
 }

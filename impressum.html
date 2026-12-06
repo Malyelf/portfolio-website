@@ -7,12 +7,13 @@
   <meta name="description" content="Impressum der Seite von Martin Kempa.">
   <link rel="icon" href="bilder/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/stil.css">
+  <script src="js/seite.js" defer></script>
 </head>
 <body>
   <a class="sprunglink" href="#inhalt">Zum Inhalt springen</a>
   <header class="kopf">
     <div class="rahmen kopf-innen">
-      <a class="marke" href="index.html">Martin Kempa</a>
+      <a class="marke" href="index.html"><span class="punkt" aria-hidden="true"></span>Martin Kempa</a>
       <nav aria-label="Hauptnavigation">
         <ul>
           <li><a href="index.html">Start</a></li>
@@ -25,19 +26,26 @@
   </header>
   <main id="inhalt" tabindex="-1">
     <div class="rahmen">
-      <h1>Impressum</h1>
-      <section aria-labelledby="angaben">
-        <h2 id="angaben">Angaben gemäß § 5 DDG</h2>
-        <address>
-          Martin Kempa<br>
-          Renatastraße 10<br>
-          45130 Essen
-        </address>
-      </section>
-      <section aria-labelledby="kontakt">
-        <h2 id="kontakt">Kontakt</h2>
-        <p>E-Mail: <a href="mailto:kontakt@marcinsgeekom.de">kontakt@marcinsgeekom.de</a></p>
-      </section>
+      <div class="seitenkopf">
+        <p class="vorzeile">Rechtliches</p>
+        <h1>Impressum</h1>
+      </div>
+      <div class="fall">
+        <div class="lesespalte">
+          <section aria-labelledby="angaben">
+            <h2 id="angaben">Angaben gemäß § 5 DDG</h2>
+            <address>
+              Martin Kempa<br>
+              Renatastraße 10<br>
+              45130 Essen
+            </address>
+          </section>
+              <section aria-labelledby="kontakt">
+            <h2 id="kontakt">Kontakt</h2>
+            <p>E-Mail: <a href="mailto:kontakt@marcinsgeekom.de">kontakt@marcinsgeekom.de</a></p>
+          </section>
+            </div>
+      </div>
     </div>
   </main>
   <footer class="fuss">
@@ -48,7 +56,7 @@
           <li><a href="datenschutz.html">Datenschutz</a></li>
         </ul>
       </nav>
-      <p>Diese Seite verwendet keine Cookies, kein Tracking und keine externen Ressourcen.</p>
+      <p><span class="punkt" aria-hidden="true"></span>Diese Seite verwendet keine Cookies, kein Tracking und keine externen Ressourcen.</p>
     </div>
   </footer>
 </body>

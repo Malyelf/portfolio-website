@@ -7,12 +7,13 @@
   <meta name="description" content="HomeLab von Martin Kempa: Proxmox, Proxmox Backup Server und Container.">
   <link rel="icon" href="bilder/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/stil.css">
+  <script src="js/seite.js" defer></script>
 </head>
 <body>
   <a class="sprunglink" href="#inhalt">Zum Inhalt springen</a>
   <header class="kopf">
     <div class="rahmen kopf-innen">
-      <a class="marke" href="index.html">Martin Kempa</a>
+      <a class="marke" href="index.html"><span class="punkt" aria-hidden="true"></span>Martin Kempa</a>
       <nav aria-label="Hauptnavigation">
         <ul>
           <li><a href="index.html">Start</a></li>
@@ -25,21 +26,25 @@
   </header>
   <main id="inhalt" tabindex="-1">
     <div class="rahmen">
-      <p class="zurueck"><a href="projekte.html">Zurück zur Projektübersicht</a></p>
+      <div class="seitenkopf">
+        <p class="zurueck"><a href="projekte.html">Zurück zur Projektübersicht</a></p>
+        <p class="vorzeile">Projekt</p>
+        <h1>HomeLab</h1>
+        <p class="lead">Eigene Heimumgebung für Betrieb, Sicherung und Wiederherstellung.</p>
+      </div>
 
-      <h1>HomeLab</h1>
-      <p>Eigene Heimumgebung für Betrieb, Sicherung und Wiederherstellung.</p>
+      <div class="lesespalte">
+        <section aria-labelledby="bausteine">
+          <h2 id="bausteine">Bausteine</h2>
+          <ul class="bausteine">
+            <li>Proxmox</li>
+            <li>Proxmox Backup Server (PBS)</li>
+            <li>Container</li>
+          </ul>
+        </section>
 
-      <section aria-labelledby="bausteine">
-        <h2 id="bausteine">Bausteine</h2>
-        <ul>
-          <li>Proxmox</li>
-          <li>Proxmox Backup Server (PBS)</li>
-          <li>Container</li>
-        </ul>
-      </section>
-
-      <p class="hinweis">Adressen und Hostnamen der Umgebung werden auf dieser Seite nicht genannt.</p>
+        <p class="hinweis">Adressen und Hostnamen der Umgebung werden auf dieser Seite nicht genannt.</p>
+      </div>
     </div>
   </main>
   <footer class="fuss">
@@ -50,7 +55,7 @@
           <li><a href="datenschutz.html">Datenschutz</a></li>
         </ul>
       </nav>
-      <p>Diese Seite verwendet keine Cookies, kein Tracking und keine externen Ressourcen.</p>
+      <p><span class="punkt" aria-hidden="true"></span>Diese Seite verwendet keine Cookies, kein Tracking und keine externen Ressourcen.</p>
     </div>
   </footer>
 </body>

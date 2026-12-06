@@ -7,12 +7,13 @@
   <meta name="description" content="Werdegang von Martin Kempa: Ausbildung, Studium, Zertifikat und Praktikum.">
   <link rel="icon" href="bilder/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/stil.css">
+  <script src="js/seite.js" defer></script>
 </head>
 <body>
   <a class="sprunglink" href="#inhalt">Zum Inhalt springen</a>
   <header class="kopf">
     <div class="rahmen kopf-innen">
-      <a class="marke" href="index.html">Martin Kempa</a>
+      <a class="marke" href="index.html"><span class="punkt" aria-hidden="true"></span>Martin Kempa</a>
       <nav aria-label="Hauptnavigation">
         <ul>
           <li><a href="index.html">Start</a></li>
@@ -25,44 +26,58 @@
   </header>
   <main id="inhalt" tabindex="-1">
     <div class="rahmen">
-      <h1>Werdegang</h1>
+      <div class="seitenkopf">
+        <p class="vorzeile">Ausbildung, Studium, Zertifikat und Praktikum</p>
+        <div class="kopfzeile">
+          <p class="portraet portraet-klein"><img src="bilder/portraet-400.jpg" srcset="bilder/portraet-400.jpg 400w, bilder/portraet-800.jpg 800w" sizes="(min-width: 1760px) 108px, (min-width: 896px) 96px, 68px" width="400" height="499" loading="lazy" decoding="async" alt="Porträt von Martin Kempa"></p>
+          <h1>Werdegang</h1>
+        </div>
+      </div>
 
-      <section aria-labelledby="ausbildung">
-        <h2 id="ausbildung">Ausbildung</h2>
-        <dl class="stationen">
-          <div>
-            <dt>Fachinformatiker für Systemintegration (IHK)</dt>
-            <dd>Abschlussprüfung 2026 bestanden.</dd>
+      <ol class="zeitleiste">
+        <li>
+          <p class="zeit">2026</p>
+          <div class="station">
+            <h2 id="ausbildung">Fachinformatiker für Systemintegration (IHK)</h2>
+            <p>Abschlussprüfung 2026 bestanden.</p>
+            <p>Projektarbeit zur Abschlussprüfung: <a href="projekt-ihk.html">IHK-Projektarbeit 2026</a></p>
           </div>
-          <div>
-            <dt>Umschulung 2024–2026</dt>
-            <dd>Deutsche Angestellten-Akademie (DAA).</dd>
+        </li>
+        <li>
+          <p class="zeit">2025–2026</p>
+          <div class="station">
+            <h2 id="praktikum">Praktikum</h2>
+            <p>Praktikum in der öffentlichen IT-Verwaltung NRW (2025–2026)</p>
+            <h3>Inhalte</h3>
+            <ul class="zeilen">
+              <li>Linux- und Windows-Systemadministration (Einarbeitung)</li>
+              <li>Technische Aufbauplanung</li>
+              <li>Installation und Test eines webbasierten IT-Dienstes</li>
+              <li>Systemdokumentation mit Netzplänen und Architekturskizzen</li>
+            </ul>
           </div>
-        </dl>
-        <p>Projektarbeit zur Abschlussprüfung: <a href="projekt-ihk.html">IHK-Projektarbeit 2026</a></p>
-      </section>
-
-      <section aria-labelledby="studium">
-        <h2 id="studium">Studium</h2>
-        <p>Studium der Mathematik mit Nebenfach Informatik an der Universität Essen und der FernUniversität in Hagen: Diplomvorprüfung bestanden, Hauptstudium und Nebenfach Informatik abgeschlossen, ohne Diplomarbeit.</p>
-      </section>
-
-      <section aria-labelledby="zertifikat">
-        <h2 id="zertifikat">Zertifikat</h2>
-        <p>LPI Linux Essentials</p>
-      </section>
-
-      <section aria-labelledby="praktikum">
-        <h2 id="praktikum">Praktikum</h2>
-        <p>Praktikum in der öffentlichen IT-Verwaltung NRW (2025–2026)</p>
-        <h3>Inhalte</h3>
-        <ul>
-          <li>Linux- und Windows-Systemadministration (Einarbeitung)</li>
-          <li>Technische Aufbauplanung</li>
-          <li>Installation und Test eines webbasierten IT-Dienstes</li>
-          <li>Systemdokumentation mit Netzplänen und Architekturskizzen</li>
-        </ul>
-      </section>
+        </li>
+        <li>
+          <p class="zeit">2024–2026</p>
+          <div class="station">
+            <h2 id="umschulung">Umschulung 2024–2026</h2>
+            <p>Deutsche Angestellten-Akademie (DAA).</p>
+          </div>
+        </li>
+        <li class="ohne-jahr">
+          <p class="zeit">Zertifikat</p>
+          <div class="station">
+            <h2 id="zertifikat">LPI Linux Essentials</h2>
+          </div>
+        </li>
+        <li class="ohne-jahr">
+          <p class="zeit">Studium</p>
+          <div class="station">
+            <h2 id="studium">Mathematik mit Nebenfach Informatik</h2>
+            <p>Studium der Mathematik mit Nebenfach Informatik an der Universität Essen und der FernUniversität in Hagen: Diplomvorprüfung bestanden, Hauptstudium und Nebenfach Informatik abgeschlossen, ohne Diplomarbeit.</p>
+          </div>
+        </li>
+      </ol>
     </div>
   </main>
   <footer class="fuss">
@@ -73,7 +88,7 @@
           <li><a href="datenschutz.html">Datenschutz</a></li>
         </ul>
       </nav>
-      <p>Diese Seite verwendet keine Cookies, kein Tracking und keine externen Ressourcen.</p>
+      <p><span class="punkt" aria-hidden="true"></span>Diese Seite verwendet keine Cookies, kein Tracking und keine externen Ressourcen.</p>
     </div>
   </footer>
 </body>

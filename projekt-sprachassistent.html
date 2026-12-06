@@ -7,12 +7,13 @@
   <meta name="description" content="Privates Projekt von Martin Kempa: ein Sprachassistent, der auf Deutsch zuhört, antwortet und einen LG-Fernseher mit webOS bedient.">
   <link rel="icon" href="bilder/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/stil.css">
+  <script src="js/seite.js" defer></script>
 </head>
 <body>
   <a class="sprunglink" href="#inhalt">Zum Inhalt springen</a>
   <header class="kopf">
     <div class="rahmen kopf-innen">
-      <a class="marke" href="index.html">Martin Kempa</a>
+      <a class="marke" href="index.html"><span class="punkt" aria-hidden="true"></span>Martin Kempa</a>
       <nav aria-label="Hauptnavigation">
         <ul>
           <li><a href="index.html">Start</a></li>
@@ -25,163 +26,187 @@
   </header>
   <main id="inhalt" tabindex="-1">
     <div class="rahmen">
-      <p class="zurueck"><a href="projekte.html">Zurück zur Projektübersicht</a></p>
-
-      <h1>Sprachassistent mit Fernseher-Bedienung</h1>
-      <ul class="eckdaten">
-        <li>Privates Projekt im eigenen Heimnetz</li>
-        <li>Zu Hause im Einsatz</li>
-        <li>Schwerpunkt: Variante mit Gemini Live</li>
-      </ul>
-      <p>Ein Sprachassistent, der auf Deutsch zuhört, antwortet und einen LG-Fernseher mit webOS bedient. Er läuft in einem Linux-Container auf einem Proxmox-Server und steuert den Fernseher über Home Assistant. Die Sprachverarbeitung übernimmt wahlweise ein Echtzeit-Sprachmodell von Google (Gemini Live) oder von OpenAI (Realtime).</p>
-      <p class="hinweis">Der Assistent ist bei mir zu Hause im Einsatz. Er ist für den eigenen Haushalt gebaut und kein Produkt für andere. Was noch nicht systematisch gemessen ist, steht unten unter <a href="#stand">Stand und offene Punkte</a>.</p>
-
-      <section aria-labelledby="nutzen">
-        <h2 id="nutzen">Was man damit tun kann</h2>
-        <p>Die Beispiele gelten für beide Sprachmodelle; die Gemini-Variante nutzt dieselben Werkzeuge, Prüfungen und Grenzen wie die OpenAI-Variante.</p>
-        <ul>
-          <li><strong>Wiedergabe:</strong> „Pause“, „Weiter“, „Stopp“, „Starte“. Die Wörter wirken appübergreifend; live geprüft sind nur Plex und YouTube.</li>
-          <li><strong>Lautstärke:</strong> lauter, leiser, auf einen Wert setzen, Stumm an oder aus.</li>
-          <li><strong>Quelle oder App wechseln:</strong> erlaubt sind nur Plex, Netflix, Prime Video, Disney+, YouTube und der Eingang „Amazon OTT“.</li>
-          <li><strong>Grundbefehle:</strong> LG-Startseite („Hauptmenü“), „Zurück“, „Fernseher aus“ und die Abfrage des Fernseher-Zustands.</li>
-          <li><strong>YouTube:</strong> „Suche …“ oder „Spiele …“. Das Programm öffnet die Suche, startet den ersten Treffer und liest zurück, ob die Wiedergabe läuft.</li>
-          <li><strong>Netflix:</strong> Die Suchseite mit Treffern wird geöffnet; abgespielt wird dort nicht.</li>
-          <li><strong>Filmtitel finden:</strong> Aus einer ungenauen Beschreibung wird der Titel ermittelt, angesagt und geöffnet, aber nicht abgespielt.</li>
-          <li><strong>Auskünfte:</strong> Uhrzeit, Wetter (Open-Meteo) und Internetfragen.</li>
-          <li><strong>„Stimme aus“</strong> beendet den Assistenten.</li>
-          <li><strong>Kaufen und Leihen</strong> löst der Assistent nie selbst aus.</li>
-        </ul>
-        <p>Aufgaben, die über die festen Fernseher-Werkzeuge hinausgehen (etwa Menüs, Titel wählen oder Texteingabe), gehen als Auftrag an einen „Kopf“: einen zweiten, stärkeren KI-Agenten. Zuerst wird Claude Code angesprochen; steht dieser Weg nicht zur Verfügung, übernimmt Codex.</p>
-        <p>Über den Kopf kann der Assistent auch bei der Untersuchung des Heimnetzes helfen, zum Beispiel Zustände und Fehler von Geräten und Diensten abfragen und erklären. Dafür gilt eine feste Regel: Diagnose geschieht direkt, Änderungen an Netz und Servern erst nach einer kurzen gesprochenen Bestätigung.</p>
-        <h3>Ein- und Ausschalten am Fernseher</h3>
-        <p>Auf dem Fernseher liegt eine kleine eigene App. Sie zeigt, ob der Assistent aus ist, startet oder läuft, und hat eine einzige Schaltfläche: „Starten“ oder „Beenden“. Nach dem Starten schließt sie sich von selbst, damit sie das Fernsehbild nicht verdeckt. So lässt sich der Assistent mit der Fernbedienung ein- und ausschalten, ohne dass ein Rechner nötig ist.</p>
-        <p>Zum Gesamtprojekt gehört außerdem ein Web-Dashboard als Fernbedienung für Mac und Android, mit Tasten, Eingängen, einer App-Suche mit 20 gemeldeten Apps und einer Seite „Bild &amp; Kino“ mit Live-Bildwerten.</p>
-      </section>
-
-      <section aria-labelledby="ablauf">
-        <h2 id="ablauf">Wie es funktioniert</h2>
-        <p>Der Weg von der gesprochenen Anweisung bis zur Aktion am Fernseher in der Gemini-Variante. Vereinfachte eigene Darstellung, ohne Adressen und Hostnamen.</p>
-        <ol class="kette">
-          <li><span class="kette-titel">Mikrofon</span> <span class="kette-text">Bluetooth-Headset, 16 kHz mono</span></li>
-          <li><span class="kette-titel">Client und Brücke</span> <span class="kette-text">Python-Client; die Brücke übersetzt zur Gemini Live API</span></li>
-          <li><span class="kette-titel">Sprachmodell</span> <span class="kette-text">hört, versteht und ruft ein Werkzeug auf</span></li>
-          <li><span class="kette-titel">Prüfung im Client</span> <span class="kette-text">feste Werkzeugtabelle, keine Shell</span></li>
-          <li><span class="kette-titel">Ausführung</span> <span class="kette-text">Home Assistant steuert den Fernseher</span></li>
-          <li><span class="kette-titel">Rückmeldung</span> <span class="kette-text">gelungene Befehle bleiben wortlos</span></li>
-          <li><span class="kette-titel">Sprachausgabe</span> <span class="kette-text">am Fernseher oder über das Headset</span></li>
-        </ol>
-        <ol>
-          <li><strong>Mikrofon:</strong> Ein Bluetooth-Headset liefert den Ton mit 16 kHz mono. Der Audiodienst läuft auf dem Proxmox-Host und wird dem Container schreibgeschützt bereitgestellt.</li>
-          <li><strong>Client und Brücke:</strong> Der Client (Python) spricht intern das OpenAI-Realtime-Protokoll. Eine Brücke übersetzt die Ereignisse in beide Richtungen zur Gemini Live API. Die Gesprächslogik wird dadurch nicht doppelt gebaut.</li>
-          <li><strong>Sprachmodell:</strong> <code>gemini-4-live</code> mit der Stimme „Charon“ in deutscher Sprache. Es hört, versteht und ruft Funktionen auf (Werkzeugaufruf).</li>
-          <li><strong>Prüfung im Client:</strong> Der Aufruf wird gegen eine feste Werkzeugtabelle geprüft (Argumentliste, Werte, Zeitlimit; keine Shell). Dem Modell kommen nur kurze, feste Rückmeldungen zurück.</li>
-          <li><strong>Ausführung:</strong> Ein Skript ruft Home Assistant auf und liest den Zustand zurück. Home Assistant steuert den Fernseher über die offizielle webOS-Integration.</li>
-          <li><strong>Rückmeldung:</strong> Gelungene Steuerbefehle bleiben wortlos, weil jede gesprochene Antwort den Film pausieren würde. Gesprochen wird nur bei Zustandsabfragen und Fehlern.</li>
-          <li><strong>Sprachausgabe:</strong> Die Antwort geht als Ton an einen Empfänger für den LG-Fernseher. Dieser pausiert vorher einen laufenden Film. Der Film läuft nach 3 Sekunden Ruhe von selbst weiter, aber nur, wenn die eigene Antwort ihn angehalten hat. Alternativ spielt das Headset die Antwort ab.</li>
-        </ol>
-        <h3>Besonderheiten von Gemini Live und ihre Lösung in der Brücke</h3>
-        <ul>
-          <li><strong>Kein erzwungener Werkzeugaufruf:</strong> Spricht das Modell ohne Aufruf, meldet die Brücke dem Client „selbst antworten“; der Client entscheidet dann.</li>
-          <li><strong>Keine Abbruchnachricht:</strong> Spricht der Nutzer hinein, bricht Gemini selbst ab; die Brücke verwirft den Rest.</li>
-          <li><strong>Keine harte Antwortgrenze:</strong> Die Brücke rechnet Tokens in Sprechdauer um (300 Tokens entsprechen 10 Sekunden) und schneidet dann ab.</li>
-          <li><strong>Sitzungs-Wiederaufnahme:</strong> Eine Verbindung hält nur rund 10 Minuten. Bei Abbruch baut die Brücke die Sitzung neu auf, für den Client unsichtbar. Geprüft ist ein Verbindungswechsel mitten im Gespräch, bei dem der Zusammenhang erhalten blieb; ein echter Wechsel nach 10 Minuten wurde nicht abgewartet.</li>
-          <li><strong>Google-Suche:</strong> Die Suche ist ein eingebautes Werkzeug der Live-Sitzung; das Modell antwortet selbst. Der erste Ton kam im Test 2,0 bis 2,3 Sekunden nach dem Satzende. Ein Satz, der vor einem Werkzeugaufruf gesprochen wurde, führt zur Ablehnung des Aufrufs; der Befehl muss dann wiederholt werden.</li>
-        </ul>
-      </section>
-
-      <section aria-labelledby="entscheidungen">
-        <h2 id="entscheidungen">Technische Entscheidungen und Gründe</h2>
-        <ul>
-          <li><strong>Zwei Sprachmodelle, eine Brücke.</strong> Gemini ist als zweiter, umschaltbarer Sprachteil gebaut. Die OpenAI-Variante verhält sich wie vorher; ohne Gemini-Einstellung wird die Brücke nicht geladen.</li>
-          <li><strong>Suche live statt über einen zweiten Agenten.</strong> Die Suche über Claude Code dauerte 11 bis 21 Sekunden und war zu lang. Live sind es rund 2 Sekunden bis zum ersten Ton.</li>
-          <li><strong>Das Ziel „etwa 1 Sekunde“ ist nicht erreichbar.</strong> Der Server erkennt das Satzende erst 1,2 bis 1,3 Sekunden nach dem letzten Wort. Eine kürzere Sprechpause brachte kaum Gewinn bei höherem Abschneide-Risiko und wurde nicht übernommen.</li>
-          <li><strong>Stets ein Werkzeugaufruf als erste Reaktion.</strong> Anlass: Das kleine Sprachmodell redete zu lang, und der Assistent sollte aus dem Zusammenhang handeln. Bei OpenAI ist das eine Einstellung der Schnittstelle, bei Gemini bildet die Brücke es nach.</li>
-          <li><strong>Fernsehbefehle wortlos und sofort,</strong> Rückfrage nur für alles andere. Das war eine Entscheidung nach dem ersten echten Gespräch.</li>
-          <li><strong>Echo-Behandlung.</strong> Das Mikrofon wird zurückgehalten, solange die Antwort hörbar ist. Überschreitet der Pegel eine Schwelle, wird die Ausgabe sofort gestoppt (Unterbrechen durch Hineinsprechen). Die Standardwerte sind angenommen, nicht im Raum gemessen.</li>
-          <li><strong>Eine abgelehnte oder nicht mögliche Ausgabe am Fernseher beendet die Sitzung nicht.</strong> Die Antwort kommt dann über das Headset.</li>
-        </ul>
-        <h3>Weitere Varianten</h3>
-        <ul>
-          <li><strong>OpenAI-Variante:</strong> derselbe Assistent mit dem Echtzeitmodell <code>gpt-realtime-2.1</code> und der Stimme „Cedar“; ein kleineres Modell ist die günstigere Wahl.</li>
-          <li><strong>Dolmetscher:</strong> derselbe Assistent mit dem großen OpenAI-Echtzeitmodell, für Übersetzungen und Gäste (bessere Aussprache in Fremdsprachen).</li>
-        </ul>
-      </section>
-
-      <section aria-labelledby="sicherheit">
-        <h2 id="sicherheit">Sicherheit und Kostenkontrolle</h2>
-        <ul>
-          <li><strong>Feste Kostengrenzen je Sitzung und je Tag</strong> (2 US-Dollar je Sitzung, 5 US-Dollar je Tag; für Gemini mit eigener Tagessumme). Bei Erreichen endet die Sitzung. Suchen sind in der Gemini-Variante auf 30 je Gespräch und 150 je Tag begrenzt; ist die Grenze erreicht, wird die Suche abgeschaltet.</li>
-          <li><strong>Werkzeugtabelle statt freier Befehle.</strong> Es gibt keine Shell, Argumente werden geprüft, unbekannte Werkzeuge werden abgelehnt, und nach einer Zeitüberschreitung wird nicht wiederholt.</li>
-          <li><strong>Begrenzte Wirkung.</strong> Lautstärke höchstens 30 und je Aufruf höchstens +10. Kritische Befehle (Startseite, Zurück, Aus) laufen je Wortwechsel nur einmal.</li>
-          <li><strong>Plausibilitätsprüfungen unabhängig vom Modell.</strong> Abspielen nur mit einem Abspielwort in der Mitschrift; „Fernseher aus“ nur, wenn die Mitschrift den Fernseher nennt; „Stimme aus“ beendet nur die Sprachsitzung.</li>
-          <li><strong>Kaufen, Leihen und Abonnieren</strong> lösen nie einen Abspielbefehl aus, sondern nur eine Rückfrage.</li>
-          <li><strong>Rückfrage vor heiklen Eingriffen.</strong> Aufträge an den Kopf starten sofort, außer bei einer geschützten Maßnahme (Kosten, E-Mail-Versand, Löschen, Installieren, Änderungen an Netzwerk und Servern, Konten und Rechte). Dann spricht der Assistent die Maßnahme aus, und es gilt erst ein gesprochenes oder getipptes Ja, das nur nach einer neuen Äußerung und einer eindeutigen Mitschrift akzeptiert wird.</li>
-          <li><strong>Eingeschränkter Kopf.</strong> Claude Code läuft in einem Modus, der alles verweigert, was eine Rückfrage bräuchte. Dazu kommen eine Liste verbotener Optionen, Schreibrechte nur im Projektordner, eine Sperre für Verzeichnisse mit Zugangsdaten und eine Shell nur in einer Sandbox oder über eine feste Positivliste von Befehlsanfängen. Ehrliche Grenze: Ein Skript aus der Direktliste läuft unbeschränkt; die Direktliste ist die eigentliche Vertrauensgrenze.</li>
-          <li><strong>Geschützte Regeln.</strong> Die Verhaltensregeln und die Konfiguration des Assistenten sind Dateien, die der Assistent selbst nicht ändern kann. Regeln lassen sich also nicht per Sprache umschreiben.</li>
-          <li><strong>Schalter mit nur drei Befehlen.</strong> Die App am Fernseher spricht mit einem kleinen Schalterdienst im Container. Er kennt genau drei Befehle (Zustand abfragen, starten, beenden), nimmt Anfragen nur vom Fernseher und nur mit einem geheimen Schlüssel an und kann nichts anderes als den Assistenten starten und beenden.</li>
-          <li><strong>Zugangsdaten</strong> liegen in einer Datei mit eng gesetzten Rechten. Der Client verweigert den Start bei falschen Rechten und gibt den Schlüssel nie aus.</li>
-          <li><strong>Diagnoseprotokoll ohne Gesprächsinhalt.</strong> Ein zusätzliches Gesprächsprotokoll für die Fehlersuche ist lokal und abschaltbar.</li>
-        </ul>
-      </section>
-
-      <section aria-labelledby="tests">
-        <h2 id="tests">Tests</h2>
-        <ul class="belege">
-          <li><strong>Über 1000</strong> automatische Tests im Sprachteil, davon 161 für die Gemini-Anbindung. Es sind Offline-Tests mit Attrappen.</li>
-          <li><strong>Stiller Test am echten Gemini-Dienst</strong> Aufnahmen aus Tondateien, Ausgabe in Tondateien, Werkzeuge als Attrappen; geprüft wurden dabei auch Google-Suche, Werkzeugaufrufe und Wiederaufnahme. Das war die einzige Messung am echten Dienst.</li>
-          <li><strong>Messung der Treffsicherheit</strong> OpenAI-Variante im Textmodus mit Attrappen: Mit dem kleinen Modell bestanden nach den Anpassungen 58 von 69 Äußerungen (84,1 %, vorher 48) und 89 von allen 102 Szenarien (87,3 %). Das große Modell bestand 17 von 17 Fällen einer Kernauswahl. Das Ziel von 95 % wurde mit dem kleinen Modell nicht erreicht.</li>
-          <li><strong>0 Fälle</strong> von ungefragt abgespieltem Film, erfundenen Werkzeugnamen oder geschützten Maßnahmen ohne Freigabe in allen Läufen dieser Messung.</li>
-        </ul>
-        <p>Für die Gemini-Variante gibt es das Auswertungswerkzeug, aber noch keine Messwerte zur Treffsicherheit.</p>
-      </section>
-
-      <section aria-labelledby="stand">
-        <h2 id="stand">Stand und offene Punkte</h2>
-        <h3>Läuft und ist belegt</h3>
-        <ul>
-          <li>Fernbedienungs-Dashboard in Home Assistant.</li>
-          <li>Ein- und Ausschalten des Assistenten über die App am Fernseher.</li>
-          <li>Echte Fernseher-Befehle über Home Assistant: Aus und Ein, Lautstärke, Apps, Eingänge.</li>
-          <li>Im Container: Mikrofon und Ausgabe über das Bluetooth-Headset; ein gesprochenes „Stimme aus“ beendet die Sitzung.</li>
-          <li>Gemini-Live-Sitzung stumm gegen den echten Dienst getestet, einschließlich Google-Suche, Werkzeugaufrufen und Wiederaufnahme.</li>
-          <li>YouTube-Suche mit Start am Gerät.</li>
-        </ul>
-        <h3>Noch nicht systematisch gemessen</h3>
-        <ul>
-          <li>Hörbarkeit und Klang am Fernseher, der Vorlauf vor Antwort und Film und die Qualität über längere Dauer.</li>
-          <li>Sprecherkennung bei laufendem Fernsehton, Unterbrechen mit echtem Nachhall, ein echter Verbindungswechsel nach 10 Minuten.</li>
-          <li>Antworten mit Suche können bei gleicher Frage unterschiedlich ausfallen.</li>
-          <li>Mehrere Apps (Prime Video, Disney+, Plex, Apple TV, RTL+) haben keine direkte Textsuche.</li>
-          <li>Die YouTube-Suche in der laufenden App ist gebaut und offline getestet, aber am Gerät noch nicht ausgeführt.</li>
-          <li>Ein echtes Android-Gerät hat das Dashboard noch nicht bestätigt.</li>
-        </ul>
-      </section>
-
-      <section aria-labelledby="technik">
-        <h2 id="technik">Eingesetzte Technik</h2>
+      <div class="seitenkopf">
+        <p class="zurueck"><a href="projekte.html">Zurück zur Projektübersicht</a></p>
+        <p class="vorzeile">Fallstudie</p>
+        <h1>Sprachassistent mit Fernseher-Bedienung</h1>
         <ul class="eckdaten">
-          <li>Proxmox VE</li>
-          <li>LXC (Debian 13)</li>
-          <li>Home Assistant OS (VM)</li>
-          <li>webOS-Integration</li>
-          <li>Wake-on-LAN</li>
-          <li>MQTT mit TLS</li>
-          <li>REST und WebSocket</li>
-          <li>Python 3.13</li>
-          <li>Node.js</li>
-          <li>PulseAudio/ALSA</li>
-          <li>Bluetooth HFP</li>
-          <li>Rust-Helfer und GStreamer (Audio)</li>
-          <li>OpenAI Realtime API</li>
-          <li>Google Gemini Live API</li>
-          <li>OpenAI Responses API</li>
-          <li>Codex CLI</li>
-          <li>Claude Code (Sandbox, Berechtigungsregeln)</li>
-          <li>Open-Meteo</li>
-          <li>Unit-Tests (unittest, <code>node --test</code>)</li>
-          <li>Konfiguration als JSON</li>
+          <li>Privates Projekt im eigenen Heimnetz</li>
+          <li>Zu Hause im Einsatz</li>
+          <li>Schwerpunkt: Variante mit Gemini Live</li>
         </ul>
-      </section>
+        <dl class="kurzfassung">
+          <div><dt>Aufgabe</dt><dd>Ein Sprachassistent, der auf Deutsch zuhört, antwortet und einen LG-Fernseher mit webOS bedient.</dd></div>
+          <div><dt>Lösung</dt><dd>Er läuft in einem Linux-Container auf einem Proxmox-Server und steuert den Fernseher über Home Assistant. Die Sprachverarbeitung übernimmt wahlweise ein Echtzeit-Sprachmodell von Google (Gemini Live) oder von OpenAI (Realtime).</dd></div>
+          <div><dt>Ergebnis</dt><dd>Der Assistent ist bei mir zu Hause im Einsatz. Er ist für den eigenen Haushalt gebaut und kein Produkt für andere.</dd></div>
+        </dl>
+        <p class="hinweis">Was noch nicht systematisch gemessen ist, steht unten unter <a href="#stand">Stand und offene Punkte</a>.</p>
+      </div>
+        <ul class="zahlenband" aria-label="Kennzahlen">
+          <li><b>&gt; 1000</b> <span>automatische Tests im Sprachteil (Offline-Tests mit Attrappen)</span></li>
+          <li><b>161</b> <span>Tests für die Gemini-Anbindung</span></li>
+          <li><b>2,0–2,3 s</b> <span>bis zum ersten Ton bei der Google-Suche im Test</span></li>
+          <li><b>0 Fälle</b> <span>von ungefragt abgespieltem Film in allen Läufen der Messung der Treffsicherheit (OpenAI-Variante im Textmodus mit Attrappen)</span></li>
+        </ul>
+
+      <div class="fall">
+        <aside class="verzeichnis">
+          <nav class="verzeichnis-innen" aria-label="Inhalt dieser Seite">
+            <p class="etikett">Auf dieser Seite</p>
+            <ol>
+              <li><a href="#nutzen">Was man damit tun kann</a></li>
+              <li><a href="#ablauf">Wie es funktioniert</a></li>
+              <li><a href="#entscheidungen">Technische Entscheidungen und Gründe</a></li>
+              <li><a href="#sicherheit">Sicherheit und Kostenkontrolle</a></li>
+              <li><a href="#tests">Tests</a></li>
+              <li><a href="#stand">Stand und offene Punkte</a></li>
+              <li><a href="#technik">Eingesetzte Technik</a></li>
+            </ol>
+          </nav>
+        </aside>
+        <div class="lesespalte">
+          <section aria-labelledby="nutzen">
+            <h2 id="nutzen">Was man damit tun kann</h2>
+            <p>Die Beispiele gelten für beide Sprachmodelle; die Gemini-Variante nutzt dieselben Werkzeuge, Prüfungen und Grenzen wie die OpenAI-Variante.</p>
+            <ul>
+              <li><strong>Wiedergabe:</strong> „Pause“, „Weiter“, „Stopp“, „Starte“. Die Wörter wirken appübergreifend; live geprüft sind nur Plex und YouTube.</li>
+              <li><strong>Lautstärke:</strong> lauter, leiser, auf einen Wert setzen, Stumm an oder aus.</li>
+              <li><strong>Quelle oder App wechseln:</strong> erlaubt sind nur Plex, Netflix, Prime Video, Disney+, YouTube und der Eingang „Amazon OTT“.</li>
+              <li><strong>Grundbefehle:</strong> LG-Startseite („Hauptmenü“), „Zurück“, „Fernseher aus“ und die Abfrage des Fernseher-Zustands.</li>
+              <li><strong>YouTube:</strong> „Suche …“ oder „Spiele …“. Das Programm öffnet die Suche, startet den ersten Treffer und liest zurück, ob die Wiedergabe läuft.</li>
+              <li><strong>Netflix:</strong> Die Suchseite mit Treffern wird geöffnet; abgespielt wird dort nicht.</li>
+              <li><strong>Filmtitel finden:</strong> Aus einer ungenauen Beschreibung wird der Titel ermittelt, angesagt und geöffnet, aber nicht abgespielt.</li>
+              <li><strong>Auskünfte:</strong> Uhrzeit, Wetter (Open-Meteo) und Internetfragen.</li>
+              <li><strong>„Stimme aus“</strong> beendet den Assistenten.</li>
+              <li><strong>Kaufen und Leihen</strong> löst der Assistent nie selbst aus.</li>
+            </ul>
+            <p>Aufgaben, die über die festen Fernseher-Werkzeuge hinausgehen (etwa Menüs, Titel wählen oder Texteingabe), gehen als Auftrag an einen „Kopf“: einen zweiten, stärkeren KI-Agenten. Zuerst wird Claude Code angesprochen; steht dieser Weg nicht zur Verfügung, übernimmt Codex.</p>
+            <p>Über den Kopf kann der Assistent auch bei der Untersuchung des Heimnetzes helfen, zum Beispiel Zustände und Fehler von Geräten und Diensten abfragen und erklären. Dafür gilt eine feste Regel: Diagnose geschieht direkt, Änderungen an Netz und Servern erst nach einer kurzen gesprochenen Bestätigung.</p>
+            <h3>Ein- und Ausschalten am Fernseher</h3>
+            <p>Auf dem Fernseher liegt eine kleine eigene App. Sie zeigt, ob der Assistent aus ist, startet oder läuft, und hat eine einzige Schaltfläche: „Starten“ oder „Beenden“. Nach dem Starten schließt sie sich von selbst, damit sie das Fernsehbild nicht verdeckt. So lässt sich der Assistent mit der Fernbedienung ein- und ausschalten, ohne dass ein Rechner nötig ist.</p>
+            <p>Zum Gesamtprojekt gehört außerdem ein Web-Dashboard als Fernbedienung für Mac und Android, mit Tasten, Eingängen, einer App-Suche mit 20 gemeldeten Apps und einer Seite „Bild &amp; Kino“ mit Live-Bildwerten.</p>
+          </section>
+              <section aria-labelledby="ablauf">
+            <h2 id="ablauf">Wie es funktioniert</h2>
+            <p>Der Weg von der gesprochenen Anweisung bis zur Aktion am Fernseher in der Gemini-Variante. Vereinfachte eigene Darstellung, ohne Adressen und Hostnamen.</p>
+            <ol class="kette">
+              <li><span class="kette-titel">Mikrofon</span> <span class="kette-text">Bluetooth-Headset, 16 kHz mono</span></li>
+              <li><span class="kette-titel">Client und Brücke</span> <span class="kette-text">Python-Client; die Brücke übersetzt zur Gemini Live API</span></li>
+              <li><span class="kette-titel">Sprachmodell</span> <span class="kette-text">hört, versteht und ruft ein Werkzeug auf</span></li>
+              <li><span class="kette-titel">Prüfung im Client</span> <span class="kette-text">feste Werkzeugtabelle, keine Shell</span></li>
+              <li><span class="kette-titel">Ausführung</span> <span class="kette-text">Home Assistant steuert den Fernseher</span></li>
+              <li><span class="kette-titel">Rückmeldung</span> <span class="kette-text">gelungene Befehle bleiben wortlos</span></li>
+              <li><span class="kette-titel">Sprachausgabe</span> <span class="kette-text">am Fernseher oder über das Headset</span></li>
+            </ol>
+            <ol>
+              <li><strong>Mikrofon:</strong> Ein Bluetooth-Headset liefert den Ton mit 16 kHz mono. Der Audiodienst läuft auf dem Proxmox-Host und wird dem Container schreibgeschützt bereitgestellt.</li>
+              <li><strong>Client und Brücke:</strong> Der Client (Python) spricht intern das OpenAI-Realtime-Protokoll. Eine Brücke übersetzt die Ereignisse in beide Richtungen zur Gemini Live API. Die Gesprächslogik wird dadurch nicht doppelt gebaut.</li>
+              <li><strong>Sprachmodell:</strong> <code>gemini-4-live</code> mit der Stimme „Charon“ in deutscher Sprache. Es hört, versteht und ruft Funktionen auf (Werkzeugaufruf).</li>
+              <li><strong>Prüfung im Client:</strong> Der Aufruf wird gegen eine feste Werkzeugtabelle geprüft (Argumentliste, Werte, Zeitlimit; keine Shell). Dem Modell kommen nur kurze, feste Rückmeldungen zurück.</li>
+              <li><strong>Ausführung:</strong> Ein Skript ruft Home Assistant auf und liest den Zustand zurück. Home Assistant steuert den Fernseher über die offizielle webOS-Integration.</li>
+              <li><strong>Rückmeldung:</strong> Gelungene Steuerbefehle bleiben wortlos, weil jede gesprochene Antwort den Film pausieren würde. Gesprochen wird nur bei Zustandsabfragen und Fehlern.</li>
+              <li><strong>Sprachausgabe:</strong> Die Antwort geht als Ton an einen Empfänger für den LG-Fernseher. Dieser pausiert vorher einen laufenden Film. Der Film läuft nach 3 Sekunden Ruhe von selbst weiter, aber nur, wenn die eigene Antwort ihn angehalten hat. Alternativ spielt das Headset die Antwort ab.</li>
+            </ol>
+            <h3>Besonderheiten von Gemini Live und ihre Lösung in der Brücke</h3>
+            <ul>
+              <li><strong>Kein erzwungener Werkzeugaufruf:</strong> Spricht das Modell ohne Aufruf, meldet die Brücke dem Client „selbst antworten“; der Client entscheidet dann.</li>
+              <li><strong>Keine Abbruchnachricht:</strong> Spricht der Nutzer hinein, bricht Gemini selbst ab; die Brücke verwirft den Rest.</li>
+              <li><strong>Keine harte Antwortgrenze:</strong> Die Brücke rechnet Tokens in Sprechdauer um (300 Tokens entsprechen 10 Sekunden) und schneidet dann ab.</li>
+              <li><strong>Sitzungs-Wiederaufnahme:</strong> Eine Verbindung hält nur rund 10 Minuten. Bei Abbruch baut die Brücke die Sitzung neu auf, für den Client unsichtbar. Geprüft ist ein Verbindungswechsel mitten im Gespräch, bei dem der Zusammenhang erhalten blieb; ein echter Wechsel nach 10 Minuten wurde nicht abgewartet.</li>
+              <li><strong>Google-Suche:</strong> Die Suche ist ein eingebautes Werkzeug der Live-Sitzung; das Modell antwortet selbst. Der erste Ton kam im Test 2,0 bis 2,3 Sekunden nach dem Satzende. Ein Satz, der vor einem Werkzeugaufruf gesprochen wurde, führt zur Ablehnung des Aufrufs; der Befehl muss dann wiederholt werden.</li>
+            </ul>
+          </section>
+              <section aria-labelledby="entscheidungen">
+            <h2 id="entscheidungen">Technische Entscheidungen und Gründe</h2>
+            <ul>
+              <li><strong>Zwei Sprachmodelle, eine Brücke.</strong> Gemini ist als zweiter, umschaltbarer Sprachteil gebaut. Die OpenAI-Variante verhält sich wie vorher; ohne Gemini-Einstellung wird die Brücke nicht geladen.</li>
+              <li><strong>Suche live statt über einen zweiten Agenten.</strong> Die Suche über Claude Code dauerte 11 bis 21 Sekunden und war zu lang. Live sind es rund 2 Sekunden bis zum ersten Ton.</li>
+              <li><strong>Das Ziel „etwa 1 Sekunde“ ist nicht erreichbar.</strong> Der Server erkennt das Satzende erst 1,2 bis 1,3 Sekunden nach dem letzten Wort. Eine kürzere Sprechpause brachte kaum Gewinn bei höherem Abschneide-Risiko und wurde nicht übernommen.</li>
+              <li><strong>Stets ein Werkzeugaufruf als erste Reaktion.</strong> Anlass: Das kleine Sprachmodell redete zu lang, und der Assistent sollte aus dem Zusammenhang handeln. Bei OpenAI ist das eine Einstellung der Schnittstelle, bei Gemini bildet die Brücke es nach.</li>
+              <li><strong>Fernsehbefehle wortlos und sofort,</strong> Rückfrage nur für alles andere. Das war eine Entscheidung nach dem ersten echten Gespräch.</li>
+              <li><strong>Echo-Behandlung.</strong> Das Mikrofon wird zurückgehalten, solange die Antwort hörbar ist. Überschreitet der Pegel eine Schwelle, wird die Ausgabe sofort gestoppt (Unterbrechen durch Hineinsprechen). Die Standardwerte sind angenommen, nicht im Raum gemessen.</li>
+              <li><strong>Eine abgelehnte oder nicht mögliche Ausgabe am Fernseher beendet die Sitzung nicht.</strong> Die Antwort kommt dann über das Headset.</li>
+            </ul>
+            <h3>Weitere Varianten</h3>
+            <ul>
+              <li><strong>OpenAI-Variante:</strong> derselbe Assistent mit dem Echtzeitmodell <code>gpt-realtime-2.1</code> und der Stimme „Cedar“; ein kleineres Modell ist die günstigere Wahl.</li>
+              <li><strong>Dolmetscher:</strong> derselbe Assistent mit dem großen OpenAI-Echtzeitmodell, für Übersetzungen und Gäste (bessere Aussprache in Fremdsprachen).</li>
+            </ul>
+          </section>
+              <section aria-labelledby="sicherheit">
+            <h2 id="sicherheit">Sicherheit und Kostenkontrolle</h2>
+            <ul>
+              <li><strong>Feste Kostengrenzen je Sitzung und je Tag</strong> (2 US-Dollar je Sitzung, 5 US-Dollar je Tag; für Gemini mit eigener Tagessumme). Bei Erreichen endet die Sitzung. Suchen sind in der Gemini-Variante auf 30 je Gespräch und 150 je Tag begrenzt; ist die Grenze erreicht, wird die Suche abgeschaltet.</li>
+              <li><strong>Werkzeugtabelle statt freier Befehle.</strong> Es gibt keine Shell, Argumente werden geprüft, unbekannte Werkzeuge werden abgelehnt, und nach einer Zeitüberschreitung wird nicht wiederholt.</li>
+              <li><strong>Begrenzte Wirkung.</strong> Lautstärke höchstens 30 und je Aufruf höchstens +10. Kritische Befehle (Startseite, Zurück, Aus) laufen je Wortwechsel nur einmal.</li>
+              <li><strong>Plausibilitätsprüfungen unabhängig vom Modell.</strong> Abspielen nur mit einem Abspielwort in der Mitschrift; „Fernseher aus“ nur, wenn die Mitschrift den Fernseher nennt; „Stimme aus“ beendet nur die Sprachsitzung.</li>
+              <li><strong>Kaufen, Leihen und Abonnieren</strong> lösen nie einen Abspielbefehl aus, sondern nur eine Rückfrage.</li>
+              <li><strong>Rückfrage vor heiklen Eingriffen.</strong> Aufträge an den Kopf starten sofort, außer bei einer geschützten Maßnahme (Kosten, E-Mail-Versand, Löschen, Installieren, Änderungen an Netzwerk und Servern, Konten und Rechte). Dann spricht der Assistent die Maßnahme aus, und es gilt erst ein gesprochenes oder getipptes Ja, das nur nach einer neuen Äußerung und einer eindeutigen Mitschrift akzeptiert wird.</li>
+              <li><strong>Eingeschränkter Kopf.</strong> Claude Code läuft in einem Modus, der alles verweigert, was eine Rückfrage bräuchte. Dazu kommen eine Liste verbotener Optionen, Schreibrechte nur im Projektordner, eine Sperre für Verzeichnisse mit Zugangsdaten und eine Shell nur in einer Sandbox oder über eine feste Positivliste von Befehlsanfängen. Ehrliche Grenze: Ein Skript aus der Direktliste läuft unbeschränkt; die Direktliste ist die eigentliche Vertrauensgrenze.</li>
+              <li><strong>Geschützte Regeln.</strong> Die Verhaltensregeln und die Konfiguration des Assistenten sind Dateien, die der Assistent selbst nicht ändern kann. Regeln lassen sich also nicht per Sprache umschreiben.</li>
+              <li><strong>Schalter mit nur drei Befehlen.</strong> Die App am Fernseher spricht mit einem kleinen Schalterdienst im Container. Er kennt genau drei Befehle (Zustand abfragen, starten, beenden), nimmt Anfragen nur vom Fernseher und nur mit einem geheimen Schlüssel an und kann nichts anderes als den Assistenten starten und beenden.</li>
+              <li><strong>Zugangsdaten</strong> liegen in einer Datei mit eng gesetzten Rechten. Der Client verweigert den Start bei falschen Rechten und gibt den Schlüssel nie aus.</li>
+              <li><strong>Diagnoseprotokoll ohne Gesprächsinhalt.</strong> Ein zusätzliches Gesprächsprotokoll für die Fehlersuche ist lokal und abschaltbar.</li>
+            </ul>
+          </section>
+              <section aria-labelledby="tests">
+            <h2 id="tests">Tests</h2>
+            <ul class="belege">
+              <li><strong>Über 1000</strong> automatische Tests im Sprachteil, davon 161 für die Gemini-Anbindung. Es sind Offline-Tests mit Attrappen.</li>
+              <li><strong>Stiller Test am echten Gemini-Dienst</strong> Aufnahmen aus Tondateien, Ausgabe in Tondateien, Werkzeuge als Attrappen; geprüft wurden dabei auch Google-Suche, Werkzeugaufrufe und Wiederaufnahme. Das war die einzige Messung am echten Dienst.</li>
+              <li><strong>Messung der Treffsicherheit</strong> OpenAI-Variante im Textmodus mit Attrappen: Mit dem kleinen Modell bestanden nach den Anpassungen 58 von 69 Äußerungen (84,1 %, vorher 48) und 89 von allen 102 Szenarien (87,3 %). Das große Modell bestand 17 von 17 Fällen einer Kernauswahl. Das Ziel von 95 % wurde mit dem kleinen Modell nicht erreicht.</li>
+              <li><strong>0 Fälle</strong> von ungefragt abgespieltem Film, erfundenen Werkzeugnamen oder geschützten Maßnahmen ohne Freigabe in allen Läufen dieser Messung.</li>
+            </ul>
+            <p>Für die Gemini-Variante gibt es das Auswertungswerkzeug, aber noch keine Messwerte zur Treffsicherheit.</p>
+          </section>
+              <section aria-labelledby="stand">
+            <h2 id="stand">Stand und offene Punkte</h2>
+            <h3>Läuft und ist belegt</h3>
+            <ul>
+              <li>Fernbedienungs-Dashboard in Home Assistant.</li>
+              <li>Ein- und Ausschalten des Assistenten über die App am Fernseher.</li>
+              <li>Echte Fernseher-Befehle über Home Assistant: Aus und Ein, Lautstärke, Apps, Eingänge.</li>
+              <li>Im Container: Mikrofon und Ausgabe über das Bluetooth-Headset; ein gesprochenes „Stimme aus“ beendet die Sitzung.</li>
+              <li>Gemini-Live-Sitzung stumm gegen den echten Dienst getestet, einschließlich Google-Suche, Werkzeugaufrufen und Wiederaufnahme.</li>
+              <li>YouTube-Suche mit Start am Gerät.</li>
+            </ul>
+            <h3>Noch nicht systematisch gemessen</h3>
+            <ul>
+              <li>Hörbarkeit und Klang am Fernseher, der Vorlauf vor Antwort und Film und die Qualität über längere Dauer.</li>
+              <li>Sprecherkennung bei laufendem Fernsehton, Unterbrechen mit echtem Nachhall, ein echter Verbindungswechsel nach 10 Minuten.</li>
+              <li>Antworten mit Suche können bei gleicher Frage unterschiedlich ausfallen.</li>
+              <li>Mehrere Apps (Prime Video, Disney+, Plex, Apple TV, RTL+) haben keine direkte Textsuche.</li>
+              <li>Die YouTube-Suche in der laufenden App ist gebaut und offline getestet, aber am Gerät noch nicht ausgeführt.</li>
+              <li>Ein echtes Android-Gerät hat das Dashboard noch nicht bestätigt.</li>
+            </ul>
+          </section>
+              <section aria-labelledby="technik">
+            <h2 id="technik">Eingesetzte Technik</h2>
+            <ul class="eckdaten">
+              <li>Proxmox VE</li>
+              <li>LXC (Debian 13)</li>
+              <li>Home Assistant OS (VM)</li>
+              <li>webOS-Integration</li>
+              <li>Wake-on-LAN</li>
+              <li>MQTT mit TLS</li>
+              <li>REST und WebSocket</li>
+              <li>Python 3.13</li>
+              <li>Node.js</li>
+              <li>PulseAudio/ALSA</li>
+              <li>Bluetooth HFP</li>
+              <li>Rust-Helfer und GStreamer (Audio)</li>
+              <li>OpenAI Realtime API</li>
+              <li>Google Gemini Live API</li>
+              <li>OpenAI Responses API</li>
+              <li>Codex CLI</li>
+              <li>Claude Code (Sandbox, Berechtigungsregeln)</li>
+              <li>Open-Meteo</li>
+              <li>Unit-Tests (unittest, <code>node --test</code>)</li>
+              <li>Konfiguration als JSON</li>
+            </ul>
+          </section>
+            </div>
+      </div>
     </div>
   </main>
   <footer class="fuss">
@@ -192,7 +217,7 @@
           <li><a href="datenschutz.html">Datenschutz</a></li>
         </ul>
       </nav>
-      <p>Diese Seite verwendet keine Cookies, kein Tracking und keine externen Ressourcen.</p>
+      <p><span class="punkt" aria-hidden="true"></span>Diese Seite verwendet keine Cookies, kein Tracking und keine externen Ressourcen.</p>
     </div>
   </footer>
 </body>

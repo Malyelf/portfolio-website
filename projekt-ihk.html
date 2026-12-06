@@ -7,12 +7,13 @@
   <meta name="description" content="IHK-Projektarbeit 2026 von Martin Kempa: sichere, virtualisierte Testumgebung für eine Fachanwendung.">
   <link rel="icon" href="bilder/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/stil.css">
+  <script src="js/seite.js" defer></script>
 </head>
 <body>
   <a class="sprunglink" href="#inhalt">Zum Inhalt springen</a>
   <header class="kopf">
     <div class="rahmen kopf-innen">
-      <a class="marke" href="index.html">Martin Kempa</a>
+      <a class="marke" href="index.html"><span class="punkt" aria-hidden="true"></span>Martin Kempa</a>
       <nav aria-label="Hauptnavigation">
         <ul>
           <li><a href="index.html">Start</a></li>
@@ -25,62 +26,87 @@
   </header>
   <main id="inhalt" tabindex="-1">
     <div class="rahmen">
-      <p class="zurueck"><a href="projekte.html">Zurück zur Projektübersicht</a></p>
-
-      <h1>Sichere, virtualisierte Testumgebung für eine Fachanwendung (IHK-Projektarbeit 2026)</h1>
-      <ul class="eckdaten">
-        <li>Umfang: 40 Stunden</li>
-        <li>Abschlussprüfung Sommer 2026</li>
-        <li>Eigenständig von Anfang bis Ende umgesetzt</li>
-        <li>Auf einem dedizierten, gemieteten Server</li>
-      </ul>
-      <p class="hinweis">Die Beschreibung ist anonymisiert: ohne Adressen, Hostnamen, Domains und ohne Namen von Personen oder Einrichtungen.</p>
-
-      <section aria-labelledby="ausgangslage">
-        <h2 id="ausgangslage">Ausgangslage</h2>
-        <p>Eine webbasierte Fachanwendung läuft in einer hochsicheren Produktivumgebung. Für Tests unter realitätsnahen Bedingungen gab es keine eigenständige Umgebung. Änderungen mussten im Produktivbetrieb vorbereitet oder lokal simuliert werden, was riskant war.</p>
-      </section>
-
-      <section aria-labelledby="ziel">
-        <h2 id="ziel">Ziel</h2>
-        <p>Eine isolierte, dokumentierte Testumgebung, die die relevanten Sicherheitszonen der Zielarchitektur nachbildet: Netzzonierung, zentrale Benutzer- und Rechteverwaltung über Active Directory, Reverse Proxy, Applikationsserver, Backup mit nachgewiesener Wiederherstellung. Keine echten personenbezogenen Daten.</p>
-      </section>
-
-      <section aria-labelledby="vorgehen">
-        <h2 id="vorgehen">Vorgehen</h2>
-        <ol>
-          <li>Ist-Analyse und Soll-Konzept mit Zonenmodell (Paketfilter, Applikation, Paketfilter).</li>
-          <li>Auswahl des Virtualisierungssystems per Nutzwertanalyse (Hybrid-Virtualisierung, geringer Overhead, Backup-Integration, Kosten). Ergebnis: Proxmox VE.</li>
-          <li>Zeit-, Kosten- und Wirtschaftlichkeitsplanung (Verhältnis Ertrag zu Kosten 1,32; Amortisation nach rund 19 Monaten).</li>
-          <li>Umsetzung in Phasen: Hypervisor, Netzsegmentierung, VPN, Verzeichnisdienst, Webplattform, Applikationsserver, Härtung, Backup, Tests.</li>
-          <li>Soll-Ist-Vergleich und Übergabe mit Systemdokumentation, Funktionstest und vorgeführtem Restore-Test.</li>
-        </ol>
-      </section>
-
-      <section aria-labelledby="technik">
-        <h2 id="technik">Technik</h2>
-        <ul>
-          <li>Proxmox VE auf Debian, virtuelle Maschinen und Linux-Container (KVM und LXC), Linux-Bridges je Zone.</li>
-          <li>pfSense als Firewall und Router: VLANs (802.1Q, Router-on-a-Stick), getrennte Schnittstellen je Zone, strenge Regeln zwischen den Zonen, Split-Brain-DNS über Domain Override.</li>
-          <li>WireGuard-VPN mit Public-Key-Verfahren und zusätzlichem Pre-Shared-Key für den gesicherten Fernzugriff.</li>
-          <li>Zwei Windows-Server als Domain-Controller (Haupt und Backup): DNS, Organisationseinheit, Sicherheitsgruppen, rollenbasierte Berechtigungen, Gruppenrichtlinien.</li>
-          <li>Eigene Zertifikatskette (Root-CA, Sub-CA, Serverzertifikate), per Gruppenrichtlinie an die Clients verteilt, damit interne HTTPS-Verbindungen ohne Warnungen laufen.</li>
-          <li>NGINX als Reverse Proxy (verwaltet über CloudPanel), Apache Tomcat in einem Debian-Container als Applikationsserver, Überwachungswerkzeug als Webarchiv.</li>
-          <li>Härtung: Zwei-Faktor-Anmeldung mit Hardware-Token an den Verwaltungsoberflächen, Fail2Ban, SSH nur mit Schlüsseln, Root-Passwortanmeldung deaktiviert, Verwaltung auch außerhalb des Netzes möglich (Out-of-Band über die Hypervisor-Konsole).</li>
-          <li>Proxmox Backup Server auf einem externen Storage-Server mit Zwei-Faktor-Anmeldung, Sicherung der Gäste und dokumentierter Restore-Test.</li>
+      <div class="seitenkopf">
+        <p class="zurueck"><a href="projekte.html">Zurück zur Projektübersicht</a></p>
+        <p class="vorzeile">Fallstudie</p>
+        <h1>Sichere, virtualisierte Testumgebung für eine Fachanwendung (<span class="fest">IHK-Projektarbeit</span> 2026)</h1>
+        <ul class="eckdaten">
+          <li>Umfang: 40 Stunden</li>
+          <li>Abschlussprüfung Sommer 2026</li>
+          <li>Eigenständig von Anfang bis Ende umgesetzt</li>
+          <li>Auf einem dedizierten, gemieteten Server</li>
         </ul>
-      </section>
-
-      <section aria-labelledby="ergebnis">
-        <h2 id="ergebnis">Ergebnis</h2>
-        <p>Alle Projektziele erfüllt: isolierte Testumgebung mit den Zonen betriebsbereit, Dienste bereitgestellt, Zugriff, Authentifizierung, Segmentierung sowie Backup und Wiederherstellung getestet.</p>
-        <ul>
-          <li>Keine laufenden Lizenzkosten durch Open-Source-Komponenten.</li>
-          <li>Zeitrahmen von 40 Stunden eingehalten.</li>
-          <li>Ein ungeplantes Upgrade des Hypervisors zur Netzwerkstabilität wurde im Ablauf aufgefangen.</li>
-          <li>Gewonnene Vertiefung: Virtualisierung, Netzwerksicherheit, Systemhärtung, Berechtigungsverwaltung, Datensicherung.</li>
+        <dl class="kurzfassung">
+          <div><dt>Aufgabe</dt><dd>Für Tests unter realitätsnahen Bedingungen gab es keine eigenständige Umgebung.</dd></div>
+          <div><dt>Lösung</dt><dd>Eine isolierte, dokumentierte Testumgebung, die die relevanten Sicherheitszonen der Zielarchitektur nachbildet.</dd></div>
+          <div><dt>Ergebnis</dt><dd>Alle Projektziele erfüllt, Zeitrahmen von 40 Stunden eingehalten.</dd></div>
+        </dl>
+        <p class="hinweis">Die Beschreibung ist anonymisiert: ohne Adressen, Hostnamen, Domains und ohne Namen von Personen oder Einrichtungen.</p>
+      </div>
+        <ul class="zahlenband" aria-label="Kennzahlen">
+          <li><b>40</b> <span>Stunden Umfang, Zeitrahmen eingehalten</span></li>
+          <li><b>1,32</b> <span>Verhältnis Ertrag zu Kosten</span></li>
+          <li><b>19</b> <span>Monate bis zur Amortisation (rund)</span></li>
+          <li><b>2</b> <span>Windows-Server als Domain-Controller (Haupt und Backup)</span></li>
         </ul>
-      </section>
+
+      <div class="fall">
+        <aside class="verzeichnis">
+          <nav class="verzeichnis-innen" aria-label="Inhalt dieser Seite">
+            <p class="etikett">Auf dieser Seite</p>
+            <ol>
+              <li><a href="#ausgangslage">Ausgangslage</a></li>
+              <li><a href="#ziel">Ziel</a></li>
+              <li><a href="#vorgehen">Vorgehen</a></li>
+              <li><a href="#technik">Technik</a></li>
+              <li><a href="#ergebnis">Ergebnis</a></li>
+            </ol>
+          </nav>
+        </aside>
+        <div class="lesespalte">
+          <section aria-labelledby="ausgangslage">
+            <h2 id="ausgangslage">Ausgangslage</h2>
+            <p>Eine webbasierte Fachanwendung läuft in einer hochsicheren Produktivumgebung. Für Tests unter realitätsnahen Bedingungen gab es keine eigenständige Umgebung. Änderungen mussten im Produktivbetrieb vorbereitet oder lokal simuliert werden, was riskant war.</p>
+          </section>
+              <section aria-labelledby="ziel">
+            <h2 id="ziel">Ziel</h2>
+            <p>Eine isolierte, dokumentierte Testumgebung, die die relevanten Sicherheitszonen der Zielarchitektur nachbildet: Netzzonierung, zentrale Benutzer- und Rechteverwaltung über Active Directory, Reverse Proxy, Applikationsserver, Backup mit nachgewiesener Wiederherstellung. Keine echten personenbezogenen Daten.</p>
+          </section>
+              <section aria-labelledby="vorgehen">
+            <h2 id="vorgehen">Vorgehen</h2>
+            <ol>
+              <li>Ist-Analyse und Soll-Konzept mit Zonenmodell (Paketfilter, Applikation, Paketfilter).</li>
+              <li>Auswahl des Virtualisierungssystems per Nutzwertanalyse (Hybrid-Virtualisierung, geringer Overhead, Backup-Integration, Kosten). Ergebnis: Proxmox VE.</li>
+              <li>Zeit-, Kosten- und Wirtschaftlichkeitsplanung (Verhältnis Ertrag zu Kosten 1,32; Amortisation nach rund 19 Monaten).</li>
+              <li>Umsetzung in Phasen: Hypervisor, Netzsegmentierung, VPN, Verzeichnisdienst, Webplattform, Applikationsserver, Härtung, Backup, Tests.</li>
+              <li>Soll-Ist-Vergleich und Übergabe mit Systemdokumentation, Funktionstest und vorgeführtem Restore-Test.</li>
+            </ol>
+          </section>
+              <section aria-labelledby="technik">
+            <h2 id="technik">Technik</h2>
+            <ul>
+              <li>Proxmox VE auf Debian, virtuelle Maschinen und Linux-Container (KVM und LXC), Linux-Bridges je Zone.</li>
+              <li>pfSense als Firewall und Router: VLANs (802.1Q, Router-on-a-Stick), getrennte Schnittstellen je Zone, strenge Regeln zwischen den Zonen, Split-Brain-DNS über Domain Override.</li>
+              <li>WireGuard-VPN mit Public-Key-Verfahren und zusätzlichem Pre-Shared-Key für den gesicherten Fernzugriff.</li>
+              <li>Zwei Windows-Server als Domain-Controller (Haupt und Backup): DNS, Organisationseinheit, Sicherheitsgruppen, rollenbasierte Berechtigungen, Gruppenrichtlinien.</li>
+              <li>Eigene Zertifikatskette (Root-CA, Sub-CA, Serverzertifikate), per Gruppenrichtlinie an die Clients verteilt, damit interne HTTPS-Verbindungen ohne Warnungen laufen.</li>
+              <li>NGINX als Reverse Proxy (verwaltet über CloudPanel), Apache Tomcat in einem Debian-Container als Applikationsserver, Überwachungswerkzeug als Webarchiv.</li>
+              <li>Härtung: Zwei-Faktor-Anmeldung mit Hardware-Token an den Verwaltungsoberflächen, Fail2Ban, SSH nur mit Schlüsseln, Root-Passwortanmeldung deaktiviert, Verwaltung auch außerhalb des Netzes möglich (Out-of-Band über die Hypervisor-Konsole).</li>
+              <li>Proxmox Backup Server auf einem externen Storage-Server mit Zwei-Faktor-Anmeldung, Sicherung der Gäste und dokumentierter Restore-Test.</li>
+            </ul>
+          </section>
+              <section aria-labelledby="ergebnis">
+            <h2 id="ergebnis">Ergebnis</h2>
+            <p>Alle Projektziele erfüllt: isolierte Testumgebung mit den Zonen betriebsbereit, Dienste bereitgestellt, Zugriff, Authentifizierung, Segmentierung sowie Backup und Wiederherstellung getestet.</p>
+            <ul>
+              <li>Keine laufenden Lizenzkosten durch Open-Source-Komponenten.</li>
+              <li>Zeitrahmen von 40 Stunden eingehalten.</li>
+              <li>Ein ungeplantes Upgrade des Hypervisors zur Netzwerkstabilität wurde im Ablauf aufgefangen.</li>
+              <li>Gewonnene Vertiefung: Virtualisierung, Netzwerksicherheit, Systemhärtung, Berechtigungsverwaltung, Datensicherung.</li>
+            </ul>
+          </section>
+            </div>
+      </div>
     </div>
   </main>
   <footer class="fuss">
@@ -91,7 +117,7 @@
           <li><a href="datenschutz.html">Datenschutz</a></li>
         </ul>
       </nav>
-      <p>Diese Seite verwendet keine Cookies, kein Tracking und keine externen Ressourcen.</p>
+      <p><span class="punkt" aria-hidden="true"></span>Diese Seite verwendet keine Cookies, kein Tracking und keine externen Ressourcen.</p>
     </div>
   </footer>
 </body>

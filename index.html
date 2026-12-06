@@ -7,12 +7,13 @@
   <meta name="description" content="Bewerbungs- und Referenzseite von Martin Kempa, Fachinformatiker für Systemintegration.">
   <link rel="icon" href="bilder/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/stil.css">
+  <script src="js/seite.js" defer></script>
 </head>
 <body>
   <a class="sprunglink" href="#inhalt">Zum Inhalt springen</a>
   <header class="kopf">
     <div class="rahmen kopf-innen">
-      <a class="marke" href="index.html">Martin Kempa</a>
+      <a class="marke" href="index.html"><span class="punkt" aria-hidden="true"></span>Martin Kempa</a>
       <nav aria-label="Hauptnavigation">
         <ul>
           <li><a href="index.html" aria-current="page">Start</a></li>
@@ -26,51 +27,105 @@
   <main id="inhalt" tabindex="-1">
     <div class="rahmen">
       <section class="auftakt" aria-labelledby="titel">
-        <p class="vorzeile">Bewerbung und Referenzprojekte</p>
-        <h1 id="titel">Martin Kempa</h1>
-        <p class="unterzeile">Fachinformatiker für Systemintegration</p>
-        <p>Diese Seite dient meiner Bewerbung und zeigt Referenzprojekte. Sie ist kein Kundenangebot.</p>
-        <p><a class="knopf" href="mailto:kontakt@marcinsgeekom.de">E-Mail schreiben: kontakt@marcinsgeekom.de</a></p>
+        <div class="auftakt-text">
+          <p class="vorzeile"><span class="punkt punkt-lebt" aria-hidden="true"></span>Bewerbung und Referenzprojekte</p>
+          <div class="namenszeile">
+            <h1 id="titel"><span>Martin</span> <span class="hohl">Kempa</span></h1>
+            <p class="portraet"><img src="bilder/portraet-400.jpg" srcset="bilder/portraet-400.jpg 400w, bilder/portraet-800.jpg 800w" sizes="(min-width: 1760px) 252px, (min-width: 1520px) 224px, calc(72px + 10vw)" width="400" height="499" loading="eager" decoding="async" alt="Porträt von Martin Kempa"></p>
+          </div>
+          <p class="unterzeile">Fachinformatiker für Systemintegration</p>
+          <p class="aussage">Diese Seite dient meiner Bewerbung und zeigt Referenzprojekte.</p>
+          <p class="knopfzeile"><a class="knopf" href="#projekte">Projekte ansehen</a> <a class="knopf knopf-still" href="werdegang.html">Zum Werdegang</a></p>
+        </div>
+        <div class="buehne">
+          <svg class="topologie" viewBox="0 0 600 520" aria-hidden="true" focusable="false">
+            <path class="leitung" d="M20 70 H300 V210 H590"/>
+            <path class="leitung" d="M300 210 V390 H110 V510"/>
+            <path class="leitung" d="M300 390 H490 V510"/>
+            <path class="leitung" d="M160 70 V150 H40"/>
+            <path class="leitung" d="M450 210 V100 H590"/>
+            <path class="leitung" d="M110 390 H20"/>
+            <path class="signal" pathLength="1446" d="M20 70 H300 V210 H590"/>
+            <path class="signal signal-2" pathLength="1446" d="M590 100 H450 V210 H300 V390 H110 V510"/>
+            <rect class="knoten" x="286" y="196" width="28" height="28" rx="6"/>
+            <rect class="knoten" x="150" y="60" width="20" height="20" rx="5"/>
+            <rect class="knoten" x="290" y="60" width="20" height="20" rx="5"/>
+            <rect class="knoten" x="440" y="200" width="20" height="20" rx="5"/>
+            <rect class="knoten" x="290" y="380" width="20" height="20" rx="5"/>
+            <rect class="knoten" x="100" y="380" width="20" height="20" rx="5"/>
+            <rect class="knoten" x="480" y="380" width="20" height="20" rx="5"/>
+            <rect class="knoten" x="30" y="140" width="20" height="20" rx="5"/>
+            <circle class="knoten-an" cx="300" cy="210" r="5"/>
+            <circle class="knoten-an" cx="450" cy="100" r="3.5"/>
+            <circle class="knoten-an" cx="110" cy="390" r="3.5"/>
+          </svg>
+          <div class="anzeige">
+            <div class="anzeige-kopf">
+              <h2 id="kurzprofil">Kurzprofil</h2>
+              <span class="anzeige-lampen" aria-hidden="true"><i></i><i></i><i></i></span>
+            </div>
+            <ul>
+              <li><span class="punkt" aria-hidden="true"></span><span>Fachinformatiker für Systemintegration (IHK), Abschlussprüfung 2026 bestanden.</span></li>
+              <li><span class="punkt" aria-hidden="true"></span><span>Umschulung 2024–2026 (Deutsche Angestellten-Akademie, DAA).</span></li>
+              <li><span class="punkt" aria-hidden="true"></span><span>Praktikum in der öffentlichen IT-Verwaltung NRW (2025–2026).</span></li>
+              <li><span class="punkt" aria-hidden="true"></span><span>Zertifikat: LPI Linux Essentials.</span></li>
+            </ul>
+          </div>
+        </div>
       </section>
 
-      <section aria-labelledby="kurzprofil">
-        <h2 id="kurzprofil">Kurzprofil</h2>
-        <ul>
-          <li>Fachinformatiker für Systemintegration (IHK), Abschlussprüfung 2026 bestanden.</li>
-          <li>Umschulung 2024–2026 (Deutsche Angestellten-Akademie, DAA).</li>
-          <li>Praktikum in der öffentlichen IT-Verwaltung NRW (2025–2026).</li>
-          <li>Zertifikat: LPI Linux Essentials.</li>
-        </ul>
-        <p>Studium der Mathematik mit Nebenfach Informatik an der Universität Essen und der FernUniversität in Hagen: Diplomvorprüfung bestanden, Hauptstudium und Nebenfach Informatik abgeschlossen, ohne Diplomarbeit.</p>
-        <p><a href="werdegang.html">Zum Werdegang</a></p>
+      <section class="abschnitt studium" aria-labelledby="studium">
+        <h2 id="studium" class="etikett">Studium</h2>
+        <div>
+          <p class="gross">Studium der Mathematik mit Nebenfach Informatik an der Universität Essen und der FernUniversität in Hagen: Diplomvorprüfung bestanden, Hauptstudium und Nebenfach Informatik abgeschlossen.</p>
+          <p><a class="pfeil-link" href="werdegang.html">Zum Werdegang</a></p>
+        </div>
       </section>
 
-      <section aria-labelledby="projekte">
-        <h2 id="projekte">Projekte</h2>
-        <ul class="karten">
-          <li class="karte">
+      <section class="abschnitt" aria-labelledby="projekte">
+        <div class="abschnitt-kopf">
+          <h2 id="projekte">Projekte</h2>
+          <p><a class="pfeil-link" href="projekte.html">Alle Projekte in der Übersicht</a></p>
+        </div>
+        <ul class="kacheln">
+          <li class="kachel kachel-gross">
+            <p class="nummer" aria-hidden="true">01</p>
             <h3><a href="projekt-ihk.html">IHK-Projektarbeit 2026</a></h3>
             <p>Sichere, virtualisierte Testumgebung für eine Fachanwendung, eigenständig umgesetzt in 40 Stunden.</p>
+            <p class="kennzahl"><b>40</b> <span>Stunden Umfang, Zeitrahmen eingehalten</span></p>
           </li>
-          <li class="karte">
-            <h3><a href="projekt-homelab.html">HomeLab</a></h3>
-            <p>Eigene Heimumgebung für Betrieb, Sicherung und Wiederherstellung.</p>
-          </li>
-          <li class="karte">
+          <li class="kachel">
+            <p class="nummer" aria-hidden="true">02</p>
+            <svg class="kachel-mini" viewBox="0 0 96 46" aria-hidden="true" focusable="false"><path class="km-l" d="M24,5 H36 M60,5 H72 M42,9 C42,13 12,12 12,16 M44,9 V16 M57,9 C57,13 84,12 84,16 M60,20 H72 M12,23 V28 M48,23 V28 M84,23 V28 M24,32 H36 M60,32 H72 M48,35 V40 M84,35 C84,38 54,38 54,40 M60,43 H72"/><path class="km-t" d="M18,28 C18,25 30,26 30,22 V14 C30,11 39,12 39,9 M55,16 V9"/><g class="km-k"><rect x="0" y="1" width="24" height="8" rx="2"/><rect class="km-mitte" x="36" y="1" width="24" height="8" rx="2"/><rect x="72" y="1" width="24" height="8" rx="2"/><rect x="0" y="16" width="24" height="7" rx="2"/><rect x="36" y="16" width="24" height="7" rx="2"/><rect x="72" y="16" width="24" height="7" rx="2"/><rect x="0" y="28" width="24" height="7" rx="2"/><rect x="36" y="28" width="24" height="7" rx="2"/><rect x="72" y="28" width="24" height="7" rx="2"/><rect class="km-geplant" x="0" y="40" width="24" height="5.5" rx="2"/><rect x="36" y="40" width="24" height="5.5" rx="2"/><rect x="72" y="40" width="24" height="5.5" rx="2"/></g></svg>
             <h3><a href="projekt-ki-infrastruktur.html">KI-Agenten-Infrastruktur</a></h3>
             <p>Selbst gebaute Infrastruktur, in der KI-Agenten Aufträge planen, ausführen und prüfen lassen.</p>
+            <p class="kennzahl"><b>31,7 GB</b> <span>bitgenau wiederhergestellt, Gleichheit per SHA-256 nachgewiesen</span></p>
           </li>
-          <li class="karte">
+          <li class="kachel kachel-halb">
+            <p class="nummer" aria-hidden="true">03</p>
             <h3><a href="projekt-sprachassistent.html">Sprachassistent mit Fernseher-Bedienung</a></h3>
             <p>Hört auf Deutsch zu, antwortet und bedient einen LG-Fernseher mit webOS. Privates Projekt, zu Hause im Einsatz.</p>
+            <p class="kennzahl"><b>&gt; 1000</b> <span>automatische Tests im Sprachteil</span></p>
+          </li>
+          <li class="kachel kachel-halb">
+            <p class="nummer" aria-hidden="true">04</p>
+            <h3><a href="projekt-homelab.html">HomeLab</a></h3>
+            <p>Eigene Heimumgebung für Betrieb, Sicherung und Wiederherstellung.</p>
+            <ul class="marken" aria-label="Bausteine">
+              <li>Proxmox</li>
+              <li>Proxmox Backup Server (PBS)</li>
+              <li>Container</li>
+            </ul>
           </li>
         </ul>
-        <p><a href="projekte.html">Alle Projekte in der Übersicht</a></p>
       </section>
 
-      <section aria-labelledby="kontakt">
-        <h2 id="kontakt">Kontakt</h2>
-        <p>Kontakt per E-Mail: <a href="mailto:kontakt@marcinsgeekom.de">kontakt@marcinsgeekom.de</a></p>
+      <section class="abschnitt" aria-labelledby="kontakt">
+        <div class="kontakt">
+          <h2 id="kontakt">Kontakt</h2>
+          <p class="leise">Kontakt per E-Mail:</p>
+          <p class="knopfzeile"><a class="knopf" href="mailto:kontakt@marcinsgeekom.de">kontakt@marcinsgeekom.de</a></p>
+        </div>
       </section>
     </div>
   </main>
@@ -82,7 +137,7 @@
           <li><a href="datenschutz.html">Datenschutz</a></li>
         </ul>
       </nav>
-      <p>Diese Seite verwendet keine Cookies, kein Tracking und keine externen Ressourcen.</p>
+      <p><span class="punkt" aria-hidden="true"></span>Diese Seite verwendet keine Cookies, kein Tracking und keine externen Ressourcen.</p>
     </div>
   </footer>
 </body>

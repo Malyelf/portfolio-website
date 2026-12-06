@@ -7,12 +7,13 @@
   <meta name="description" content="Datenschutzerklärung der Seite von Martin Kempa.">
   <link rel="icon" href="bilder/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/stil.css">
+  <script src="js/seite.js" defer></script>
 </head>
 <body>
   <a class="sprunglink" href="#inhalt">Zum Inhalt springen</a>
   <header class="kopf">
     <div class="rahmen kopf-innen">
-      <a class="marke" href="index.html">Martin Kempa</a>
+      <a class="marke" href="index.html"><span class="punkt" aria-hidden="true"></span>Martin Kempa</a>
       <nav aria-label="Hauptnavigation">
         <ul>
           <li><a href="index.html">Start</a></li>
@@ -25,60 +26,73 @@
   </header>
   <main id="inhalt" tabindex="-1">
     <div class="rahmen">
-      <h1>Datenschutzerklärung</h1>
-
-      <section aria-labelledby="verantwortlicher">
-        <h2 id="verantwortlicher">Verantwortlicher</h2>
-        <p>Verantwortlich ist der im <a href="impressum.html">Impressum</a> genannte Inhaber dieser Seite, erreichbar unter <a href="mailto:kontakt@marcinsgeekom.de">kontakt@marcinsgeekom.de</a>.</p>
-      </section>
-
-      <section aria-labelledby="grundsatz">
-        <h2 id="grundsatz">Grundsatz</h2>
-        <p>Diese Seite ist eine rein statische Seite. Sie setzt keine Cookies, nutzt kein Tracking und keine Analysewerkzeuge, bindet keine Inhalte fremder Server ein (keine externen Schriften, Skripte, Bilder oder Videos) und enthält kein Kontaktformular.</p>
-      </section>
-
-      <section aria-labelledby="hosting">
-        <h2 id="hosting">Hosting</h2>
-        <p>Die Seite wird über GitHub Pages ausgeliefert, einen Dienst der GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. Beim Aufruf der Seite verarbeitet GitHub technisch notwendige Zugriffsdaten, insbesondere die IP-Adresse, Datum und Uhrzeit des Abrufs, die abgerufene Datei sowie Angaben zu Browser und Betriebssystem, um die Seite auszuliefern und die Sicherheit des Dienstes zu gewährleisten. Der Inhaber dieser Seite hat keinen Zugriff auf diese Protokolle und wertet sie nicht aus.</p>
-        <h3>Rechtsgrundlage</h3>
-        <p>Rechtsgrundlage ist Art. 6 Abs. 1 Buchst. f DSGVO. Das berechtigte Interesse liegt in der sicheren und zuverlässigen Bereitstellung der Seite.</p>
-      </section>
-
-      <section aria-labelledby="usa">
-        <h2 id="usa">Übermittlung in die USA</h2>
-        <p>Die Verarbeitung durch GitHub kann in den USA stattfinden. GitHub, Inc. ist nach dem EU-US-Datenschutzrahmen (EU-U.S. Data Privacy Framework) zertifiziert; die Übermittlung stützt sich auf den Angemessenheitsbeschluss der Europäischen Kommission vom 10. Juli 2023 (Art. 45 DSGVO). Weitere Angaben enthält die Datenschutzerklärung von GitHub („GitHub General Privacy Statement“).</p>
-      </section>
-
-      <section aria-labelledby="kontakt">
-        <h2 id="kontakt">Kontakt per E-Mail</h2>
-        <p>Wer dem Inhaber eine E-Mail schreibt, dessen Angaben (E-Mail-Adresse, Name, Inhalt der Nachricht) werden zur Bearbeitung der Anfrage verarbeitet. Rechtsgrundlage ist Art. 6 Abs. 1 Buchst. b DSGVO, soweit die Anfrage auf ein Vertrags- oder Beschäftigungsverhältnis zielt, sonst Art. 6 Abs. 1 Buchst. f DSGVO (Interesse an der Beantwortung). Die Nachrichten werden gelöscht, sobald sie für die Bearbeitung nicht mehr erforderlich sind und keine gesetzlichen Aufbewahrungspflichten entgegenstehen.</p>
-      </section>
-
-      <section aria-labelledby="rechte">
-        <h2 id="rechte">Rechte der betroffenen Personen</h2>
-        <p>Betroffene Personen haben folgende Rechte:</p>
-        <ul>
-          <li>Auskunft (Art. 15 DSGVO)</li>
-          <li>Berichtigung (Art. 16 DSGVO)</li>
-          <li>Löschung (Art. 17 DSGVO)</li>
-          <li>Einschränkung der Verarbeitung (Art. 18 DSGVO)</li>
-          <li>Datenübertragbarkeit (Art. 20 DSGVO)</li>
-          <li>Widerspruch gegen Verarbeitungen auf Grundlage von Art. 6 Abs. 1 Buchst. f DSGVO (Art. 21 DSGVO)</li>
-        </ul>
-        <p>Zur Ausübung genügt eine E-Mail an die oben genannte Adresse.</p>
-      </section>
-
-      <section aria-labelledby="beschwerde">
-        <h2 id="beschwerde">Beschwerderecht</h2>
-        <p>Es besteht das Recht auf Beschwerde bei einer Datenschutzaufsichtsbehörde (Art. 77 DSGVO), zum Beispiel bei der Landesbeauftragten für Datenschutz und Informationsfreiheit Nordrhein-Westfalen.</p>
-      </section>
-
-      <section aria-labelledby="pflicht">
-        <h2 id="pflicht">Keine Pflicht zur Bereitstellung, keine automatisierte Entscheidung</h2>
-        <p>Die Nutzung der Seite ist ohne Angabe personenbezogener Daten möglich; eine automatisierte Entscheidungsfindung oder Profilbildung findet nicht statt.</p>
-      </section>
-
-      <p>Stand: Dezember 2026</p>
+      <div class="seitenkopf">
+        <p class="vorzeile">Rechtliches</p>
+        <h1>Datenschutzerklärung</h1>
+      </div>
+      <div class="fall">
+        <aside class="verzeichnis">
+          <nav class="verzeichnis-innen" aria-label="Inhalt dieser Seite">
+            <p class="etikett">Auf dieser Seite</p>
+            <ol>
+              <li><a href="#verantwortlicher">Verantwortlicher</a></li>
+              <li><a href="#grundsatz">Grundsatz</a></li>
+              <li><a href="#hosting">Hosting</a></li>
+              <li><a href="#usa">Übermittlung in die USA</a></li>
+              <li><a href="#kontakt">Kontakt per E-Mail</a></li>
+              <li><a href="#rechte">Rechte der betroffenen Personen</a></li>
+              <li><a href="#beschwerde">Beschwerderecht</a></li>
+              <li><a href="#pflicht">Keine Pflicht zur Bereitstellung, keine automatisierte Entscheidung</a></li>
+            </ol>
+          </nav>
+        </aside>
+        <div class="lesespalte">
+          <section aria-labelledby="verantwortlicher">
+            <h2 id="verantwortlicher">Verantwortlicher</h2>
+            <p>Verantwortlich ist der im <a href="impressum.html">Impressum</a> genannte Inhaber dieser Seite, erreichbar unter <a href="mailto:kontakt@marcinsgeekom.de">kontakt@marcinsgeekom.de</a>.</p>
+          </section>
+              <section aria-labelledby="grundsatz">
+            <h2 id="grundsatz">Grundsatz</h2>
+            <p>Diese Seite ist eine rein statische Seite. Sie setzt keine Cookies, nutzt kein Tracking und keine Analysewerkzeuge, bindet keine Inhalte fremder Server ein (keine externen Schriften, Skripte, Bilder oder Videos) und enthält kein Kontaktformular.</p>
+          </section>
+              <section aria-labelledby="hosting">
+            <h2 id="hosting">Hosting</h2>
+            <p>Die Seite wird über GitHub Pages ausgeliefert, einen Dienst der GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. Beim Aufruf der Seite verarbeitet GitHub technisch notwendige Zugriffsdaten, insbesondere die IP-Adresse, Datum und Uhrzeit des Abrufs, die abgerufene Datei sowie Angaben zu Browser und Betriebssystem, um die Seite auszuliefern und die Sicherheit des Dienstes zu gewährleisten. Der Inhaber dieser Seite hat keinen Zugriff auf diese Protokolle und wertet sie nicht aus.</p>
+            <h3>Rechtsgrundlage</h3>
+            <p>Rechtsgrundlage ist Art. 6 Abs. 1 Buchst. f DSGVO. Das berechtigte Interesse liegt in der sicheren und zuverlässigen Bereitstellung der Seite.</p>
+          </section>
+              <section aria-labelledby="usa">
+            <h2 id="usa">Übermittlung in die USA</h2>
+            <p>Die Verarbeitung durch GitHub kann in den USA stattfinden. GitHub, Inc. ist nach dem EU-US-Datenschutzrahmen (EU-U.S. Data Privacy Framework) zertifiziert; die Übermittlung stützt sich auf den Angemessenheitsbeschluss der Europäischen Kommission vom 10. Juli 2023 (Art. 45 DSGVO). Weitere Angaben enthält die Datenschutzerklärung von GitHub („GitHub General Privacy Statement“).</p>
+          </section>
+              <section aria-labelledby="kontakt">
+            <h2 id="kontakt">Kontakt per E-Mail</h2>
+            <p>Wer dem Inhaber eine E-Mail schreibt, dessen Angaben (E-Mail-Adresse, Name, Inhalt der Nachricht) werden zur Bearbeitung der Anfrage verarbeitet. Rechtsgrundlage ist Art. 6 Abs. 1 Buchst. b DSGVO, soweit die Anfrage auf ein Vertrags- oder Beschäftigungsverhältnis zielt, sonst Art. 6 Abs. 1 Buchst. f DSGVO (Interesse an der Beantwortung). Die Nachrichten werden gelöscht, sobald sie für die Bearbeitung nicht mehr erforderlich sind und keine gesetzlichen Aufbewahrungspflichten entgegenstehen.</p>
+          </section>
+              <section aria-labelledby="rechte">
+            <h2 id="rechte">Rechte der betroffenen Personen</h2>
+            <p>Betroffene Personen haben folgende Rechte:</p>
+            <ul>
+              <li>Auskunft (Art. 15 DSGVO)</li>
+              <li>Berichtigung (Art. 16 DSGVO)</li>
+              <li>Löschung (Art. 17 DSGVO)</li>
+              <li>Einschränkung der Verarbeitung (Art. 18 DSGVO)</li>
+              <li>Datenübertragbarkeit (Art. 20 DSGVO)</li>
+              <li>Widerspruch gegen Verarbeitungen auf Grundlage von Art. 6 Abs. 1 Buchst. f DSGVO (Art. 21 DSGVO)</li>
+            </ul>
+            <p>Zur Ausübung genügt eine E-Mail an die oben genannte Adresse.</p>
+          </section>
+              <section aria-labelledby="beschwerde">
+            <h2 id="beschwerde">Beschwerderecht</h2>
+            <p>Es besteht das Recht auf Beschwerde bei einer Datenschutzaufsichtsbehörde (Art. 77 DSGVO), zum Beispiel bei der Landesbeauftragten für Datenschutz und Informationsfreiheit Nordrhein-Westfalen.</p>
+          </section>
+              <section aria-labelledby="pflicht">
+            <h2 id="pflicht">Keine Pflicht zur Bereitstellung, keine automatisierte Entscheidung</h2>
+            <p>Die Nutzung der Seite ist ohne Angabe personenbezogener Daten möglich; eine automatisierte Entscheidungsfindung oder Profilbildung findet nicht statt.</p>
+          </section>
+              <p class="block leise">Stand: Dezember 2026</p>
+        </div>
+      </div>
     </div>
   </main>
   <footer class="fuss">
@@ -89,7 +103,7 @@
           <li><a href="datenschutz.html">Datenschutz</a></li>
         </ul>
       </nav>
-      <p>Diese Seite verwendet keine Cookies, kein Tracking und keine externen Ressourcen.</p>
+      <p><span class="punkt" aria-hidden="true"></span>Diese Seite verwendet keine Cookies, kein Tracking und keine externen Ressourcen.</p>
     </div>
   </footer>
 </body>

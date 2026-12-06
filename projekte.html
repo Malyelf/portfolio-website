@@ -7,12 +7,13 @@
   <meta name="description" content="Projektübersicht von Martin Kempa: IHK-Projektarbeit, HomeLab, KI-Agenten-Infrastruktur und Sprachassistent mit Fernseher-Bedienung.">
   <link rel="icon" href="bilder/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/stil.css">
+  <script src="js/seite.js" defer></script>
 </head>
 <body>
   <a class="sprunglink" href="#inhalt">Zum Inhalt springen</a>
   <header class="kopf">
     <div class="rahmen kopf-innen">
-      <a class="marke" href="index.html">Martin Kempa</a>
+      <a class="marke" href="index.html"><span class="punkt" aria-hidden="true"></span>Martin Kempa</a>
       <nav aria-label="Hauptnavigation">
         <ul>
           <li><a href="index.html">Start</a></li>
@@ -25,35 +26,55 @@
   </header>
   <main id="inhalt" tabindex="-1">
     <div class="rahmen">
-      <h1>Projekte</h1>
-      <p>Vier Projekte mit eigener Seite und ein weiteres Vorhaben, das noch in Entwicklung ist.</p>
+      <div class="seitenkopf">
+        <p class="vorzeile">Referenzprojekte</p>
+        <h1>Projekte</h1>
+        <p class="lead">Vier Projekte mit eigener Seite und ein weiteres Vorhaben, das noch in Entwicklung ist.</p>
+      </div>
 
-      <section aria-labelledby="referenz">
-        <h2 id="referenz">Projekte mit eigener Seite</h2>
-        <ul class="karten">
-          <li class="karte">
-            <h3><a href="projekt-ihk.html">Sichere, virtualisierte Testumgebung für eine Fachanwendung (IHK-Projektarbeit 2026)</a></h3>
+      <section class="abschnitt" aria-labelledby="referenz">
+        <div class="abschnitt-kopf">
+          <h2 id="referenz">Projekte mit eigener Seite</h2>
+        </div>
+        <ul class="kacheln">
+          <li class="kachel kachel-gross">
+            <p class="nummer" aria-hidden="true">01</p>
+            <h3><a href="projekt-ihk.html">Sichere, virtualisierte Testumgebung für eine Fachanwendung (<span class="fest">IHK-Projektarbeit</span> 2026)</a></h3>
             <p>Isolierte, dokumentierte Testumgebung mit Netzzonierung, Active Directory, Reverse Proxy, Applikationsserver und Backup mit nachgewiesener Wiederherstellung. Umfang: 40 Stunden.</p>
+            <p class="kennzahl"><b>40</b> <span>Stunden Umfang, Zeitrahmen eingehalten</span></p>
           </li>
-          <li class="karte">
-            <h3><a href="projekt-homelab.html">HomeLab</a></h3>
-            <p>Proxmox, Proxmox Backup Server (PBS) und Container. Eigene Heimumgebung für Betrieb, Sicherung und Wiederherstellung.</p>
-          </li>
-          <li class="karte">
+          <li class="kachel">
+            <p class="nummer" aria-hidden="true">02</p>
+            <svg class="kachel-mini" viewBox="0 0 96 46" aria-hidden="true" focusable="false"><path class="km-l" d="M24,5 H36 M60,5 H72 M42,9 C42,13 12,12 12,16 M44,9 V16 M57,9 C57,13 84,12 84,16 M60,20 H72 M12,23 V28 M48,23 V28 M84,23 V28 M24,32 H36 M60,32 H72 M48,35 V40 M84,35 C84,38 54,38 54,40 M60,43 H72"/><path class="km-t" d="M18,28 C18,25 30,26 30,22 V14 C30,11 39,12 39,9 M55,16 V9"/><g class="km-k"><rect x="0" y="1" width="24" height="8" rx="2"/><rect class="km-mitte" x="36" y="1" width="24" height="8" rx="2"/><rect x="72" y="1" width="24" height="8" rx="2"/><rect x="0" y="16" width="24" height="7" rx="2"/><rect x="36" y="16" width="24" height="7" rx="2"/><rect x="72" y="16" width="24" height="7" rx="2"/><rect x="0" y="28" width="24" height="7" rx="2"/><rect x="36" y="28" width="24" height="7" rx="2"/><rect x="72" y="28" width="24" height="7" rx="2"/><rect class="km-geplant" x="0" y="40" width="24" height="5.5" rx="2"/><rect x="36" y="40" width="24" height="5.5" rx="2"/><rect x="72" y="40" width="24" height="5.5" rx="2"/></g></svg>
             <h3><a href="projekt-ki-infrastruktur.html">KI-Agenten-Infrastruktur (Referenzprojekt)</a></h3>
             <p>Selbst gebaute Infrastruktur, in der KI-Agenten Aufträge planen, ausführen und prüfen lassen. Die KI arbeitet selbstständig bis zu festgelegten Freigabepunkten.</p>
+            <p class="kennzahl"><b>31,7 GB</b> <span>bitgenau wiederhergestellt, Gleichheit per SHA-256 nachgewiesen</span></p>
           </li>
-          <li class="karte">
+          <li class="kachel kachel-halb">
+            <p class="nummer" aria-hidden="true">03</p>
             <h3><a href="projekt-sprachassistent.html">Sprachassistent mit Fernseher-Bedienung</a></h3>
             <p>Hört auf Deutsch zu, antwortet und bedient einen LG-Fernseher mit webOS. Privates Projekt im eigenen Heimnetz. <span class="marke-status">zu Hause im Einsatz</span></p>
+            <p class="kennzahl"><b>&gt; 1000</b> <span>automatische Tests im Sprachteil</span></p>
+          </li>
+          <li class="kachel kachel-halb">
+            <p class="nummer" aria-hidden="true">04</p>
+            <h3><a href="projekt-homelab.html">HomeLab</a></h3>
+            <p>Proxmox, Proxmox Backup Server (PBS) und Container. Eigene Heimumgebung für Betrieb, Sicherung und Wiederherstellung.</p>
+            <ul class="marken" aria-label="Bausteine">
+              <li>Proxmox</li>
+              <li>Proxmox Backup Server (PBS)</li>
+              <li>Container</li>
+            </ul>
           </li>
         </ul>
       </section>
 
-      <section aria-labelledby="entwicklung">
-        <h2 id="entwicklung">In Entwicklung</h2>
-        <ul class="karten">
-          <li class="karte">
+      <section class="abschnitt" aria-labelledby="entwicklung">
+        <div class="abschnitt-kopf">
+          <h2 id="entwicklung">In Entwicklung</h2>
+        </div>
+        <ul class="kacheln">
+          <li class="kachel kachel-ganz kachel-offen">
             <h3>LG-webOS-Anwendung</h3>
             <p><span class="marke-status">in Entwicklung</span></p>
           </li>
@@ -69,7 +90,7 @@
           <li><a href="datenschutz.html">Datenschutz</a></li>
         </ul>
       </nav>
-      <p>Diese Seite verwendet keine Cookies, kein Tracking und keine externen Ressourcen.</p>
+      <p><span class="punkt" aria-hidden="true"></span>Diese Seite verwendet keine Cookies, kein Tracking und keine externen Ressourcen.</p>
     </div>
   </footer>
 </body>
