@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LG-TV-Control-Center – Martin Kempa</title>
+  <meta name="description" content="LG-TV-Control-Center: Fernbedienung für einen LG-Fernseher mit webOS als eigenes Dashboard in Home Assistant. Privates Projekt von Martin Kempa.">
+  <link rel="icon" href="bilder/favicon.svg" type="image/svg+xml">
+  <script src="js/schema.js"></script>
+  <link rel="stylesheet" href="css/stil.css">
+  <script src="js/seite.js" defer></script>
+</head>
+<body>
+  <a class="sprunglink" href="#inhalt">Zum Inhalt springen</a>
+  <header class="kopf">
+    <div class="rahmen kopf-innen">
+      <a class="marke" href="index.html"><span class="punkt" aria-hidden="true"></span>Martin Kempa</a>
+      <nav aria-label="Hauptnavigation">
+        <ul>
+          <li><a href="index.html">Start</a></li>
+          <li><a href="werdegang.html">Werdegang</a></li>
+          <li><a href="projekte.html">Projekte</a></li>
+          <li><a href="mailto:kontakt@marcinsgeekom.de">Kontakt</a></li>
+          <li class="schema-eintrag"><button type="button" class="schema-knopf" id="schema-knopf" hidden aria-pressed="false" aria-label="Helles Design einschalten"><svg class="symbol-sonne" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="symbol-mond" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="inhalt" tabindex="-1">
+    <div class="rahmen">
+      <div class="seitenkopf">
+        <p class="zurueck"><a href="projekte.html">Zurück zur Projektübersicht</a></p>
+        <p class="vorzeile">Fallstudie</p>
+        <h1>LG-TV-Control-Center</h1>
+        <p class="lead">Fernbedienung für einen LG-Fernseher mit webOS als eigenes Dashboard in Home Assistant, für Mac und Android. Dazu eine Ansicht „Bild &amp; Kino“ mit den Live-Bildwerten.</p>
+        <ul class="eckdaten">
+          <li>Privates Projekt für den eigenen Haushalt</li>
+          <li>Zu Hause im Einsatz</li>
+          <li>Kein Produkt</li>
+        </ul>
+        <dl class="kurzfassung">
+          <div><dt>Aufgabe</dt><dd>Den Fernseher ohne Sprache vom Rechner und vom Handy aus bedienen: lokal, ohne zusätzliche App auf dem Handy und ohne zusätzliche Cloud.</dd></div>
+          <div><dt>Lösung</dt><dd>Eine selbst geschriebene Karte mit eigenen Bedienelementen in Home Assistant. Die Befehle laufen über die offizielle webOS-Integration, das Einschalten über Wake on LAN.</dd></div>
+          <div><dt>Ergebnis</dt><dd>Die Fernbedienung ist abgeschlossen und bereitgestellt. Aus- und Einschalten, Lautstärke, Eingänge und fünf Apps sind am Fernseher bestätigt. Auf einem echten Android-Gerät ist das Dashboard noch nicht bestätigt.</dd></div>
+        </dl>
+        <p class="hinweis">Adressen und Hostnamen werden auf dieser Seite nicht genannt. Stand der Angaben: Ende Oktober 2026.</p>
+      </div>
+      <ul class="zahlenband" aria-label="Kennzahlen">
+        <li><b>20</b> <span>Apps in der App-Suche, fünf davon gestartet und bestätigt</span></li>
+        <li><b>168</b> <span>Kombinationen in der Kontrastprüfung, vier Breiten von 360 bis 1440 Pixeln</span></li>
+        <li><b>14</b> <span>Modelltests der Karte</span></li>
+        <li><b>7</b> <span>echte Maus- und Touch-Aktionen, jeweils mit bestätigtem Zustand des Fernsehers</span></li>
+      </ul>
+
+      <div class="fall">
+        <aside class="verzeichnis">
+          <nav class="verzeichnis-innen" aria-label="Inhalt dieser Seite">
+            <p class="etikett">Auf dieser Seite</p>
+            <ol>
+              <li><a href="#nutzen">Was man damit tun kann</a></li>
+              <li><a href="#ablauf">Wie es funktioniert</a></li>
+              <li><a href="#bild">Bild &amp; Kino</a></li>
+              <li><a href="#handy">Bedienung auf dem Handy</a></li>
+              <li><a href="#tests">Tests</a></li>
+              <li><a href="#stand">Stand und offene Punkte</a></li>
+              <li><a href="#einordnung">Einordnung</a></li>
+              <li><a href="#technik">Eingesetzte Technik</a></li>
+            </ol>
+          </nav>
+        </aside>
+        <div class="lesespalte">
+          <section aria-labelledby="nutzen">
+            <h2 id="nutzen">Was man damit tun kann</h2>
+            <p>Das Dashboard steht im Menü von Home Assistant und lässt sich im Browser auf Mac und Android öffnen. Eine zusätzliche App auf dem Handy ist nicht nötig; die normale Anmeldung von Home Assistant bleibt aktiv.</p>
+            <ul>
+              <li><strong>Fernbedienung:</strong> eigene Bedienelemente für Ein- und Ausschalten, Lautstärke, Stumm, Richtungskreuz, OK, Home, Zurück, Menü, Eingänge, Apps und Wiedergabe. Es ist keine Standard-Media-Player-Karte.</li>
+              <li><strong>App-Suche:</strong> filtert 20 Apps, die der Fernseher tatsächlich meldet und anzeigt. Versteckte Systemprogramme und Platzhalter-Einträge werden nicht angeboten.</li>
+              <li><strong>Eingänge:</strong> HDMI 1 bis 4 lassen sich wählen.</li>
+              <li><strong>Wiedergabe:</strong> Play, Pause, Stopp, Vor- und Zurückspulen.</li>
+              <li><strong>Status und Quelle:</strong> kommen live aus Home Assistant; die internen Kennungen der Apps werden in lesbare Namen übersetzt.</li>
+              <li><strong>Tastatur am Rechner:</strong> Fernbedienung fokussieren, dann Pfeiltasten, Enter, Escape oder Home.</li>
+              <li><strong>Kanalwahl:</strong> mit Erklärung deaktiviert, weil am Fernseher keine Senderliste eingerichtet ist; es wird nur gestreamt.</li>
+            </ul>
+            <p>Zum Projekt gehört außerdem eine kleine eigene App auf dem Fernseher, mit der sich der Sprachassistent mit der Fernbedienung ein- und ausschalten lässt. Sie ist auf der Seite <a href="projekt-sprachassistent.html">Sprachassistent als TV-Fernbedienung</a> beschrieben; automatische Tests gibt es für diesen Teil nicht.</p>
+          </section>
+          <section aria-labelledby="ablauf">
+            <h2 id="ablauf">Wie es funktioniert</h2>
+            <p>Der Weg eines Tastendrucks vom Dashboard bis zum Fernseher und zurück. Eigene Darstellung.</p>
+            <ol class="kette">
+              <li><span class="kette-titel">Tastendruck</span> <span class="kette-text">Browser auf Mac oder Android, normale Anmeldung bei Home Assistant</span></li>
+              <li><span class="kette-titel">Eigene Karte</span> <span class="kette-text">im Dashboard; enthält keine Zugangsdaten und greift nicht direkt auf den Fernseher zu</span></li>
+              <li><span class="kette-titel">Home Assistant</span> <span class="kette-text">nimmt den Dienstaufruf der Karte an</span></li>
+              <li><span class="kette-titel">Offizielle webOS-Integration</span> <span class="kette-text">gibt den Befehl an den Fernseher weiter</span></li>
+              <li><span class="kette-titel">LG-Fernseher mit webOS</span> <span class="kette-text">führt aus und meldet Zustand, Lautstärke und aktive App</span></li>
+              <li><span class="kette-titel">Rückmeldung</span> <span class="kette-text">Home Assistant gibt Zustandsänderungen live an die Karte weiter</span></li>
+            </ol>
+            <h3>Einschalten über Wake on LAN</h3>
+            <p>Für das Einschalten gibt es eine Automation in Home Assistant, die nur diesem Fernseher zugeordnet ist.</p>
+            <ol class="kette kette-drei">
+              <li><span class="kette-titel">Einschaltbefehl</span> <span class="kette-text">der webOS-Integration löst die Automation aus</span></li>
+              <li><span class="kette-titel">Automation</span> <span class="kette-text">drückt die Taste der offiziellen Wake-on-LAN-Integration</span></li>
+              <li><span class="kette-titel">Magic Packet</span> <span class="kette-text">im Heimnetz weckt den Fernseher</span></li>
+            </ol>
+            <ul>
+              <li>Wake on LAN ist die einzige zusätzlich eingerichtete Integration. Am Router wurden keine Ports geöffnet; Router und Einstellungen des Fernsehers wurden für das Einschalten nicht geändert.</li>
+              <li>Alles läuft lokal: kein HACS, kein CDN, keine zusätzliche Cloud.</li>
+              <li>Schnell aufeinanderfolgende Pfeiltasten werden nacheinander abgearbeitet.</li>
+              <li>Home Assistant läuft als virtuelle Maschine im <a href="projekt-homelab.html">HomeLab</a>.</li>
+            </ul>
+          </section>
+          <section aria-labelledby="bild">
+            <h2 id="bild">Bild &amp; Kino</h2>
+            <p>Die zweite Ansicht des Dashboards zeigt die Bildwerte des Fernsehers live: Ist-Werte, den Vergleich mit den Zielwerten, Fehler und fehlende Werte. Ist der Fernseher aus, schlägt das Lesen fehl oder wechselt die App während der Abfrage, werden alte Werte nicht als aktueller Erfolg angezeigt. Die Werte lassen sich als JSON exportieren, und das normale Menü des Fernsehers lässt sich von hier aus bedienen.</p>
+            <p><strong>Bildwerte werden nicht automatisch gesetzt.</strong> Der Fernseher verweigert das Setzen von Bildwerten über Home Assistant. Die Ansicht bietet deshalb keinen automatischen Wechsel an, der nur scheinbar funktioniert. Eingerichtet wurden die Profile mit den normalen Tasten im Menü des Fernsehers; dort bleiben sie gespeichert.</p>
+            <h3>Drei Profile im Filmmaker-Modus</h3>
+            <ul class="belege">
+              <li><strong>SDR</strong> Pixelhelligkeit 30, Kontrast 85, Gamma BT.1886; für den dunklen Raum.</li>
+              <li><strong>HDR</strong> Pixelhelligkeit und Kontrast 100; dynamische Tonwertanpassung aus.</li>
+              <li><strong>Dolby Vision</strong> Pixelhelligkeit und Kontrast 100.</li>
+            </ul>
+            <p>In allen drei Profilen: Farbtemperatur Warm 50, Schärfe 0, Bewegungsglättung (TruMotion) aus.</p>
+            <h3>Geprüft</h3>
+            <ul>
+              <li>SDR-Profil beim Öffnen von Netflix, Prime Video, Disney+ und YouTube zurückgelesen; alle Vergleichswerte stimmen. Das sind die SDR-Oberflächen der Apps, keine HDR-Filme in den Diensten.</li>
+              <li>Nach Standby aus und ein erneut bestätigt.</li>
+              <li>Echte HDR-Wiedergabe und echte Dolby-Vision-Wiedergabe, jeweils mit zurückgelesenem Profil; nach der Rückkehr von Dolby Vision wieder das SDR-Profil bestätigt.</li>
+              <li>Ein erster Prüfdurchlauf schlug fehl, weil eine Bewegungseinstellung noch aktiv war. Sie wurde korrigiert; der fehlgeschlagene Nachweis blieb erhalten.</li>
+              <li>Die Ausgangswerte vor den Änderungen sind gesichert, damit sich die Einstellungen zurücksetzen lassen.</li>
+            </ul>
+            <p>Es ist eine nachvollziehbare Einrichtung der Bildwerte, keine Kalibrierung mit Messgerät.</p>
+          </section>
+          <section aria-labelledby="handy">
+            <h2 id="handy">Bedienung auf dem Handy</h2>
+            <p>Die dunkle Gestaltung des Dashboards gilt unabhängig vom Farbschema, das in Home Assistant je Gerät gewählt ist. Das war zunächst nicht so: Mit einem hellen Farbschema erbte der Inhalt der Karte eine dunkle Textfarbe auf dunklem Grund. Gemessen wurden unter anderem 1,077:1 für Tabellenzellen und 1,005:1 in einem Banner. Die Ursache lag im gewählten Farbschema, nicht am Handy selbst; der Fehler ließ sich auch am Rechner nachstellen.</p>
+            <p>Behoben ist das mit einer gemeinsamen Farbquelle mit festen Text- und Flächenfarben für Karten, Eingabefelder, Platzhaltertexte und Auswahllisten. Andere Dashboards und das allgemeine Farbschema bleiben unverändert.</p>
+            <ul class="belege">
+              <li><strong>168 Kombinationen</strong> Ansichten des Dashboards, vier Breiten (360, 390, 430 und 1440 Pixel), helles und dunkles Farbschema, beide Systemvorgaben für Hell und Dunkel, Browserprofile für Android.</li>
+              <li><strong>4,5:1</strong> Maßstab der Prüfung für jeden geprüften aktiven Text, auch für große Schrift (WCAG 1.4.3). Gelesen werden die berechneten Farben aus dem gerenderten Dokument.</li>
+              <li><strong>8 Kombinationen</strong> zusätzlich für eine geöffnete Auswahlliste und Eingabefelder.</li>
+            </ul>
+            <p>Das ist keine vollständige WCAG-Zertifizierung. Geprüft wurde mit der Emulation im Browser, nicht mit einem echten Android-Gerät.</p>
+          </section>
+          <section aria-labelledby="tests">
+            <h2 id="tests">Tests</h2>
+            <p>Grundsatz der Tests: Ein angenommener Dienstaufruf beweist keine sichtbare Reaktion am Bildschirm. Deshalb werden fünf Nachweisarten getrennt geführt: Dienst angenommen; Zustand des Fernsehers bestätigt; echte Bedienung des Dashboards; isolierter Test der Oberfläche; vom Nutzer sichtbar bestätigt.</p>
+            <h3>Am Fernseher bestätigt</h3>
+            <ul>
+              <li>Aus- und Einschalten ausgeführt; erst „aus“, dann „an“ bestätigt.</li>
+              <li>Lautstärke und Stumm über Dienste und über echte Maus- und Touch-Eingaben im Dashboard geprüft, mit Rückmeldung des Fernsehers; Ausgangswerte wiederhergestellt.</li>
+              <li>HDMI 1 bis 4: alle vier gewählt und der aktive Eingang bestätigt.</li>
+              <li>YouTube, Netflix, Prime Video, Disney+ und Plex gestartet und als aktive App bestätigt.</li>
+              <li>Sichtbare Navigation vom Nutzer bestätigt; Play, Pause, Stopp, Vor- und Zurückspulen vom Nutzer auf YouTube bestätigt.</li>
+            </ul>
+            <h3>Automatische Tests</h3>
+            <ul>
+              <li>14 Modelltests. Sie prüfen unter anderem Dienste, Zustände bei ausgeschaltetem Fernseher, ungültige Quellen, die Einschaltaktion, fehlende Sender und Eingabewerte.</li>
+              <li>Browsertest am echten, angemeldeten Dashboard: Rechner mit 1440 Pixeln, Handy mit 390 und 360 Pixeln, kein waagerechter Überlauf, neun isolierte Prüfungen der Oberfläche, kein Skriptfehler.</li>
+              <li>Sieben echte Maus- und Touch-Aktionen im Dashboard, jeweils mit anschließend bestätigtem Zustand des Fernsehers.</li>
+              <li>Die isolierten Tests senden keine Befehle an den Fernseher.</li>
+            </ul>
+            <h3>Fehler, die die Tests gefunden haben</h3>
+            <ul>
+              <li>Ein früher Browserlauf fand eine nicht angebundene Klick-Behandlung. Die Karte wurde korrigiert; die späteren Läufe bestanden.</li>
+              <li>Ein automatischer Wiedergabelauf lief im falschen Kontext und wird ausdrücklich nicht als Test gewertet. Der Testläufer prüft seitdem, ob die richtige App aktiv ist.</li>
+            </ul>
+          </section>
+          <section aria-labelledby="stand">
+            <h2 id="stand">Stand und offene Punkte</h2>
+            <h3>Läuft und ist belegt</h3>
+            <ul>
+              <li>Die Fernbedienung ist abgeschlossen, das Dashboard ist bereitgestellt.</li>
+              <li>Die Ansicht „Bild &amp; Kino“ ist bereitgestellt.</li>
+              <li>Einschalten über die Automation und Wake on LAN.</li>
+            </ul>
+            <h3>Offen oder nicht geprüft</h3>
+            <ul>
+              <li>Auf einem echten Android-Gerät ist das Dashboard noch nicht bestätigt; geprüft wurde mit emulierten Ansichten und Touch-Eingaben im Browser.</li>
+              <li>Die Wiedergabetasten sind nur auf YouTube bestätigt; das Verhalten anderer Apps ist nicht allgemein bestätigt.</li>
+              <li>15 der 20 Apps sind angebunden, aber nicht alle einzeln gestartet worden.</li>
+              <li>Langzeit- und Kaltstarttests für das Ein- und Ausschalten wurden nicht ausgeführt.</li>
+              <li>Menü, Info, Exit und Guide: Die Dienste werden angenommen; die Reaktion am Bildschirm hängt vom Kontext ab und ist nicht automatisch bestätigt.</li>
+              <li>Bildwerte lassen sich nicht automatisch setzen; das Format HLG wurde nicht getestet.</li>
+              <li>Die Sicherungen der virtuellen Maschine mit dem Dashboard sind auf Unversehrtheit geprüft (SHA-256); eine Wiederherstellung wurde praktisch nicht ausgeführt.</li>
+            </ul>
+          </section>
+          <section aria-labelledby="einordnung">
+            <h2 id="einordnung">Einordnung</h2>
+            <p>Das LG-TV-Control-Center ist ein privates Projekt für den eigenen Haushalt und zu Hause im Einsatz. Es ist kein Produkt.</p>
+            <p>Zwei weitere Projekte hängen damit zusammen:</p>
+            <ul>
+              <li><a href="projekt-sprachassistent.html">Sprachassistent als TV-Fernbedienung</a>: bedient denselben Fernseher per Sprache, ebenfalls über Home Assistant.</li>
+              <li><a href="projekt-homelab.html">HomeLab</a>: Dort läuft Home Assistant als virtuelle Maschine.</li>
+            </ul>
+          </section>
+          <section aria-labelledby="technik">
+            <h2 id="technik">Eingesetzte Technik</h2>
+            <ul class="eckdaten">
+              <li>Home Assistant OS (VM)</li>
+              <li>Eigene Dashboard-Karte (JavaScript)</li>
+              <li>Integration LG webOS TV</li>
+              <li>Integration Wake on LAN</li>
+              <li>Automation in Home Assistant</li>
+              <li>Magic Packet</li>
+              <li>Node.js</li>
+              <li>Python</li>
+              <li>Browsertests mit Chrome</li>
+              <li>WCAG 1.4.3</li>
+              <li>SHA-256</li>
+              <li>Proxmox</li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="fuss">
+    <div class="rahmen fuss-innen">
+      <nav aria-label="Rechtliches">
+        <ul>
+          <li><a href="impressum.html">Impressum</a></li>
+          <li><a href="datenschutz.html">Datenschutz</a></li>
+        </ul>
+      </nav>
+      <p><span class="punkt" aria-hidden="true"></span>Diese Seite verwendet keine Cookies, kein Tracking und keine externen Ressourcen.</p>
+    </div>
+  </footer>
+</body>
+</html>
