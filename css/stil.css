@@ -218,8 +218,8 @@ main:focus { outline: none; }
 .kopf nav a { display: block; padding: 0.45rem 0.8rem; border-radius: 999px; color: var(--leise); text-decoration: none; font-size: 0.95rem; }
 .kopf nav a:hover { color: var(--text); background-color: var(--ebene-2); }
 .kopf nav a[aria-current="page"] { color: var(--text); box-shadow: inset 0 0 0 1px var(--linie-bedienung); }
-.kopf nav a[href^="mailto:"] { background-color: var(--akzent); color: var(--auf-akzent); font-weight: 650; margin-left: 0.5rem; padding-inline: 1rem; }
-.kopf nav a[href^="mailto:"]:hover { background-color: var(--akzent-hover); color: var(--auf-akzent); }
+.kopf nav a[href$="#kontakt"] { background-color: var(--akzent); color: var(--auf-akzent); font-weight: 650; margin-left: 0.5rem; padding-inline: 1rem; }
+.kopf nav a[href$="#kontakt"]:hover { background-color: var(--akzent-hover); color: var(--auf-akzent); }
 
 /* Umschalter für das Farbschema. Das HTML setzt das Attribut data-schema; ohne JavaScript bleibt der Knopf verborgen. */
 .schema-eintrag { margin: 0; }
@@ -308,6 +308,29 @@ main { display: block; padding-bottom: clamp(4rem, 9vw, 8rem); overflow-x: clip;
 .kachel-offen::before { display: none; }
 .kachel-offen:hover { border-color: var(--linie); background-color: transparent; }
 .kachel-offen .marke-status { border-color: var(--warm-rand); color: var(--warm); align-self: flex-start; }
+
+/* ---------- Startseite: hervorgehobenes Videoprojekt ---------- */
+.video-karte { position: relative; margin: 0 0 1rem; border: 1px solid var(--akzent-rand); border-radius: calc(var(--radius) + 4px); background-color: var(--ebene-1); box-shadow: 0 30px 80px -40px var(--schatten), 0 0 0 6px var(--schein-ring); overflow: hidden; }
+.video-karte:hover { border-color: var(--akzent); background-color: var(--ebene-2); }
+.video-karte:focus-within { border-color: var(--warm); }
+.video-karte-link { display: grid; grid-template-columns: minmax(0, 1fr); color: inherit; text-decoration: none; }
+.video-karte-bild { position: relative; display: block; min-width: 0; background-color: var(--ebene-2); }
+.video-karte-bild img { display: block; width: 100%; height: auto; }
+.video-karte-abspiel { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: clamp(3.5rem, 8vw, 5rem); aspect-ratio: 1; transform: translate(-50%, -50%); border: 2px solid var(--akzent); border-radius: 50%; background-color: var(--grund); color: var(--akzent); box-shadow: 0 12px 30px -10px var(--schatten), 0 0 0 6px var(--akzent-schein); pointer-events: none; }
+.video-karte-abspiel::before { content: ""; display: block; width: 0; height: 0; margin-left: 0.22em; border-top: 0.6em solid transparent; border-bottom: 0.6em solid transparent; border-left: 0.95em solid currentColor; }
+.video-karte-marke { position: absolute; left: 1rem; top: 1rem; padding: 0.3rem 0.75rem; border: 1px solid var(--akzent-rand); border-radius: 999px; background-color: var(--grund); color: var(--akzent); font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.video-karte-text { display: flex; flex-direction: column; align-items: flex-start; gap: 0.8rem; padding: clamp(1.4rem, 4vw, 2.6rem); }
+.video-karte-text h3 { color: var(--text); font-size: clamp(1.6rem, 3.2vw, 2.6rem); }
+.video-karte-text p { margin: 0; }
+.video-karte-nummer { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.08em; color: var(--akzent); }
+.video-karte-satz { max-width: 34rem; color: var(--leise); font-size: 1.05rem; }
+.video-karte-meta { font-family: var(--mono); font-size: 0.85rem; color: var(--text); }
+.video-karte-link:focus-visible { outline: 3px solid var(--warm); outline-offset: -6px; border-radius: calc(var(--radius) + 4px); }
+
+@media (min-width: 56rem) {
+  .video-karte-link { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: stretch; }
+  .video-karte-text { justify-content: center; }
+}
 
 /* ---------- Kontaktfläche ---------- */
 .kontakt { position: relative; border: 1px solid var(--linie-stark); border-radius: calc(var(--radius) + 6px); background-color: var(--ebene-1); padding: clamp(2rem, 6vw, 4.5rem); overflow: hidden; }
@@ -508,7 +531,7 @@ main { display: block; padding-bottom: clamp(4rem, 9vw, 8rem); overflow-x: clip;
   .kopf nav { width: 100%; }
   .kopf nav ul { justify-content: space-between; gap: 0; margin-inline: -0.6rem; }
   .kopf nav a { padding: 0.45rem 0.6rem; }
-  .kopf nav a[href^="mailto:"] { margin-left: 0; padding-inline: 0.9rem; }
+  .kopf nav a[href$="#kontakt"] { margin-left: 0; padding-inline: 0.9rem; }
   .topologie { width: 150%; right: -30%; top: -20%; }
   /* Netzplan endet sauber an den Bildschirmrändern statt als angeschnittener Rest */
   .buehne { overflow: hidden; margin: 0 calc(-1 * var(--rand)); padding: 2.4rem var(--rand) 2.6rem; }
@@ -590,9 +613,11 @@ main { display: block; padding-bottom: clamp(4rem, 9vw, 8rem); overflow-x: clip;
 /* ---------- Bewegung: nur ohne „Bewegung reduzieren“ ---------- */
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-  a, .kachel, .knopf, .kopf nav a, .schema-knopf { transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease; }
+  a, .kachel, .knopf, .kopf nav a, .schema-knopf, .video-karte { transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease; }
   .kachel:hover { transform: translateY(-3px); }
   .knopf:hover { transform: translateY(-1px); }
+  .video-karte-abspiel { transition: transform 0.18s ease; }
+  .video-karte:hover .video-karte-abspiel { transform: translate(-50%, -50%) scale(1.06); }
   .punkt-lebt::after { animation: puls 2.6s ease-out infinite; }
   .topologie .signal { animation: signal 7s linear infinite; }
   .topologie .signal-2 { animation-duration: 9s; animation-delay: -4s; }
@@ -648,6 +673,8 @@ main { display: block; padding-bottom: clamp(4rem, 9vw, 8rem); overflow-x: clip;
   .kopf, .verzeichnis, .topologie, .schema-eintrag, .schema-knopf { display: none; }
   .portraet { box-shadow: none; }
   .portraet::after { display: none; }
+  .video-karte { box-shadow: none; }
+  .video-karte-abspiel { display: none; }
   body { background-color: #fff; color: #000; }
 }
 
