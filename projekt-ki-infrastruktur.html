@@ -69,102 +69,121 @@
           </section>
               <section aria-labelledby="architektur">
             <h2 id="architektur">Architektur</h2>
-            <p>Die Grafik zeigt die zwölf Bausteine der Infrastruktur in sechs Gruppen und die Verbindungen zwischen ihnen, jeweils mit Status. In der Mitte der oberen Reihe steht der Orchestrator Fable 5.2: Er übernimmt Auftrag und vorhandene Ergebnisse, gibt Arbeit an weitere Agenten ab und prüft, was zurückkommt. Darunter folgen Browserprüfung, Build und Freigabe, ganz unten das isolierte Staging mit Sicherung und Wiederherstellung.</p>
-            <p class="stand"><strong>Stand 06.12.2026:</strong> 11 Bausteine „Fertig“, 1 „Geplant“. Zwei Verbindungen stehen auf „Teilweise umgesetzt“ („Tests in Sandbox · Korrektur“ und „Rückmeldung an Fable“), alle übrigen auf „Fertig“.</p>
+            <p>Die Grafik zeigt die 17 Bausteine der Infrastruktur in sechs Ebenen und die 23 Verbindungen zwischen ihnen, jeweils mit Status. Man liest sie von oben nach unten: Oben stehen die Standorte, der Mac als Hauptstandort und der Raspberry Pi als Reserve, dazu das Auftragsregister je Standort und die Sitzungen. Darunter leitet Fable 5.2 als Orchestrator die Aufträge, mit Astra 6.2 für Fachfragen und einem Ausweichmodell für den Fall einer Sperre. Es folgen die ausführenden Rollen: kostenlose OpenCode-Rollen für öffentliche Arbeitspakete, Claude-Unteragenten für nicht öffentliche. Danach kommen Prüfung und Freigabe durch den Inhaber, ganz unten die Zielumgebung mit Sicherung und Wiederherstellung.</p>
+            <p class="stand"><strong>Stand 07.12.2026:</strong> 14 Bausteine „Fertig“, 2 „Teilweise umgesetzt“, 1 „Geplant“. Vier Verbindungen sind noch nicht fertig: „Tests in Sandbox · Korrektur“, „Rückmeldung an Fable“ und „Bei Sperre“ (alle teilweise umgesetzt) sowie „Reserve übernimmt bei Ausfall“ (geplant); die übrigen 19 stehen auf „Fertig“. Der erste Team-Auftrag am Mac vom 07.12.2026 (Leitung durch Fable, Umsetzung durch einen günstigen Unteragenten, Test- und Prüfrolle getrennt, Abnahme grün) belegt Mac und Claude-Unteragenten. Noch nicht belegt sind die Umschaltung auf die Reserve und ein echter Limitfall beim Ausweichmodell.</p>
             <div class="grafikrahmen" role="region" aria-label="Architektur-Grafik, bei schmalem Bildschirm seitlich verschiebbar" tabindex="0">
-            <svg class="arch" viewBox="0 0 1050 722" role="img" aria-labelledby="arch-titel arch-beschr">
+            <svg class="arch" viewBox="0 0 1232 1160" role="img" aria-labelledby="arch-titel arch-beschr">
             <title id="arch-titel">KI-Agenten-Infrastruktur: Ist und offene Integrationen</title>
-            <desc id="arch-beschr">Zwölf Bausteine in sechs Gruppen und sechzehn Verbindungen, jeweils mit Status. Elf Bausteine sind fertig, einer ist geplant. Vierzehn Verbindungen sind fertig, zwei teilweise umgesetzt. Alle Bausteine und Verbindungen stehen als Text unter der Grafik.</desc>
+            <desc id="arch-beschr">17 Bausteine in sechs Ebenen und 23 Verbindungen, jeweils mit Status. Vierzehn Bausteine sind fertig, zwei teilweise umgesetzt, einer ist geplant. 19 Verbindungen sind fertig, drei teilweise umgesetzt, eine ist geplant. Alle Bausteine und Verbindungen stehen als Text unter der Grafik.</desc>
             <defs>
             <marker id="pfeil-fertig" class="pfeil-fertig" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker>
             <marker id="pfeil-teil" class="pfeil-teil" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker>
+            <marker id="pfeil-geplant" class="pfeil-geplant" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker>
             </defs>
-            <path class="kante kante-fertig" data-von="herdr" data-nach="fable" data-text="Sitzungskontext" data-status="Fertig" d="M270,66 L398,66" marker-end="url(#pfeil-fertig)"/>
-            <path class="kante kante-fertig" data-von="fable" data-nach="subagents" data-text="Delegation / High-Auswahl" data-status="Fertig" d="M440,108 C440,150 145,170 145,212" marker-end="url(#pfeil-fertig)"/>
-            <path class="kante kante-fertig" data-von="fable" data-nach="opencode" data-text="Auftrag / Ergebnisprüfung" data-status="Fertig" d="M480,108 L480,212" marker-end="url(#pfeil-fertig)"/>
-            <path class="kante kante-fertig" data-von="fable" data-nach="astra" data-text="Fachfrage / API-Rückgabe" data-status="Fertig" d="M650,66 L778,66" marker-end="url(#pfeil-fertig)"/>
-            <path class="kante kante-fertig" data-von="opencode" data-nach="routing" data-text="Kostenlose Modellroute" data-status="Fertig" d="M650,256 L778,256" marker-end="url(#pfeil-fertig)"/>
-            <path class="kante kante-fertig" data-von="opencode" data-nach="workbench" data-text="Entwicklung / Tests" data-status="Fertig" d="M525,298 L525,412" marker-end="url(#pfeil-fertig)"/>
-            <path class="kante kante-fertig" data-von="subagents" data-nach="harness" data-text="Browserprüfung" data-status="Fertig" d="M145,298 L145,412" marker-end="url(#pfeil-fertig)"/>
-            <path class="kante kante-fertig" data-von="harness" data-nach="workbench" data-text="Lokale Browserbelege" data-status="Fertig" d="M270,456 L398,456" marker-end="url(#pfeil-fertig)"/>
-            <path class="kante kante-fertig" data-von="workbench" data-nach="security" data-text="Build / Qualität" data-status="Fertig" d="M650,456 L778,456" marker-end="url(#pfeil-fertig)"/>
-            <path class="kante kante-fertig" data-von="routing" data-nach="security" data-text="Security-Rollen verfügbar?" data-status="Fertig" d="M905,298 L905,412" marker-end="url(#pfeil-fertig)"/>
-            <path class="kante kante-fertig" data-von="security" data-nach="proxmox" data-text="Zielgebundene Releasefreigabe" data-status="Fertig" d="M905,498 C905,545 580,565 580,612" marker-end="url(#pfeil-fertig)"/>
-            <path class="kante kante-fertig" data-von="proxmox" data-nach="pbs" data-text="Backup / Zielrestore" data-status="Fertig" d="M650,656 L778,656" marker-end="url(#pfeil-fertig)"/>
-            <path class="kante kante-fertig" data-von="workbench" data-nach="proxmox" data-text="Remoteexecutor / x86_64" data-status="Fertig" d="M495,498 L495,612" marker-end="url(#pfeil-fertig)"/>
-            <path class="kante kante-fertig" data-von="fable" data-nach="routing" data-text="Geprüfte Gratisdelegation" data-status="Fertig" d="M640,108 C640,150 905,170 905,212" marker-end="url(#pfeil-fertig)"/>
-            <path class="kante kante-teil" data-von="opencode" data-nach="fable" data-text="Tests in Sandbox · Korrektur" data-status="Teilweise umgesetzt" d="M605,214 L605,110" marker-end="url(#pfeil-teil)"/>
-            <path class="kante kante-teil" data-von="harness" data-nach="fable" data-text="Rückmeldung an Fable" data-status="Teilweise umgesetzt" d="M210,414 C210,370 335,380 335,335 L335,200 C335,150 415,165 415,110" marker-end="url(#pfeil-teil)"/>
-            <text class="kb kb-fertig" x="335" y="55">Sitzungskontext</text>
-            <text class="kb kb-fertig" x="213" y="147">Delegation / High-Auswahl</text>
-            <text class="kb kb-fertig" x="480" y="157">Auftrag /</text>
-            <text class="kb kb-fertig" x="480" y="173">Ergebnisprüfung</text>
-            <text class="kb kb-fertig" x="715" y="39">Fachfrage /</text>
-            <text class="kb kb-fertig" x="715" y="55">API-Rückgabe</text>
-            <text class="kb kb-fertig" x="715" y="229">Kostenlose</text>
-            <text class="kb kb-fertig" x="715" y="245">Modellroute</text>
-            <text class="kb kb-fertig" x="525" y="360">Entwicklung / Tests</text>
-            <text class="kb kb-fertig" x="145" y="360">Browserprüfung</text>
-            <text class="kb kb-fertig" x="335" y="429">Lokale</text>
-            <text class="kb kb-fertig" x="335" y="445">Browserbelege</text>
-            <text class="kb kb-fertig" x="715" y="445">Build / Qualität</text>
-            <text class="kb kb-fertig" x="905" y="360">Security-Rollen verfügbar?</text>
-            <text class="kb kb-fertig" x="792" y="587">Zielgebundene Releasefreigabe</text>
-            <text class="kb kb-fertig" x="715" y="629">Backup /</text>
-            <text class="kb kb-fertig" x="715" y="645">Zielrestore</text>
-            <text class="kb kb-fertig" x="495" y="560">Remoteexecutor / x86_64</text>
-            <text class="kb kb-fertig" x="838" y="147">Geprüfte Gratisdelegation</text>
-            <text class="kb kb-teil" x="605" y="157">Tests in Sandbox ·</text>
-            <text class="kb kb-teil" x="605" y="173">Korrektur</text>
-            <text class="kb kb-teil" x="335" y="252">Rückmeldung</text>
-            <text class="kb kb-teil" x="335" y="268">an Fable</text>
-            <g class="knoten knoten-fertig" data-baustein="herdr" data-gruppe="Agenten" data-name="Herdr · Sitzungen" data-status="Fertig" transform="translate(20,24)"><rect class="flaeche" width="250" height="84" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="58" rx="2"/><text class="gruppe" x="18" y="25">Agenten</text><text class="name" x="18" y="48">Herdr · Sitzungen</text><circle class="lampe" cx="22" cy="65" r="4"/><text class="status" x="33" y="70">Fertig</text></g>
-            <g class="knoten knoten-fertig" data-baustein="fable" data-gruppe="Agenten" data-name="Fable 5.2 · Orchestrator" data-status="Fertig" transform="translate(400,24)"><rect class="flaeche" width="250" height="84" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="58" rx="2"/><text class="gruppe" x="18" y="25">Agenten</text><text class="name" x="18" y="48">Fable 5.2 · Orchestrator</text><circle class="lampe" cx="22" cy="65" r="4"/><text class="status" x="33" y="70">Fertig</text></g>
-            <g class="knoten knoten-fertig" data-baustein="astra" data-gruppe="Agenten" data-name="Astra 6.2 · Spezialist" data-status="Fertig" transform="translate(780,24)"><rect class="flaeche" width="250" height="84" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="58" rx="2"/><text class="gruppe" x="18" y="25">Agenten</text><text class="name" x="18" y="48">Astra 6.2 · Spezialist</text><circle class="lampe" cx="22" cy="65" r="4"/><text class="status" x="33" y="70">Fertig</text></g>
-            <g class="knoten knoten-fertig" data-baustein="subagents" data-gruppe="Agenten" data-name="Native Codex-Subagenten" data-status="Fertig" transform="translate(20,214)"><rect class="flaeche" width="250" height="84" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="58" rx="2"/><text class="gruppe" x="18" y="25">Agenten</text><text class="name" x="18" y="48">Native Codex-Subagenten</text><circle class="lampe" cx="22" cy="65" r="4"/><text class="status" x="33" y="70">Fertig</text></g>
-            <g class="knoten knoten-fertig" data-baustein="opencode" data-gruppe="Agenten" data-name="OpenCode · Rollen" data-status="Fertig" transform="translate(400,214)"><rect class="flaeche" width="250" height="84" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="58" rx="2"/><text class="gruppe" x="18" y="25">Agenten</text><text class="name" x="18" y="48">OpenCode · Rollen</text><circle class="lampe" cx="22" cy="65" r="4"/><text class="status" x="33" y="70">Fertig</text></g>
-            <g class="knoten knoten-fertig" data-baustein="routing" data-gruppe="Routing" data-name="FreeLLMAPI / OpenRouter" data-status="Fertig" transform="translate(780,214)"><rect class="flaeche" width="250" height="84" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="58" rx="2"/><text class="gruppe" x="18" y="25">Routing</text><text class="name" x="18" y="48">FreeLLMAPI / OpenRouter</text><circle class="lampe" cx="22" cy="65" r="4"/><text class="status" x="33" y="70">Fertig</text></g>
-            <g class="knoten knoten-fertig" data-baustein="harness" data-gruppe="Browser" data-name="BrowserHarness / Chrome" data-status="Fertig" transform="translate(20,414)"><rect class="flaeche" width="250" height="84" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="58" rx="2"/><text class="gruppe" x="18" y="25">Browser</text><text class="name" x="18" y="48">BrowserHarness / Chrome</text><circle class="lampe" cx="22" cy="65" r="4"/><text class="status" x="33" y="70">Fertig</text></g>
-            <g class="knoten knoten-fertig" data-baustein="workbench" data-gruppe="Browser" data-name="Webwerkbank / Container" data-status="Fertig" transform="translate(400,414)"><rect class="flaeche" width="250" height="84" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="58" rx="2"/><text class="gruppe" x="18" y="25">Browser</text><text class="name" x="18" y="48">Webwerkbank / Container</text><circle class="lampe" cx="22" cy="65" r="4"/><text class="status" x="33" y="70">Fertig</text></g>
-            <g class="knoten knoten-fertig" data-baustein="security" data-gruppe="Security" data-name="Blue Team / Releasegates" data-status="Fertig" transform="translate(780,414)"><rect class="flaeche" width="250" height="84" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="58" rx="2"/><text class="gruppe" x="18" y="25">Security</text><text class="name" x="18" y="48">Blue Team / Releasegates</text><circle class="lampe" cx="22" cy="65" r="4"/><text class="status" x="33" y="70">Fertig</text></g>
-            <g class="knoten knoten-geplant" data-baustein="future" data-gruppe="Geplant · ohne Umsetzungsauftrag" data-name="Dedizierte Hardware / Cloud" data-status="Geplant" transform="translate(20,614)"><rect class="flaeche" width="250" height="84" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="58" rx="2"/><text class="gruppe" x="18" y="25">Geplant · ohne Umsetzungsauftrag</text><text class="name" x="18" y="48">Dedizierte Hardware / Cloud</text><circle class="lampe" cx="22" cy="65" r="4"/><text class="status" x="33" y="70">Geplant</text></g>
-            <g class="knoten knoten-fertig" data-baustein="proxmox" data-gruppe="Proxmox" data-name="Proxmox · isoliertes Staging" data-status="Fertig" transform="translate(400,614)"><rect class="flaeche" width="250" height="84" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="58" rx="2"/><text class="gruppe" x="18" y="25">Proxmox</text><text class="name" x="18" y="48">Proxmox · isoliertes Staging</text><circle class="lampe" cx="22" cy="65" r="4"/><text class="status" x="33" y="70">Fertig</text></g>
-            <g class="knoten knoten-fertig" data-baustein="pbs" data-gruppe="Proxmox" data-name="PBS / Zielrestore" data-status="Fertig" transform="translate(780,614)"><rect class="flaeche" width="250" height="84" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="58" rx="2"/><text class="gruppe" x="18" y="25">Proxmox</text><text class="name" x="18" y="48">PBS / Zielrestore</text><circle class="lampe" cx="22" cy="65" r="4"/><text class="status" x="33" y="70">Fertig</text></g>
+            <path class="kante kante-fertig" data-von="herdr" data-nach="fable" data-text="Sitzungskontext" data-status="Fertig" d="M1087,138 C1087,189 559,189 559,240" marker-end="url(#pfeil-fertig)"/>
+            <path class="kante kante-fertig" data-von="fable" data-nach="subagents" data-text="Delegation / Rückgabe" data-status="Fertig" d="M359,338 C359,389 145,389 145,440" marker-end="url(#pfeil-fertig)"/>
+            <path class="kante kante-fertig" data-von="fable" data-nach="opencode" data-text="Auftrag · Prüfung" data-status="Fertig" d="M459,338 L459,440" marker-end="url(#pfeil-fertig)"/>
+            <path class="kante kante-fertig" data-von="fable" data-nach="astra" data-text="Fachfrage / API-Rückgabe" data-status="Fertig" d="M334,289 L270,289" marker-end="url(#pfeil-fertig)"/>
+            <path class="kante kante-fertig" data-von="opencode" data-nach="routing" data-text="Kostenlose Modellroute" data-status="Fertig" d="M584,489 L648,489" marker-end="url(#pfeil-fertig)"/>
+            <path class="kante kante-fertig" data-von="opencode" data-nach="workbench" data-text="Entwicklung / Tests" data-status="Fertig" d="M459,538 L459,640" marker-end="url(#pfeil-fertig)"/>
+            <path class="kante kante-fertig" data-von="subagents" data-nach="harness" data-text="Unteragent prüft Browserbelege" data-status="Fertig" d="M145,538 L145,640" marker-end="url(#pfeil-fertig)"/>
+            <path class="kante kante-fertig" data-von="harness" data-nach="workbench" data-text="Lokale Browserbelege" data-status="Fertig" d="M270,689 L334,689" marker-end="url(#pfeil-fertig)"/>
+            <path class="kante kante-fertig" data-von="workbench" data-nach="security" data-text="Build / Qualität" data-status="Fertig" d="M519,738 C519,789 703,789 703,840" marker-end="url(#pfeil-fertig)"/>
+            <path class="kante kante-fertig" data-von="routing" data-nach="security" data-text="Security-Rollen verfügbar?" data-status="Fertig" d="M773,538 L773,840" marker-end="url(#pfeil-fertig)"/>
+            <path class="kante kante-fertig" data-von="security" data-nach="proxmox" data-text="Zielgebundene Releasefreigabe" data-status="Fertig" d="M723,938 C723,989 529,989 529,1040" marker-end="url(#pfeil-fertig)"/>
+            <path class="kante kante-fertig" data-von="proxmox" data-nach="pbs" data-text="Backup / Zielrestore" data-status="Fertig" d="M584,1089 L648,1089" marker-end="url(#pfeil-fertig)"/>
+            <path class="kante kante-fertig" data-von="workbench" data-nach="proxmox" data-text="Remoteexecutor / x86_64" data-status="Fertig" d="M459,738 L459,1040" marker-end="url(#pfeil-fertig)"/>
+            <path class="kante kante-fertig" data-von="fable" data-nach="routing" data-text="Geprüfte Gratisdelegation" data-status="Fertig" d="M559,338 C559,353.3 773,353.3 773,440" marker-end="url(#pfeil-fertig)"/>
+            <path class="kante kante-teil" data-von="opencode" data-nach="fable" data-text="Tests in Sandbox · Korrektur" data-status="Teilweise umgesetzt" d="M539,440 L539,338" marker-end="url(#pfeil-teil)"/>
+            <path class="kante kante-teil" data-von="harness" data-nach="fable" data-text="Rückmeldung an Fable" data-status="Teilweise umgesetzt" d="M245,640 C245,605 302,605 302,570 L302,408 C302,373 399,373 399,338" marker-end="url(#pfeil-teil)"/>
+            <path class="kante kante-geplant" data-von="mac" data-nach="pi" data-text="Reserve übernimmt bei Ausfall" data-status="Geplant" d="M270,89 L334,89" marker-end="url(#pfeil-geplant)"/>
+            <path class="kante kante-fertig" data-von="mac" data-nach="fable" data-text="Leitung durch Fable" data-status="Fertig" d="M145,138 C145,189 379,189 379,240" marker-end="url(#pfeil-fertig)"/>
+            <path class="kante kante-fertig" data-von="pi" data-nach="fable" data-text="Leitung am Pi" data-status="Fertig" d="M459,138 L459,240" marker-end="url(#pfeil-fertig)"/>
+            <path class="kante kante-fertig" data-von="register" data-nach="fable" data-text="Wiederaufnahme" data-status="Fertig" d="M773,138 C773,189 529,189 529,240" marker-end="url(#pfeil-fertig)"/>
+            <path class="kante kante-teil" data-von="fable" data-nach="fallback" data-text="Bei Sperre" data-status="Teilweise umgesetzt" d="M584,289 L648,289" marker-end="url(#pfeil-teil)"/>
+            <path class="kante kante-fertig" data-von="security" data-nach="owner" data-text="Prüfung → Freigabe" data-status="Fertig" d="M898,889 L962,889" marker-end="url(#pfeil-fertig)"/>
+            <path class="kante kante-fertig" data-von="owner" data-nach="proxmox" data-text="Freigabe vor Eingriff" data-status="Fertig" d="M1087,938 C1087,989 559,989 559,1040" marker-end="url(#pfeil-fertig)"/>
+            <text class="kb kb-fertig" x="823" y="193.5">Sitzungskontext</text>
+            <text class="kb kb-fertig" x="191.2" y="409.6">Delegation / Rückgabe</text>
+            <text class="kb kb-fertig" x="459" y="393.5">Auftrag · Prüfung</text>
+            <text class="kb kb-fertig" x="222" y="228.5">Fachfrage / API-Rückgabe</text>
+            <text class="kb kb-fertig" x="616" y="558.5">Kostenlose Modellroute</text>
+            <text class="kb kb-fertig" x="459" y="593.5">Entwicklung / Tests</text>
+            <text class="kb kb-fertig" x="145" y="593.5">Unteragent prüft Browserbelege</text>
+            <text class="kb kb-fertig" x="302" y="758.5">Lokale Browserbelege</text>
+            <text class="kb kb-fertig" x="611" y="793.5">Build / Qualität</text>
+            <text class="kb kb-fertig" x="773" y="693.5">Security-Rollen verfügbar?</text>
+            <text class="kb kb-fertig" x="654.7" y="985.7">Zielgebundene Releasefreigabe</text>
+            <text class="kb kb-fertig" x="696" y="1028.5">Backup / Zielrestore</text>
+            <text class="kb kb-fertig" x="459" y="893.5">Remoteexecutor / x86_64</text>
+            <text class="kb kb-fertig" x="666" y="366.7">Geprüfte Gratisdelegation</text>
+            <text class="kb kb-teil" x="612.8" y="395.7">Tests in Sandbox</text>
+            <text class="kb kb-teil" x="612.8" y="411.7">· Korrektur</text>
+            <text class="kb kb-teil" x="302" y="559.1">Rückmeldung an Fable</text>
+            <text class="kb kb-geplant" x="302" y="28.5">Reserve übernimmt bei Ausfall</text>
+            <text class="kb kb-fertig" x="262" y="193.5">Leitung durch Fable</text>
+            <text class="kb kb-fertig" x="459" y="193.5">Leitung am Pi</text>
+            <text class="kb kb-fertig" x="651" y="193.5">Wiederaufnahme</text>
+            <text class="kb kb-teil" x="696" y="228.5">Bei Sperre</text>
+            <text class="kb kb-fertig" x="930" y="828.5">Prüfung → Freigabe</text>
+            <text class="kb kb-fertig" x="901.1" y="985.7">Freigabe vor Eingriff</text>
+            <g class="knoten knoten-fertig" data-baustein="mac" data-gruppe="Agenten" data-name="Mac · Hauptstandort" data-status="Fertig" transform="translate(20,40)"><rect class="flaeche" width="250" height="98" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="72" rx="2"/><text class="gruppe" x="18" y="25">Agenten</text><text class="name" x="18" y="52">Mac · Hauptstandort</text><circle class="lampe" cx="22" cy="77" r="4"/><text class="status" x="33" y="82">Fertig</text></g>
+            <g class="knoten knoten-teil" data-baustein="pi" data-gruppe="Agenten" data-name="Raspberry Pi · Reservestandort" data-status="Teilweise umgesetzt" transform="translate(334,40)"><rect class="flaeche" width="250" height="98" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="72" rx="2"/><text class="gruppe" x="18" y="25">Agenten</text><text class="name" x="18" y="46">Raspberry Pi ·</text><text class="name" x="18" y="64">Reservestandort</text><circle class="lampe" cx="22" cy="83" r="4"/><text class="status" x="33" y="88">Teilweise umgesetzt</text></g>
+            <g class="knoten knoten-fertig" data-baustein="register" data-gruppe="Agenten" data-name="Auftragsregister je Standort" data-status="Fertig" transform="translate(648,40)"><rect class="flaeche" width="250" height="98" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="72" rx="2"/><text class="gruppe" x="18" y="25">Agenten</text><text class="name" x="18" y="46">Auftragsregister</text><text class="name" x="18" y="64">je Standort</text><circle class="lampe" cx="22" cy="83" r="4"/><text class="status" x="33" y="88">Fertig</text></g>
+            <g class="knoten knoten-fertig" data-baustein="herdr" data-gruppe="Agenten" data-name="Herdr · Sitzungen" data-status="Fertig" transform="translate(962,40)"><rect class="flaeche" width="250" height="98" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="72" rx="2"/><text class="gruppe" x="18" y="25">Agenten</text><text class="name" x="18" y="52">Herdr · Sitzungen</text><circle class="lampe" cx="22" cy="77" r="4"/><text class="status" x="33" y="82">Fertig</text></g>
+            <g class="knoten knoten-fertig" data-baustein="astra" data-gruppe="Agenten" data-name="Astra 6.2 · Spezialist" data-status="Fertig" transform="translate(20,240)"><rect class="flaeche" width="250" height="98" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="72" rx="2"/><text class="gruppe" x="18" y="25">Agenten</text><text class="name" x="18" y="52">Astra 6.2 · Spezialist</text><circle class="lampe" cx="22" cy="77" r="4"/><text class="status" x="33" y="82">Fertig</text></g>
+            <g class="knoten knoten-fertig" data-baustein="fable" data-gruppe="Agenten" data-name="Fable 5.2 · Orchestrator" data-status="Fertig" transform="translate(334,240)"><rect class="flaeche" width="250" height="98" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="72" rx="2"/><text class="gruppe" x="18" y="25">Agenten</text><text class="name" x="18" y="52">Fable 5.2 · Orchestrator</text><circle class="lampe" cx="22" cy="77" r="4"/><text class="status" x="33" y="82">Fertig</text></g>
+            <g class="knoten knoten-teil" data-baustein="fallback" data-gruppe="Agenten" data-name="Ausweichmodell · Pi automatisch, Mac von Hand" data-status="Teilweise umgesetzt" transform="translate(648,240)"><rect class="flaeche" width="250" height="98" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="72" rx="2"/><text class="gruppe" x="18" y="25">Agenten</text><text class="name" x="18" y="46">Ausweichmodell · Pi</text><text class="name" x="18" y="64">automatisch, Mac von Hand</text><circle class="lampe" cx="22" cy="83" r="4"/><text class="status" x="33" y="88">Teilweise umgesetzt</text></g>
+            <g class="knoten knoten-fertig" data-baustein="subagents" data-gruppe="Agenten" data-name="Claude-Unteragenten (Umsetzung · Test · Prüfung)" data-status="Fertig" transform="translate(20,440)"><rect class="flaeche" width="250" height="98" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="72" rx="2"/><text class="gruppe" x="18" y="25">Agenten</text><text class="name" x="18" y="46">Claude-Unteragenten</text><text class="name" x="18" y="64">(Umsetzung · Test · Prüfung)</text><circle class="lampe" cx="22" cy="83" r="4"/><text class="status" x="33" y="88">Fertig</text></g>
+            <g class="knoten knoten-fertig" data-baustein="opencode" data-gruppe="Agenten" data-name="OpenCode · Rollen" data-status="Fertig" transform="translate(334,440)"><rect class="flaeche" width="250" height="98" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="72" rx="2"/><text class="gruppe" x="18" y="25">Agenten</text><text class="name" x="18" y="52">OpenCode · Rollen</text><circle class="lampe" cx="22" cy="77" r="4"/><text class="status" x="33" y="82">Fertig</text></g>
+            <g class="knoten knoten-fertig" data-baustein="routing" data-gruppe="Routing" data-name="FreeLLMAPI / OpenRouter" data-status="Fertig" transform="translate(648,440)"><rect class="flaeche" width="250" height="98" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="72" rx="2"/><text class="gruppe" x="18" y="25">Routing</text><text class="name" x="18" y="52">FreeLLMAPI / OpenRouter</text><circle class="lampe" cx="22" cy="77" r="4"/><text class="status" x="33" y="82">Fertig</text></g>
+            <g class="knoten knoten-fertig" data-baustein="harness" data-gruppe="Browser" data-name="BrowserHarness / Chrome" data-status="Fertig" transform="translate(20,640)"><rect class="flaeche" width="250" height="98" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="72" rx="2"/><text class="gruppe" x="18" y="25">Browser</text><text class="name" x="18" y="52">BrowserHarness / Chrome</text><circle class="lampe" cx="22" cy="77" r="4"/><text class="status" x="33" y="82">Fertig</text></g>
+            <g class="knoten knoten-fertig" data-baustein="workbench" data-gruppe="Browser" data-name="Webwerkbank / Container" data-status="Fertig" transform="translate(334,640)"><rect class="flaeche" width="250" height="98" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="72" rx="2"/><text class="gruppe" x="18" y="25">Browser</text><text class="name" x="18" y="52">Webwerkbank / Container</text><circle class="lampe" cx="22" cy="77" r="4"/><text class="status" x="33" y="82">Fertig</text></g>
+            <g class="knoten knoten-fertig" data-baustein="security" data-gruppe="Security" data-name="Blue Team / Releasegates" data-status="Fertig" transform="translate(648,840)"><rect class="flaeche" width="250" height="98" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="72" rx="2"/><text class="gruppe" x="18" y="25">Security</text><text class="name" x="18" y="52">Blue Team / Releasegates</text><circle class="lampe" cx="22" cy="77" r="4"/><text class="status" x="33" y="82">Fertig</text></g>
+            <g class="knoten knoten-fertig" data-baustein="owner" data-gruppe="Security" data-name="Freigabe durch den Inhaber" data-status="Fertig" transform="translate(962,840)"><rect class="flaeche" width="250" height="98" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="72" rx="2"/><text class="gruppe" x="18" y="25">Security</text><text class="name" x="18" y="46">Freigabe durch</text><text class="name" x="18" y="64">den Inhaber</text><circle class="lampe" cx="22" cy="83" r="4"/><text class="status" x="33" y="88">Fertig</text></g>
+            <g class="knoten knoten-geplant" data-baustein="future" data-gruppe="Proxmox" data-name="Dedizierte Hardware / Cloud" data-status="Geplant" transform="translate(20,1040)"><rect class="flaeche" width="250" height="98" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="72" rx="2"/><text class="gruppe" x="18" y="25">Proxmox</text><text class="name" x="18" y="52">Dedizierte Hardware / Cloud</text><circle class="lampe" cx="22" cy="77" r="4"/><text class="status" x="33" y="82">Geplant</text></g>
+            <g class="knoten knoten-fertig" data-baustein="proxmox" data-gruppe="Proxmox" data-name="Proxmox · isoliertes Staging" data-status="Fertig" transform="translate(334,1040)"><rect class="flaeche" width="250" height="98" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="72" rx="2"/><text class="gruppe" x="18" y="25">Proxmox</text><text class="name" x="18" y="52">Proxmox · isoliertes Staging</text><circle class="lampe" cx="22" cy="77" r="4"/><text class="status" x="33" y="82">Fertig</text></g>
+            <g class="knoten knoten-fertig" data-baustein="pbs" data-gruppe="Proxmox" data-name="PBS / Zielrestore" data-status="Fertig" transform="translate(648,1040)"><rect class="flaeche" width="250" height="98" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="72" rx="2"/><text class="gruppe" x="18" y="25">Proxmox</text><text class="name" x="18" y="52">PBS / Zielrestore</text><circle class="lampe" cx="22" cy="77" r="4"/><text class="status" x="33" y="82">Fertig</text></g>
             </svg>
             </div>
             <p class="schiebehinweis"><span aria-hidden="true">↔</span> Die Grafik lässt sich seitlich verschieben.</p>
             <ul class="legende" aria-label="Legende der Statusfarben">
             <li><span class="probe probe-fertig" aria-hidden="true"></span>Fertig (im benannten Umfang), Linie durchgezogen</li>
-            <li><span class="probe probe-teil" aria-hidden="true"></span>Teilweise umgesetzt, Linie gestrichelt</li>
-            <li><span class="probe probe-geplant" aria-hidden="true"></span>Geplant, Rahmen gestrichelt</li>
+            <li><span class="probe probe-teil" aria-hidden="true"></span>Teilweise umgesetzt, Linie gestrichelt, Baustein mit gestricheltem Rahmen</li>
+            <li><span class="probe probe-geplant" aria-hidden="true"></span>Geplant, grau, Linie und Rahmen gestrichelt</li>
             </ul>
             <details class="textfassung" open>
-            <summary>Bausteine mit Status als Text (12)</summary>
+            <summary>Bausteine mit Status als Text (17)</summary>
             <ul class="statusliste">
+            <li><span class="sl-name">Mac · Hauptstandort</span> <span class="sl-gruppe">Gruppe: Agenten</span> <span class="sl-status sl-fertig">Fertig</span></li>
+            <li><span class="sl-name">Raspberry Pi · Reservestandort</span> <span class="sl-gruppe">Gruppe: Agenten</span> <span class="sl-status sl-teil">Teilweise umgesetzt</span></li>
+            <li><span class="sl-name">Auftragsregister je Standort</span> <span class="sl-gruppe">Gruppe: Agenten</span> <span class="sl-status sl-fertig">Fertig</span></li>
             <li><span class="sl-name">Herdr · Sitzungen</span> <span class="sl-gruppe">Gruppe: Agenten</span> <span class="sl-status sl-fertig">Fertig</span></li>
-            <li><span class="sl-name">Fable 5.2 · Orchestrator</span> <span class="sl-gruppe">Gruppe: Agenten</span> <span class="sl-status sl-fertig">Fertig</span></li>
             <li><span class="sl-name">Astra 6.2 · Spezialist</span> <span class="sl-gruppe">Gruppe: Agenten</span> <span class="sl-status sl-fertig">Fertig</span></li>
-            <li><span class="sl-name">Native Codex-Subagenten</span> <span class="sl-gruppe">Gruppe: Agenten</span> <span class="sl-status sl-fertig">Fertig</span></li>
+            <li><span class="sl-name">Fable 5.2 · Orchestrator</span> <span class="sl-gruppe">Gruppe: Agenten</span> <span class="sl-status sl-fertig">Fertig</span></li>
+            <li><span class="sl-name">Ausweichmodell · Pi automatisch, Mac von Hand</span> <span class="sl-gruppe">Gruppe: Agenten</span> <span class="sl-status sl-teil">Teilweise umgesetzt</span></li>
+            <li><span class="sl-name">Claude-Unteragenten (Umsetzung · Test · Prüfung)</span> <span class="sl-gruppe">Gruppe: Agenten</span> <span class="sl-status sl-fertig">Fertig</span></li>
             <li><span class="sl-name">OpenCode · Rollen</span> <span class="sl-gruppe">Gruppe: Agenten</span> <span class="sl-status sl-fertig">Fertig</span></li>
             <li><span class="sl-name">FreeLLMAPI / OpenRouter</span> <span class="sl-gruppe">Gruppe: Routing</span> <span class="sl-status sl-fertig">Fertig</span></li>
             <li><span class="sl-name">BrowserHarness / Chrome</span> <span class="sl-gruppe">Gruppe: Browser</span> <span class="sl-status sl-fertig">Fertig</span></li>
             <li><span class="sl-name">Webwerkbank / Container</span> <span class="sl-gruppe">Gruppe: Browser</span> <span class="sl-status sl-fertig">Fertig</span></li>
             <li><span class="sl-name">Blue Team / Releasegates</span> <span class="sl-gruppe">Gruppe: Security</span> <span class="sl-status sl-fertig">Fertig</span></li>
-            <li><span class="sl-name">Dedizierte Hardware / Cloud</span> <span class="sl-gruppe">Gruppe: Geplant · ohne Umsetzungsauftrag</span> <span class="sl-status sl-geplant">Geplant</span></li>
+            <li><span class="sl-name">Freigabe durch den Inhaber</span> <span class="sl-gruppe">Gruppe: Security</span> <span class="sl-status sl-fertig">Fertig</span></li>
+            <li><span class="sl-name">Dedizierte Hardware / Cloud</span> <span class="sl-gruppe">Gruppe: Proxmox</span> <span class="sl-status sl-geplant">Geplant</span></li>
             <li><span class="sl-name">Proxmox · isoliertes Staging</span> <span class="sl-gruppe">Gruppe: Proxmox</span> <span class="sl-status sl-fertig">Fertig</span></li>
             <li><span class="sl-name">PBS / Zielrestore</span> <span class="sl-gruppe">Gruppe: Proxmox</span> <span class="sl-status sl-fertig">Fertig</span></li>
             </ul>
             </details>
             <details class="textfassung" open>
-            <summary>Verbindungen mit Status als Text (16)</summary>
+            <summary>Verbindungen mit Status als Text (23)</summary>
             <ul class="statusliste">
             <li><span class="sl-name">Herdr · Sitzungen → Fable 5.2 · Orchestrator</span> <span class="sl-gruppe">Sitzungskontext</span> <span class="sl-status sl-fertig">Fertig</span></li>
-            <li><span class="sl-name">Fable 5.2 · Orchestrator → Native Codex-Subagenten</span> <span class="sl-gruppe">Delegation / High-Auswahl</span> <span class="sl-status sl-fertig">Fertig</span></li>
-            <li><span class="sl-name">Fable 5.2 · Orchestrator → OpenCode · Rollen</span> <span class="sl-gruppe">Auftrag / Ergebnisprüfung</span> <span class="sl-status sl-fertig">Fertig</span></li>
+            <li><span class="sl-name">Fable 5.2 · Orchestrator → Claude-Unteragenten (Umsetzung · Test · Prüfung)</span> <span class="sl-gruppe">Delegation / Rückgabe</span> <span class="sl-status sl-fertig">Fertig</span></li>
+            <li><span class="sl-name">Fable 5.2 · Orchestrator → OpenCode · Rollen</span> <span class="sl-gruppe">Auftrag · Prüfung</span> <span class="sl-status sl-fertig">Fertig</span></li>
             <li><span class="sl-name">Fable 5.2 · Orchestrator → Astra 6.2 · Spezialist</span> <span class="sl-gruppe">Fachfrage / API-Rückgabe</span> <span class="sl-status sl-fertig">Fertig</span></li>
             <li><span class="sl-name">OpenCode · Rollen → FreeLLMAPI / OpenRouter</span> <span class="sl-gruppe">Kostenlose Modellroute</span> <span class="sl-status sl-fertig">Fertig</span></li>
             <li><span class="sl-name">OpenCode · Rollen → Webwerkbank / Container</span> <span class="sl-gruppe">Entwicklung / Tests</span> <span class="sl-status sl-fertig">Fertig</span></li>
-            <li><span class="sl-name">Native Codex-Subagenten → BrowserHarness / Chrome</span> <span class="sl-gruppe">Browserprüfung</span> <span class="sl-status sl-fertig">Fertig</span></li>
+            <li><span class="sl-name">Claude-Unteragenten (Umsetzung · Test · Prüfung) → BrowserHarness / Chrome</span> <span class="sl-gruppe">Unteragent prüft Browserbelege</span> <span class="sl-status sl-fertig">Fertig</span></li>
             <li><span class="sl-name">BrowserHarness / Chrome → Webwerkbank / Container</span> <span class="sl-gruppe">Lokale Browserbelege</span> <span class="sl-status sl-fertig">Fertig</span></li>
             <li><span class="sl-name">Webwerkbank / Container → Blue Team / Releasegates</span> <span class="sl-gruppe">Build / Qualität</span> <span class="sl-status sl-fertig">Fertig</span></li>
             <li><span class="sl-name">FreeLLMAPI / OpenRouter → Blue Team / Releasegates</span> <span class="sl-gruppe">Security-Rollen verfügbar?</span> <span class="sl-status sl-fertig">Fertig</span></li>
@@ -174,6 +193,13 @@
             <li><span class="sl-name">Fable 5.2 · Orchestrator → FreeLLMAPI / OpenRouter</span> <span class="sl-gruppe">Geprüfte Gratisdelegation</span> <span class="sl-status sl-fertig">Fertig</span></li>
             <li><span class="sl-name">OpenCode · Rollen → Fable 5.2 · Orchestrator</span> <span class="sl-gruppe">Tests in Sandbox · Korrektur</span> <span class="sl-status sl-teil">Teilweise umgesetzt</span></li>
             <li><span class="sl-name">BrowserHarness / Chrome → Fable 5.2 · Orchestrator</span> <span class="sl-gruppe">Rückmeldung an Fable</span> <span class="sl-status sl-teil">Teilweise umgesetzt</span></li>
+            <li><span class="sl-name">Mac · Hauptstandort → Raspberry Pi · Reservestandort</span> <span class="sl-gruppe">Reserve übernimmt bei Ausfall</span> <span class="sl-status sl-geplant">Geplant</span></li>
+            <li><span class="sl-name">Mac · Hauptstandort → Fable 5.2 · Orchestrator</span> <span class="sl-gruppe">Leitung durch Fable</span> <span class="sl-status sl-fertig">Fertig</span></li>
+            <li><span class="sl-name">Raspberry Pi · Reservestandort → Fable 5.2 · Orchestrator</span> <span class="sl-gruppe">Leitung am Pi</span> <span class="sl-status sl-fertig">Fertig</span></li>
+            <li><span class="sl-name">Auftragsregister je Standort → Fable 5.2 · Orchestrator</span> <span class="sl-gruppe">Wiederaufnahme</span> <span class="sl-status sl-fertig">Fertig</span></li>
+            <li><span class="sl-name">Fable 5.2 · Orchestrator → Ausweichmodell · Pi automatisch, Mac von Hand</span> <span class="sl-gruppe">Bei Sperre</span> <span class="sl-status sl-teil">Teilweise umgesetzt</span></li>
+            <li><span class="sl-name">Blue Team / Releasegates → Freigabe durch den Inhaber</span> <span class="sl-gruppe">Prüfung → Freigabe</span> <span class="sl-status sl-fertig">Fertig</span></li>
+            <li><span class="sl-name">Freigabe durch den Inhaber → Proxmox · isoliertes Staging</span> <span class="sl-gruppe">Freigabe vor Eingriff</span> <span class="sl-status sl-fertig">Fertig</span></li>
             </ul>
             </details>
             <p class="hinweis">Eigene Fassung der Architektur-Ansicht aus dem Atlas, ohne Adressen. Zum Orchestrator hält der Atlas fest: „Fable hat am 06.12.2026 einen echten Auftrag (Portfolio-Website) über die Infrastruktur von der Planung über Bau, Prüfung und Korrektur bis zur Veröffentlichung geführt; Abnahme grün.“ Das ist diese Website selbst.</p>
@@ -197,7 +223,7 @@
               <li><strong>Aktualisiert sich selbst</strong> Ein kleiner Dienst auf dem Rechner des Inhabers bemerkt geänderte Quellen und erzeugt die Ansicht neu. Ein geöffneter Browser lädt den neuen Stand automatisch.</li>
               <li><strong>An Prüfsummen gebunden</strong> Die eigenen Programme des Atlas sind über Prüfsummen (SHA-256) an eine geprüfte Fassung gebunden. Wird ein Programm geändert, hält der Atlas an, bis die Änderung geprüft und ausdrücklich übernommen ist. Bei fehlerhaften Quellen bleibt die letzte gültige Ansicht stehen.</li>
               <li><strong>Nur lokal</strong> Der Atlas läuft nur lokal und ist nicht aus dem Internet erreichbar.</li>
-              <li><strong>252 automatische Tests</strong> für den Atlas (Stand 06.12.2026).</li>
+              <li><strong>275 automatische Tests</strong> für den Atlas (Stand 07.12.2026).</li>
             </ul>
           </section>
               <section aria-labelledby="ablauf">

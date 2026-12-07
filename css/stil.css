@@ -27,8 +27,6 @@
   --schatten: rgba(0, 0, 0, 0.9);
   --portraet-dunkel: rgba(8, 12, 17, 0.46);
   --portraet-dunkel-unten: rgba(8, 12, 17, 0.4);
-  --portraet-klein-dunkel: rgba(8, 12, 17, 0.28);
-  --portraet-klein-unten: rgba(8, 12, 17, 0.3);
   --topo-linie: rgba(255, 255, 255, 0.38);
   --topo-knoten: rgba(255, 255, 255, 0.6);
   --schein-ring: rgba(255, 255, 255, 0.025);
@@ -78,8 +76,6 @@
     --schatten: rgba(16, 38, 48, 0.18);
     --portraet-dunkel: transparent;
     --portraet-dunkel-unten: transparent;
-    --portraet-klein-dunkel: transparent;
-    --portraet-klein-unten: transparent;
     --topo-linie: rgba(16, 38, 48, 0.5);
     --topo-knoten: rgba(16, 38, 48, 0.75);
     --schein-ring: rgba(16, 38, 48, 0.04);
@@ -124,8 +120,6 @@
   --schatten: rgba(16, 38, 48, 0.18);
   --portraet-dunkel: transparent;
   --portraet-dunkel-unten: transparent;
-  --portraet-klein-dunkel: transparent;
-  --portraet-klein-unten: transparent;
   --topo-linie: rgba(16, 38, 48, 0.5);
   --topo-knoten: rgba(16, 38, 48, 0.75);
   --schein-ring: rgba(16, 38, 48, 0.04);
@@ -268,10 +262,6 @@ main { display: block; padding-bottom: clamp(4rem, 9vw, 8rem); overflow-x: clip;
 .portraet { position: relative; margin: 0; width: min(100%, clamp(6.25rem, 4.5rem + 10vw, 14rem)); border-radius: calc(var(--radius) + 2px); border: 1px solid var(--portraet-rand); background-color: var(--ebene-2); box-shadow: 0 0 0 5px var(--portraet-ring), 0 0 46px -10px var(--portraet-schein), 0 30px 60px -30px var(--schatten); overflow: hidden; }
 .portraet img { display: block; width: 100%; height: auto; }
 .portraet::after { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(ellipse 62% 60% at 50% 28%, transparent 50%, var(--portraet-dunkel) 100%), linear-gradient(to top, var(--portraet-dunkel-unten), transparent 24%); }
-.portraet-klein::after { background-image: radial-gradient(ellipse 66% 64% at 50% 28%, transparent 55%, var(--portraet-klein-dunkel) 100%), linear-gradient(to top, var(--portraet-klein-unten), transparent 22%); }
-.kopfzeile { display: flex; align-items: center; gap: clamp(1rem, 2.4vw, 1.75rem); margin-bottom: 1.4rem; }
-.kopfzeile h1 { margin-bottom: 0; }
-.portraet-klein { flex: none; width: 4.25rem; border-radius: 12px; box-shadow: 0 0 0 4px var(--portraet-ring), 0 0 28px -10px var(--portraet-schein); }
 
 .buehne { position: relative; }
 .topologie { position: absolute; right: -6%; top: -42%; width: 128%; height: auto; z-index: 0; pointer-events: none; opacity: 0.9; }
@@ -395,14 +385,20 @@ main { display: block; padding-bottom: clamp(4rem, 9vw, 8rem); overflow-x: clip;
 .arch .kante-fertig { stroke: var(--kante-fertig); }
 .arch .kante-teil { stroke: var(--warm); stroke-width: 2; stroke-dasharray: 6 5; }
 .arch .pfeil-fertig path { fill: var(--kante-fertig); }
+.arch .kante-geplant { stroke: var(--leise); stroke-dasharray: 6 5; }
 .arch .pfeil-teil path { fill: var(--warm); }
-.arch .kb { font-size: 13px; text-anchor: middle; color: var(--leise); stroke: var(--ebene-1); stroke-width: 5px; stroke-linejoin: round; paint-order: stroke; }
+.arch .pfeil-geplant path { fill: var(--leise); }
+.arch .kb { font-size: 14px; text-anchor: middle; color: var(--leise); stroke: var(--ebene-1); stroke-width: 5px; stroke-linejoin: round; paint-order: stroke; }
 .arch .kb-teil { color: var(--warm); font-weight: 600; }
+.arch .kb-geplant { color: var(--leise); }
 .arch .flaeche { fill: var(--ebene-2); stroke: var(--linie-stark); }
 .arch .streifen, .arch .lampe { fill: var(--akzent); }
 .arch .gruppe { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--leise); }
-.arch .name { font-size: 15.5px; font-weight: 650; color: var(--text); }
+.arch .name { font-size: 14.5px; font-weight: 650; color: var(--text); }
 .arch .status { font-family: var(--mono); font-size: 12.5px; color: var(--akzent); }
+.arch .knoten-teil .flaeche { stroke: var(--warm); stroke-dasharray: 5 4; }
+.arch .knoten-teil .streifen, .arch .knoten-teil .lampe { fill: var(--warm); }
+.arch .knoten-teil .status { color: var(--warm); }
 .arch .knoten-geplant .flaeche { fill: var(--ebene-1); stroke: var(--leise); stroke-dasharray: 5 4; }
 .arch .knoten-geplant .streifen, .arch .knoten-geplant .lampe { fill: var(--leise); }
 .arch .knoten-geplant .status { color: var(--leise); }
@@ -438,8 +434,10 @@ main { display: block; padding-bottom: clamp(4rem, 9vw, 8rem); overflow-x: clip;
 .kachel-mini { position: absolute; right: 1.4rem; top: 1.25rem; width: 5.4rem; height: auto; pointer-events: none; }
 .kachel-mini .km-l { fill: none; stroke: var(--akzent); stroke-width: 0.8; opacity: 0.55; }
 .kachel-mini .km-t { fill: none; stroke: var(--warm); stroke-width: 0.9; stroke-dasharray: 2 1.6; }
+.kachel-mini .km-g { fill: none; stroke: var(--leise); stroke-width: 0.9; stroke-dasharray: 2 1.6; }
 .kachel-mini .km-k rect { fill: var(--ebene-2); stroke: var(--akzent); stroke-width: 0.7; }
 .kachel-mini .km-k .km-mitte { fill: var(--akzent); }
+.kachel-mini .km-k .km-teil { stroke: var(--warm); stroke-dasharray: 2 1.4; }
 .kachel-mini .km-k .km-geplant { stroke: var(--leise); stroke-dasharray: 1.6 1.4; }
 
 .belege { list-style: none; margin: 0 0 1.4rem; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
@@ -559,13 +557,12 @@ main { display: block; padding-bottom: clamp(4rem, 9vw, 8rem); overflow-x: clip;
   .kachel-ganz { grid-column: 1 / -1; }
   .kachel-offen { flex-direction: row; align-items: center; justify-content: space-between; }
 
-  .portraet-klein { width: 6rem; }
   .zeitleiste > li { grid-template-columns: 12rem minmax(0, 1fr); }
   .kette { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .kette-drei { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .kette li:nth-child(2n):not(:last-child)::after { content: "→"; left: auto; right: -1.8rem; bottom: auto; top: calc(50% - 0.8rem); }
   .schiebehinweis { display: none; }
-  .arch { min-width: 48rem; }
+  .arch { min-width: 52rem; }
   .kette li:nth-child(4n):not(:last-child)::after { content: "↙"; right: 1rem; top: auto; bottom: -1.95rem; }
 }
 
@@ -632,8 +629,6 @@ main { display: block; padding-bottom: clamp(4rem, 9vw, 8rem); overflow-x: clip;
     --schatten: rgba(16, 38, 48, 0.18);
     --portraet-dunkel: transparent;
     --portraet-dunkel-unten: transparent;
-    --portraet-klein-dunkel: transparent;
-    --portraet-klein-unten: transparent;
     --topo-linie: rgba(16, 38, 48, 0.5);
     --topo-knoten: rgba(16, 38, 48, 0.75);
     --schein-ring: rgba(16, 38, 48, 0.04);
