@@ -38,7 +38,7 @@
   // Einblenden beim Scrollen; entfällt bei „Bewegung reduzieren“
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
   var teile = document.querySelectorAll(
-    '.abschnitt, .kachel, .lesespalte > section, .zahlenband li, .kurzfassung, .zeitleiste > li, .kette li, .bausteine li');
+    '.abschnitt, .kachel, .lesespalte > section, .zahlenband li, .kurzfassung, .zeitstrahl > li, .kette li, .bausteine li');
   var hoehe = window.innerHeight;
   var zeiger = new IntersectionObserver(function (eintraege) {
     eintraege.forEach(function (e) {

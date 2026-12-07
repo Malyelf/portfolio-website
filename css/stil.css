@@ -505,19 +505,6 @@ main { display: block; padding-bottom: clamp(4rem, 9vw, 8rem); overflow-x: clip;
 /* Kachel mit Marken und Kennzahl: Marken stehen beim Text, die Kennzahl am Kachelboden */
 .kachel .marken:has(+ .kennzahl) { margin-top: 0; padding-top: 0.3rem; }
 
-/* ---------- Werdegang: Zeitleiste ---------- */
-.zeitleiste { list-style: none; margin: clamp(2.5rem, 5vw, 4rem) 0 0; padding: 0; position: relative; }
-.zeitleiste::before { content: ""; position: absolute; left: 0.3rem; top: 0.6rem; bottom: 0; width: 1px; background-image: linear-gradient(var(--akzent), var(--linie-stark) 30%, transparent); }
-.zeitleiste > li { position: relative; margin: 0; padding: 0 0 clamp(2.6rem, 5vw, 4rem) 2.2rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem 3rem; }
-.zeitleiste > li::before { content: ""; position: absolute; left: 0; top: 0.42rem; width: 0.7rem; height: 0.7rem; border-radius: 50%; background-color: var(--grund); border: 2px solid var(--akzent); }
-.zeitleiste > li.ohne-jahr::before { border-color: var(--leise); }
-.zeit { font-family: var(--mono); font-size: 0.9rem; letter-spacing: 0.04em; color: var(--akzent); margin: 0; padding-top: 0.15rem; }
-.ohne-jahr .zeit { color: var(--leise); }
-.station h2 { margin-bottom: 0.7rem; font-size: clamp(1.35rem, 2.3vw, 1.85rem); }
-.station h3 { margin: 1.6rem 0 0.8rem; font-family: var(--mono); font-size: 0.8rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--leise); }
-.station p { max-width: 44rem; margin-bottom: 0.7rem; }
-.station .zeilen { max-width: 44rem; margin-bottom: 0; }
-
 /* ---------- Fuß ---------- */
 .fuss { border-top: 1px solid var(--linie); background-color: var(--ebene-1); }
 .fuss-innen { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding-block: 2rem; }
@@ -581,7 +568,6 @@ main { display: block; padding-bottom: clamp(4rem, 9vw, 8rem); overflow-x: clip;
   .kachel-ganz { grid-column: 1 / -1; }
   .kachel-offen { flex-direction: row; align-items: center; justify-content: space-between; }
 
-  .zeitleiste > li { grid-template-columns: 12rem minmax(0, 1fr); }
   .kette { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .kette-drei { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .kette li:nth-child(2n):not(:last-child)::after { content: "→"; left: auto; right: -1.8rem; bottom: auto; top: calc(50% - 0.8rem); }
@@ -707,4 +693,117 @@ main { display: block; padding-bottom: clamp(4rem, 9vw, 8rem); overflow-x: clip;
   .clip-gross { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 0.8rem 1.6rem; align-items: start; }
   .clip-gross > * { grid-column: 1; }
   .clip-gross > video { grid-column: 2; grid-row: 1 / span 4; align-self: start; }
+}
+
+/* ---------- Werdegang: Zeitstrahl mit zwei Spuren, Fenstern und Tabellen ---------- */
+.einleitung { max-width: 46rem; margin: 0 0 clamp(2rem, 4vw, 3rem); color: var(--leise); font-size: 1.08rem; }
+.spuren { display: none; }
+.zeitstrahl { list-style: none; margin: 0; padding: 0 0 0 2.9rem; position: relative; }
+.zeitstrahl::before { content: ""; position: absolute; left: 1.05rem; top: 0; bottom: 0; width: 2px; background-image: linear-gradient(var(--akzent), var(--linie-stark) 12%, var(--linie-stark) 88%, transparent); }
+.zeitstrahl > li { position: relative; margin: 0 0 clamp(1.4rem, 3vw, 2.2rem); padding: 0; scroll-margin-top: 5.5rem; }
+.zeitstrahl > li:last-child { margin-bottom: 0; }
+.achse { position: absolute; left: -2.9rem; top: 0; bottom: 0; width: 2.2rem; display: flex; flex-direction: column; align-items: center; }
+.achse .jahr { display: none; }
+.achse .balken { flex: 1 1 auto; width: 0.5rem; margin-top: 0.4rem; border-radius: 999px; background-color: var(--akzent); box-shadow: 0 0 0 3px var(--grund); }
+.beruf .achse .balken { background-color: var(--leise); }
+.achse .marke-punkt { width: 1.05rem; height: 1.05rem; margin-top: 0.8rem; border-radius: 50%; background-color: var(--akzent); border: 3px solid var(--grund); box-shadow: 0 0 0 2px var(--akzent), 0 0 0 7px var(--akzent-schein); }
+.beruf .achse .marke-punkt { background-color: var(--leise); box-shadow: 0 0 0 2px var(--leise); }
+
+.karte { min-width: 0; padding: clamp(1.1rem, 2.4vw, 1.6rem); border: 1px solid var(--linie); border-radius: var(--radius); background-color: var(--ebene-1); }
+.meilenstein .karte { background-color: var(--ebene-2); border-color: var(--akzent-rand); box-shadow: 0 10px 28px -16px var(--akzent-schein); }
+.kartenkopf { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; margin: 0 0 0.7rem; font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.kartenkopf .spur { padding: 0.12rem 0.6rem; border: 1px solid var(--linie-stark); border-radius: 999px; color: var(--leise); }
+.ausbildung .kartenkopf .spur { border-color: var(--akzent-rand-leise); color: var(--akzent); }
+.kartenkopf .zeit { color: var(--akzent); font-size: 1rem; font-weight: 700; letter-spacing: 0.04em; }
+.beruf .kartenkopf .zeit { color: var(--text); }
+.karte h2 { margin: 0 0 0.6rem; font-size: clamp(1.3rem, 2.2vw, 1.7rem); }
+.karte p { max-width: 46rem; margin: 0 0 0.7rem; }
+.karte > :last-child { margin-bottom: 0; }
+
+.inhalte { list-style: none; margin: 0; padding: 0; }
+.inhalte li { margin: 0; padding: 0.55rem 0 0.55rem 1.3rem; position: relative; border-top: 1px solid var(--linie); }
+.inhalte li:first-child { border-top: 0; }
+.inhalte li::before { content: ""; position: absolute; left: 0; top: 1.05rem; width: 0.5rem; height: 0.5rem; border-radius: 50%; background-color: var(--akzent); }
+
+.fenster { margin: 1.1rem 0 0; border: 1px solid var(--linie-stark); border-radius: calc(var(--radius) - 2px); background-color: var(--grund); }
+.fenster-inhalt { padding: 0.2rem clamp(0.7rem, 2vw, 1.2rem) 1.1rem; }
+.fenster-text { max-width: 46rem; margin: 0.6rem 0 0.9rem; color: var(--leise); font-size: 0.95rem; }
+.fenster-text.klein { margin: 0.9rem 0 0; font-size: 0.88rem; }
+.zeitstrahl summary { display: flex; flex-wrap: nowrap; align-items: center; gap: 0.2rem 0.6rem; padding: 0.85rem 1.1rem; cursor: pointer; list-style: none; font-weight: 650; border-radius: inherit; }
+.zeitstrahl summary::-webkit-details-marker { display: none; }
+.zeitstrahl summary::before { content: ""; flex: none; width: 0.5rem; height: 0.5rem; margin: 0 0.35rem 0.2rem 0.1rem; border-right: 2px solid var(--akzent); border-bottom: 2px solid var(--akzent); transform: rotate(-45deg); }
+.zeitstrahl details[open] > summary::before { transform: rotate(45deg); margin-bottom: 0.1rem; }
+.zeitstrahl summary:hover { color: var(--akzent); }
+.zeitstrahl summary:focus-visible { outline: 3px solid var(--warm); outline-offset: 3px; }
+.zeitstrahl details[open] > summary { border-bottom: 1px solid var(--linie); border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.zaehler { font-family: var(--mono); font-size: 0.8rem; font-weight: 500; color: var(--leise); }
+.teilfenster { margin: 0.7rem 0 0; border: 1px solid var(--linie); border-radius: calc(var(--radius) - 4px); background-color: var(--ebene-1); }
+.teilfenster > summary { font-size: 0.97rem; }
+
+.tab { margin: 0.8rem 0.9rem 0.9rem; overflow-x: auto; overscroll-behavior-x: contain; border: 1px solid var(--linie); border-radius: 10px; background-color: var(--ebene-2); }
+.fenster-inhalt > .tab { margin-inline: 0; }
+.tab:focus-visible { outline: 3px solid var(--warm); outline-offset: 2px; }
+.tab table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.tab table.breit { min-width: 50rem; }
+.tab table.mittel { min-width: 38rem; }
+.tab table.schmal { min-width: 22rem; }
+.tab caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.tab th, .tab td { padding: 0.6rem 0.9rem; text-align: left; vertical-align: top; }
+.tab thead th { font-family: var(--mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--akzent); background-color: var(--ebene-1); border-bottom: 1px solid var(--linie-stark); white-space: nowrap; }
+.tab tbody td { border-top: 1px solid var(--linie); }
+.tab tbody tr:first-child td { border-top: 0; }
+.tab tbody tr:hover td { background-color: var(--ebene-1); }
+.tab .note { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tab tbody td.note { color: var(--text-stark); font-weight: 700; font-size: 0.95rem; }
+.tab tbody td.ohne, .tab tbody td.leer { color: var(--leise); font-weight: 400; font-size: 0.85rem; }
+.tab .zeitspalte { font-family: var(--mono); font-size: 0.85rem; white-space: nowrap; }
+.angerechnet { display: inline-block; padding: 0.08rem 0.55rem; border: 1px solid var(--akzent-rand-leise); border-radius: 999px; color: var(--akzent); font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap; }
+
+@media (min-width: 56rem) {
+  .spuren { display: grid; grid-template-columns: minmax(0, 1fr) 9rem minmax(0, 1fr); margin: 0 0 1.4rem; font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--leise); }
+  .spur-kopf { padding-bottom: 0.7rem; border-bottom: 1px solid var(--linie-stark); }
+  .spur-links { grid-column: 1; color: var(--akzent); }
+  .spur-rechts { grid-column: 3; text-align: right; }
+  .zeitstrahl { padding: 0; }
+  .zeitstrahl::before { left: 50%; margin-left: -1px; }
+  .zeitstrahl > li { display: grid; grid-template-columns: minmax(0, 1fr) 9rem minmax(0, 1fr); align-items: start; }
+  .achse { position: relative; left: auto; top: auto; bottom: auto; width: auto; grid-column: 2; grid-row: 1; align-self: stretch; display: grid; grid-template-columns: minmax(0, 1fr) 0.5rem minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; justify-items: center; }
+  .achse .balken { grid-column: 2; grid-row: 1 / -1; margin-top: 0; width: 0.5rem; justify-self: center; align-self: stretch; }
+  .achse .jahr { display: block; grid-row: auto; padding: 0.15rem 0.5rem; background-color: var(--grund); font-family: var(--mono); font-size: 0.85rem; font-weight: 600; color: var(--text); }
+  .achse .jahr:first-child { grid-row: 1; }
+  .achse .jahr:last-child { grid-row: 3; }
+  .ausbildung .achse .jahr { grid-column: 1; justify-self: end; }
+  .beruf .achse .jahr { grid-column: 3; justify-self: start; }
+  .achse .marke-punkt { grid-column: 2; grid-row: 1; margin-top: 0.8rem; }
+  .meilenstein .achse .jahr { margin-top: 0.55rem; align-self: start; color: var(--akzent); }
+  .ausbildung.meilenstein .achse .jahr { margin-right: 0.3rem; }
+  .beruf.meilenstein .achse .jahr { margin-left: 0.8rem; }
+  .ausbildung .karte { grid-column: 1; grid-row: 1; margin-right: 0.6rem; }
+  .beruf .karte { grid-column: 3; grid-row: 1; margin-left: 0.6rem; }
+  .zeitstrahl > li:has(.fenster[open]) .karte { grid-column: 1 / -1; margin: 0; position: relative; z-index: 1; }
+  .zeitstrahl > li:has(.fenster[open]) .achse { visibility: hidden; }
+  .kartenkopf .spur { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; padding: 0; border: 0; }
+}
+
+@media (max-width: 39.99rem) {
+  .tab table.breit, .tab table.mittel, .tab table.schmal { min-width: 0; }
+  .tab table, .tab tbody, .tab tr { display: block; }
+  .tab thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .tab tbody tr { padding: 0.8rem 0.9rem; border-top: 1px solid var(--linie); }
+  .tab tbody tr:first-child { border-top: 0; }
+  .tab tbody td { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: 0.6rem; padding: 0.15rem 0; border: 0; text-align: left; }
+  .tab tbody td::before { content: attr(data-label); font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 400; color: var(--leise); padding-top: 0.2rem; }
+  .tab tbody td:first-child { display: block; margin-bottom: 0.2rem; font-weight: 650; }
+  .tab tbody td:first-child::before { content: none; }
+  .tab tbody td.note { text-align: left; }
+  .tab tbody tr:hover td { background-color: transparent; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .zeitstrahl summary::before { transition: transform 0.18s ease; }
+  .karte { transition: border-color 0.18s ease, box-shadow 0.18s ease; }
+}
+
+@media print {
+  .karte { break-inside: avoid; }
 }

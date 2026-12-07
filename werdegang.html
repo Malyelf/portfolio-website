@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Werdegang – Martin Kempa</title>
-  <meta name="description" content="Werdegang von Martin Kempa: Ausbildung, Studium, Zertifikat und Praktikum.">
+  <meta name="description" content="Werdegang von Martin Kempa: Ausbildung, Studium, Zertifikate und Berufsweg.">
   <link rel="icon" href="bilder/favicon.svg" type="image/svg+xml">
   <script src="js/schema.js"></script>
   <link rel="stylesheet" href="css/stil.css">
@@ -29,51 +29,304 @@
   <main id="inhalt" tabindex="-1">
     <div class="rahmen">
       <div class="seitenkopf">
-        <p class="vorzeile">Ausbildung, Studium, Zertifikat und Praktikum</p>
+        <p class="vorzeile">Ausbildung, Studium, Zertifikate und Berufsweg</p>
         <h1>Werdegang</h1>
       </div>
+      <p class="einleitung">Ein durchgehender Zeitstrahl von Studium über Berufsweg und Umschulung bis zum Fachinformatiker; die neueste Station steht oben, jede Station mit Fenster lässt sich aufklappen.</p>
 
-      <ol class="zeitleiste">
-        <li>
-          <p class="zeit">2026</p>
-          <div class="station">
-            <h2 id="ausbildung">Fachinformatiker für Systemintegration (IHK)</h2>
+      <div class="spuren" aria-hidden="true"><span class="spur-kopf spur-links">Ausbildung</span><span class="spur-kopf spur-rechts">Beruf</span></div>
+      <ol class="zeitstrahl">
+        <li class="ausbildung meilenstein" id="station-1">
+          <span class="achse" aria-hidden="true"><span class="jahr">2026</span><span class="marke-punkt"></span></span>
+          <div class="karte">
+            <p class="kartenkopf"><span class="spur">Ausbildung</span><span class="zeit">2026</span></p>
+            <h2>Fachinformatiker für Systemintegration (IHK)</h2>
             <p>Abschlussprüfung 2026 bestanden.</p>
             <p>Projektarbeit zur Abschlussprüfung: <a href="projekt-ihk.html">IHK-Projektarbeit 2026</a></p>
           </div>
         </li>
-        <li>
-          <p class="zeit">2025–2026</p>
-          <div class="station">
-            <h2 id="praktikum">Praktikum</h2>
+        <li class="ausbildung" id="station-2">
+          <span class="achse" aria-hidden="true"><span class="jahr">2026</span><span class="balken"></span><span class="jahr">2025</span></span>
+          <div class="karte">
+            <p class="kartenkopf"><span class="spur">Ausbildung</span><span class="zeit">2025–2026</span></p>
+            <h2>Praktikum</h2>
             <p>Praktikum in der öffentlichen IT-Verwaltung NRW (2025–2026)</p>
-            <h3>Inhalte</h3>
-            <ul class="zeilen">
-              <li>Linux- und Windows-Systemadministration (Einarbeitung)</li>
-              <li>Technische Aufbauplanung</li>
-              <li>Installation und Test eines webbasierten IT-Dienstes</li>
-              <li>Systemdokumentation mit Netzplänen und Architekturskizzen</li>
-            </ul>
+            <details class="fenster">
+              <summary>Inhalte</summary>
+              <div class="fenster-inhalt">
+                <ul class="inhalte">
+                  <li>Linux- und Windows-Systemadministration (Einarbeitung)</li>
+                  <li>Technische Aufbauplanung</li>
+                  <li>Installation und Test eines webbasierten IT-Dienstes</li>
+                  <li>Systemdokumentation mit Netzplänen und Architekturskizzen</li>
+                </ul>
+              </div>
+            </details>
           </div>
         </li>
-        <li>
-          <p class="zeit">2024–2026</p>
-          <div class="station">
-            <h2 id="umschulung">Umschulung 2024–2026</h2>
+        <li class="ausbildung" id="station-3">
+          <span class="achse" aria-hidden="true"><span class="jahr">2026</span><span class="balken"></span><span class="jahr">2024</span></span>
+          <div class="karte">
+            <p class="kartenkopf"><span class="spur">Ausbildung</span><span class="zeit">2024–2026</span></p>
+            <h2>Umschulung 2024–2026</h2>
             <p>Deutsche Angestellten-Akademie (DAA).</p>
           </div>
         </li>
-        <li class="ohne-jahr">
-          <p class="zeit">Zertifikat</p>
-          <div class="station">
-            <h2 id="zertifikat">LPI Linux Essentials</h2>
+        <li class="ausbildung meilenstein" id="zertifikate">
+          <span class="achse" aria-hidden="true"><span class="jahr">04/2024</span><span class="marke-punkt"></span></span>
+          <div class="karte">
+            <p class="kartenkopf"><span class="spur">Ausbildung</span><span class="zeit">04/2024</span></p>
+            <h2>Zertifikat Linux Essentials</h2>
+            <p>Linux Essentials (Prüfung 010), Linux Professional Institute, bestanden 04/2024.</p>
           </div>
         </li>
-        <li class="ohne-jahr">
-          <p class="zeit">Studium</p>
-          <div class="station">
-            <h2 id="studium">Mathematik mit Nebenfach Informatik</h2>
-            <p>Studium der Mathematik mit Nebenfach Informatik an der Universität Essen und der FernUniversität in Hagen: Diplomvorprüfung bestanden, Hauptstudium und Nebenfach Informatik abgeschlossen, ohne Diplomarbeit.</p>
+        <li class="beruf" id="station-5">
+          <span class="achse" aria-hidden="true"><span class="jahr">2023</span><span class="balken"></span><span class="jahr">2019</span></span>
+          <div class="karte">
+            <p class="kartenkopf"><span class="spur">Beruf</span><span class="zeit">2019–2023</span></p>
+            <h2>Behindertenassistenz</h2>
+            <p>Behindertenassistenz, Integration in Essen (09/2019–09/2023)</p>
+          </div>
+        </li>
+        <li class="beruf" id="station-6">
+          <span class="achse" aria-hidden="true"><span class="jahr">2018</span><span class="balken"></span><span class="jahr">2012</span></span>
+          <div class="karte">
+            <p class="kartenkopf"><span class="spur">Beruf</span><span class="zeit">2012–2018</span></p>
+            <h2>Dozent / Nachhilfe</h2>
+            <p>Dozent / Nachhilfe, Studienkreis (10/2012–01/2018)</p>
+          </div>
+        </li>
+        <li class="ausbildung" id="studium">
+          <span class="achse" aria-hidden="true"><span class="jahr">2016</span><span class="balken"></span><span class="jahr">2008</span></span>
+          <div class="karte">
+            <p class="kartenkopf"><span class="spur">Ausbildung</span><span class="zeit">2008–2016</span></p>
+            <h2>FernUniversität in Hagen</h2>
+            <p>Studium der Mathematik mit Nebenfach Informatik an der Universität Duisburg-Essen und der FernUniversität in Hagen: Diplomvorprüfung bestanden, Hauptstudium und Nebenfach Informatik abgeschlossen, ohne Diplomarbeit.</p>
+            <details class="fenster">
+              <summary>Leistungen in Hagen</summary>
+              <div class="fenster-inhalt">
+                <p class="fenster-text">Alle Prüfungsleistungen waren mündliche Prüfungen. „unbenotet“ bedeutet: Leistungsnachweis ohne Note. „angerechnet“: aus anderen Studiengängen oder Hochschulen angerechnet. Die Zeit ist Monat/Jahr oder Semester des Eintrags. Die Noten stehen mit Komma, wie vergeben.</p>
+                <details class="teilfenster">
+                  <summary>Grundstudium Mathematik <span class="zaehler">(11 Leistungen, 6 mit Note)</span></summary>
+                  <div class="tab" role="region" tabindex="0" aria-label="Grundstudium Mathematik (11 Leistungen, 6 mit Note)">
+                    <table class="breit" role="table">
+                      <caption>Grundstudium Mathematik</caption>
+                      <thead role="rowgroup">
+                        <tr role="row">
+                          <th scope="col" role="columnheader">Titel</th>
+                          <th scope="col" role="columnheader">Art</th>
+                          <th scope="col" role="columnheader">Kurse</th>
+                          <th scope="col" role="columnheader">Zeit</th>
+                          <th scope="col" role="columnheader" class="note">Note</th>
+                          <th scope="col" role="columnheader">Hinweis</th>
+                        </tr>
+                      </thead>
+                      <tbody role="rowgroup">
+                        <tr role="row"><td role="cell" data-label="Titel">Lineare Algebra I</td><td role="cell" data-label="Art">mündliche Prüfung</td><td class="leer" role="cell" data-label="Kurse">–</td><td class="zeitspalte" role="cell" data-label="Zeit">04/2009</td><td class="note" role="cell" data-label="Note">2,7</td><td role="cell" data-label="Hinweis"><span class="angerechnet">angerechnet</span></td></tr>
+                        <tr role="row"><td role="cell" data-label="Titel">Lineare Algebra II</td><td role="cell" data-label="Art">mündliche Prüfung</td><td class="leer" role="cell" data-label="Kurse">–</td><td class="zeitspalte" role="cell" data-label="Zeit">04/2009</td><td class="note" role="cell" data-label="Note">2,7</td><td role="cell" data-label="Hinweis"><span class="angerechnet">angerechnet</span></td></tr>
+                        <tr role="row"><td role="cell" data-label="Titel">Analysis I</td><td role="cell" data-label="Art">mündliche Prüfung</td><td class="leer" role="cell" data-label="Kurse">–</td><td class="zeitspalte" role="cell" data-label="Zeit">04/2009</td><td class="note" role="cell" data-label="Note">2,3</td><td role="cell" data-label="Hinweis"><span class="angerechnet">angerechnet</span></td></tr>
+                        <tr role="row"><td role="cell" data-label="Titel">Analysis II</td><td role="cell" data-label="Art">mündliche Prüfung</td><td class="leer" role="cell" data-label="Kurse">–</td><td class="zeitspalte" role="cell" data-label="Zeit">04/2009</td><td class="note" role="cell" data-label="Note">2,3</td><td role="cell" data-label="Hinweis"><span class="angerechnet">angerechnet</span></td></tr>
+                        <tr role="row"><td role="cell" data-label="Titel">Wahrscheinlichkeitstheorie I</td><td role="cell" data-label="Art">mündliche Prüfung</td><td class="leer" role="cell" data-label="Kurse">–</td><td class="zeitspalte" role="cell" data-label="Zeit">04/2009</td><td class="note" role="cell" data-label="Note">4,0</td><td role="cell" data-label="Hinweis"><span class="angerechnet">angerechnet</span></td></tr>
+                        <tr role="row"><td role="cell" data-label="Titel">Numerische Mathematik I</td><td role="cell" data-label="Art">mündliche Prüfung</td><td role="cell" data-label="Kurse">Numerische Mathematik I</td><td class="zeitspalte" role="cell" data-label="Zeit">08/2009</td><td class="note" role="cell" data-label="Note">2,3</td><td class="leer" role="cell" data-label="Hinweis">–</td></tr>
+                        <tr role="row"><td role="cell" data-label="Titel">Lineare Algebra I</td><td role="cell" data-label="Art">Leistungsnachweis</td><td class="leer" role="cell" data-label="Kurse">–</td><td class="zeitspalte" role="cell" data-label="Zeit">04/2009</td><td class="note ohne" role="cell" data-label="Note">unbenotet</td><td role="cell" data-label="Hinweis"><span class="angerechnet">angerechnet</span></td></tr>
+                        <tr role="row"><td role="cell" data-label="Titel">Analysis I</td><td role="cell" data-label="Art">Leistungsnachweis</td><td class="leer" role="cell" data-label="Kurse">–</td><td class="zeitspalte" role="cell" data-label="Zeit">04/2009</td><td class="note ohne" role="cell" data-label="Note">unbenotet</td><td role="cell" data-label="Hinweis"><span class="angerechnet">angerechnet</span></td></tr>
+                        <tr role="row"><td role="cell" data-label="Titel">Analysis II</td><td role="cell" data-label="Art">Leistungsnachweis</td><td class="leer" role="cell" data-label="Kurse">–</td><td class="zeitspalte" role="cell" data-label="Zeit">04/2009</td><td class="note ohne" role="cell" data-label="Note">unbenotet</td><td role="cell" data-label="Hinweis"><span class="angerechnet">angerechnet</span></td></tr>
+                        <tr role="row"><td role="cell" data-label="Titel">Wahrscheinlichkeitstheorie I</td><td role="cell" data-label="Art">Leistungsnachweis</td><td class="leer" role="cell" data-label="Kurse">–</td><td class="zeitspalte" role="cell" data-label="Zeit">04/2009</td><td class="note ohne" role="cell" data-label="Note">unbenotet</td><td role="cell" data-label="Hinweis"><span class="angerechnet">angerechnet</span></td></tr>
+                        <tr role="row"><td role="cell" data-label="Titel">Mathematische Methoden der Physik und Technik I</td><td role="cell" data-label="Art">Leistungsnachweis</td><td class="leer" role="cell" data-label="Kurse">–</td><td class="zeitspalte" role="cell" data-label="Zeit">04/2009</td><td class="note ohne" role="cell" data-label="Note">unbenotet</td><td role="cell" data-label="Hinweis"><span class="angerechnet">angerechnet</span></td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </details>
+                <details class="teilfenster">
+                  <summary>Hauptstudium Mathematik <span class="zaehler">(5 Leistungen, 3 mit Note)</span></summary>
+                  <div class="tab" role="region" tabindex="0" aria-label="Hauptstudium Mathematik (5 Leistungen, 3 mit Note)">
+                    <table class="breit" role="table">
+                      <caption>Hauptstudium Mathematik</caption>
+                      <thead role="rowgroup">
+                        <tr role="row">
+                          <th scope="col" role="columnheader">Titel</th>
+                          <th scope="col" role="columnheader">Art</th>
+                          <th scope="col" role="columnheader">Kurse</th>
+                          <th scope="col" role="columnheader">Zeit</th>
+                          <th scope="col" role="columnheader" class="note">Note</th>
+                          <th scope="col" role="columnheader">Hinweis</th>
+                        </tr>
+                      </thead>
+                      <tbody role="rowgroup">
+                        <tr role="row"><td role="cell" data-label="Titel">Hauptstudiumskurs reine Mathematik (6 SWS mit Übungen)</td><td role="cell" data-label="Art">Leistungsnachweis</td><td role="cell" data-label="Kurse">Einführung in die Funktionentheorie</td><td class="zeitspalte" role="cell" data-label="Zeit">04/2009</td><td class="note ohne" role="cell" data-label="Note">unbenotet</td><td role="cell" data-label="Hinweis"><span class="angerechnet">angerechnet</span></td></tr>
+                        <tr role="row"><td role="cell" data-label="Titel">Hauptstudiumskurs anwendungsorientierte Mathematik (6 SWS mit Übungen)</td><td role="cell" data-label="Art">Leistungsnachweis</td><td role="cell" data-label="Kurse">Mathematische Grundlagen der Kryptografie</td><td class="zeitspalte" role="cell" data-label="Zeit">04/2009</td><td class="note ohne" role="cell" data-label="Note">unbenotet</td><td role="cell" data-label="Hinweis"><span class="angerechnet">angerechnet</span></td></tr>
+                        <tr role="row"><td role="cell" data-label="Titel">Reine Mathematik (mindestens 8 SWS ohne Übungen)</td><td role="cell" data-label="Art">mündliche Prüfung</td><td role="cell" data-label="Kurse">Lineare Optimierung; Graphentheorie</td><td class="zeitspalte" role="cell" data-label="Zeit">01/2012</td><td class="note" role="cell" data-label="Note">4,0</td><td class="leer" role="cell" data-label="Hinweis">–</td></tr>
+                        <tr role="row"><td role="cell" data-label="Titel">Anwendungsorientierte Mathematik (mindestens 8 SWS ohne Übungen)</td><td role="cell" data-label="Art">mündliche Prüfung</td><td role="cell" data-label="Kurse">Computergrafik I; Computergrafik II</td><td class="zeitspalte" role="cell" data-label="Zeit">02/2014</td><td class="note" role="cell" data-label="Note">2,3</td><td class="leer" role="cell" data-label="Hinweis">–</td></tr>
+                        <tr role="row"><td role="cell" data-label="Titel">Wahlgebiet der Mathematik (mindestens 8 SWS ohne Übungen)</td><td role="cell" data-label="Art">mündliche Prüfung</td><td role="cell" data-label="Kurse">Gewöhnliche Differentialgleichungen; Numerische Behandlung von gewöhnlichen Differentialgleichungen</td><td class="zeitspalte" role="cell" data-label="Zeit">09/2014</td><td class="note" role="cell" data-label="Note">3,0</td><td class="leer" role="cell" data-label="Hinweis">–</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </details>
+                <details class="teilfenster">
+                  <summary>Nebenfach Informatik <span class="zaehler">(6 Leistungen, 4 mit Note)</span></summary>
+                  <div class="tab" role="region" tabindex="0" aria-label="Nebenfach Informatik (6 Leistungen, 4 mit Note)">
+                    <table class="breit" role="table">
+                      <caption>Nebenfach Informatik</caption>
+                      <thead role="rowgroup">
+                        <tr role="row">
+                          <th scope="col" role="columnheader">Titel</th>
+                          <th scope="col" role="columnheader">Art</th>
+                          <th scope="col" role="columnheader">Kurse</th>
+                          <th scope="col" role="columnheader">Zeit</th>
+                          <th scope="col" role="columnheader" class="note">Note</th>
+                          <th scope="col" role="columnheader">Hinweis</th>
+                        </tr>
+                      </thead>
+                      <tbody role="rowgroup">
+                        <tr role="row"><td role="cell" data-label="Titel">Konzepte imperativer Programmierung</td><td role="cell" data-label="Art">Leistungsnachweis</td><td class="leer" role="cell" data-label="Kurse">–</td><td class="zeitspalte" role="cell" data-label="Zeit">04/2009</td><td class="note ohne" role="cell" data-label="Note">unbenotet</td><td role="cell" data-label="Hinweis"><span class="angerechnet">angerechnet</span></td></tr>
+                        <tr role="row"><td role="cell" data-label="Titel">Technische Informatik</td><td role="cell" data-label="Art">mündliche Prüfung</td><td role="cell" data-label="Kurse">Computersysteme I; Computersysteme II</td><td class="zeitspalte" role="cell" data-label="Zeit">04/2010</td><td class="note" role="cell" data-label="Note">4,0</td><td class="leer" role="cell" data-label="Hinweis">–</td></tr>
+                        <tr role="row"><td role="cell" data-label="Titel">Datenstrukturen</td><td role="cell" data-label="Art">mündliche Prüfung</td><td role="cell" data-label="Kurse">Datenstrukturen</td><td class="zeitspalte" role="cell" data-label="Zeit">11/2010</td><td class="note" role="cell" data-label="Note">1,0</td><td class="leer" role="cell" data-label="Hinweis">–</td></tr>
+                        <tr role="row"><td role="cell" data-label="Titel">Nebenfach Informatik Teil 1 (Praktische Informatik)</td><td role="cell" data-label="Art">mündliche Prüfung</td><td role="cell" data-label="Kurse">Betriebssysteme</td><td class="zeitspalte" role="cell" data-label="Zeit">06/2012</td><td class="note" role="cell" data-label="Note">2,0</td><td class="leer" role="cell" data-label="Hinweis">–</td></tr>
+                        <tr role="row"><td role="cell" data-label="Titel">Nebenfach Informatik Teil 2</td><td role="cell" data-label="Art">mündliche Prüfung</td><td role="cell" data-label="Kurse">Software Engineering I</td><td class="zeitspalte" role="cell" data-label="Zeit">05/2013</td><td class="note" role="cell" data-label="Note">3,7</td><td class="leer" role="cell" data-label="Hinweis">–</td></tr>
+                        <tr role="row"><td role="cell" data-label="Titel">Kommunikations- und Rechnernetze (4 SWS)</td><td role="cell" data-label="Art">Leistungsnachweis</td><td class="leer" role="cell" data-label="Kurse">–</td><td class="zeitspalte" role="cell" data-label="Zeit">WS 2012/13</td><td class="note ohne" role="cell" data-label="Note">unbenotet</td><td class="leer" role="cell" data-label="Hinweis">–</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </details>
+                <details class="teilfenster">
+                  <summary>Seminare <span class="zaehler">(2 Leistungen, 0 mit Note)</span></summary>
+                  <div class="tab" role="region" tabindex="0" aria-label="Seminare (2 Leistungen, 0 mit Note)">
+                    <table class="breit" role="table">
+                      <caption>Seminare</caption>
+                      <thead role="rowgroup">
+                        <tr role="row">
+                          <th scope="col" role="columnheader">Titel</th>
+                          <th scope="col" role="columnheader">Art</th>
+                          <th scope="col" role="columnheader">Kurse</th>
+                          <th scope="col" role="columnheader">Zeit</th>
+                          <th scope="col" role="columnheader" class="note">Note</th>
+                          <th scope="col" role="columnheader">Hinweis</th>
+                        </tr>
+                      </thead>
+                      <tbody role="rowgroup">
+                        <tr role="row"><td role="cell" data-label="Titel">Proseminar der Mathematik</td><td role="cell" data-label="Art">Leistungsnachweis</td><td class="leer" role="cell" data-label="Kurse">–</td><td class="zeitspalte" role="cell" data-label="Zeit">04/2009</td><td class="note ohne" role="cell" data-label="Note">unbenotet</td><td role="cell" data-label="Hinweis"><span class="angerechnet">angerechnet</span></td></tr>
+                        <tr role="row"><td role="cell" data-label="Titel">Seminar über Mathematik und Politik (2 SWS)</td><td role="cell" data-label="Art">Leistungsnachweis</td><td class="leer" role="cell" data-label="Kurse">–</td><td class="zeitspalte" role="cell" data-label="Zeit">SS 2016</td><td class="note ohne" role="cell" data-label="Note">unbenotet</td><td class="leer" role="cell" data-label="Hinweis">–</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </details>
+                <details class="teilfenster">
+                  <summary>Praktika <span class="zaehler">(2 Leistungen, 1 mit Note)</span></summary>
+                  <div class="tab" role="region" tabindex="0" aria-label="Praktika (2 Leistungen, 1 mit Note)">
+                    <table class="breit" role="table">
+                      <caption>Praktika</caption>
+                      <thead role="rowgroup">
+                        <tr role="row">
+                          <th scope="col" role="columnheader">Titel</th>
+                          <th scope="col" role="columnheader">Art</th>
+                          <th scope="col" role="columnheader">Kurse</th>
+                          <th scope="col" role="columnheader">Zeit</th>
+                          <th scope="col" role="columnheader" class="note">Note</th>
+                          <th scope="col" role="columnheader">Hinweis</th>
+                        </tr>
+                      </thead>
+                      <tbody role="rowgroup">
+                        <tr role="row"><td role="cell" data-label="Titel">Programmierpraktikum für Nebenfächler</td><td role="cell" data-label="Art">Leistungsnachweis</td><td class="leer" role="cell" data-label="Kurse">–</td><td class="zeitspalte" role="cell" data-label="Zeit">10/2011</td><td class="note ohne" role="cell" data-label="Note">unbenotet</td><td role="cell" data-label="Hinweis"><span class="angerechnet">angerechnet</span></td></tr>
+                        <tr role="row"><td role="cell" data-label="Titel">Statistisches Praktikum (2 SWS)</td><td role="cell" data-label="Art">Leistungsnachweis</td><td class="leer" role="cell" data-label="Kurse">–</td><td class="zeitspalte" role="cell" data-label="Zeit">SS 2015</td><td class="note" role="cell" data-label="Note">1,7</td><td class="leer" role="cell" data-label="Hinweis">–</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </details>
+              </div>
+            </details>
+          </div>
+        </li>
+        <li class="beruf" id="station-8">
+          <span class="achse" aria-hidden="true"><span class="jahr">2015</span><span class="marke-punkt"></span></span>
+          <div class="karte">
+            <p class="kartenkopf"><span class="spur">Beruf</span><span class="zeit">2015</span></p>
+            <h2>Lehrkraft (Aushilfe), Mathematik Oberstufe</h2>
+            <p>Lehrkraft (Aushilfe), Mathematik Oberstufe, Berufsschule Recklinghausen (08/2015–11/2015)</p>
+          </div>
+        </li>
+        <li class="ausbildung meilenstein" id="station-9">
+          <span class="achse" aria-hidden="true"><span class="jahr">2012</span><span class="marke-punkt"></span></span>
+          <div class="karte">
+            <p class="kartenkopf"><span class="spur">Ausbildung</span><span class="zeit">2012</span></p>
+            <h2>Zertifikat SAP</h2>
+            <p>SAP Certified Development Associate – ABAP with SAP NetWeaver 7.0, SAP, 12/2012.</p>
+          </div>
+        </li>
+        <li class="ausbildung meilenstein" id="station-10">
+          <span class="achse" aria-hidden="true"><span class="jahr">2011</span><span class="marke-punkt"></span></span>
+          <div class="karte">
+            <p class="kartenkopf"><span class="spur">Ausbildung</span><span class="zeit">2011</span></p>
+            <h2>Zertifikat Oracle</h2>
+            <p>Oracle Certified Associate, Java SE 5/SE 6, Oracle, 06/2011.</p>
+          </div>
+        </li>
+        <li class="ausbildung meilenstein" id="station-11">
+          <span class="achse" aria-hidden="true"><span class="jahr">2010</span><span class="marke-punkt"></span></span>
+          <div class="karte">
+            <p class="kartenkopf"><span class="spur">Ausbildung</span><span class="zeit">2010</span></p>
+            <h2>Diplomvorprüfung II</h2>
+            <p>Die Diplomvorprüfung II im Studiengang Mathematik an der FernUniversität in Hagen wurde am 25. November 2010 bestanden. Sie war eine mündliche Prüfung und umfasste die Module Lineare Algebra, Analysis, Anwendungsorientierte Mathematik und Nebenfach Informatik.</p>
+            <details class="fenster">
+              <summary>Noten der Diplomvorprüfung II</summary>
+              <div class="fenster-inhalt">
+                <div class="tab" role="region" tabindex="0" aria-label="Noten der Diplomvorprüfung II">
+                  <table class="schmal" role="table">
+                    <caption>Noten der Diplomvorprüfung II</caption>
+                    <thead role="rowgroup">
+                      <tr role="row">
+                        <th scope="col" role="columnheader">Prüfung</th>
+                        <th scope="col" role="columnheader" class="note">Note</th>
+                        <th scope="col" role="columnheader">Hinweis</th>
+                      </tr>
+                    </thead>
+                    <tbody role="rowgroup">
+                      <tr role="row"><td role="cell" data-label="Prüfung">Gesamtnote</td><td class="note" role="cell" data-label="Note">befriedigend (2,6)</td><td class="leer" role="cell" data-label="Hinweis">–</td></tr>
+                      <tr role="row"><td role="cell" data-label="Prüfung">Lineare Algebra</td><td class="note" role="cell" data-label="Note">befriedigend</td><td role="cell" data-label="Hinweis"><span class="angerechnet">angerechnet</span></td></tr>
+                      <tr role="row"><td role="cell" data-label="Prüfung">Analysis</td><td class="note" role="cell" data-label="Note">gut</td><td role="cell" data-label="Hinweis"><span class="angerechnet">angerechnet</span></td></tr>
+                      <tr role="row"><td role="cell" data-label="Prüfung">Anwendungsorientierte Mathematik</td><td class="note" role="cell" data-label="Note">befriedigend</td><td class="leer" role="cell" data-label="Hinweis">–</td></tr>
+                      <tr role="row"><td role="cell" data-label="Prüfung">Nebenfach Informatik</td><td class="note" role="cell" data-label="Note">gut</td><td class="leer" role="cell" data-label="Hinweis">–</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="fenster-text klein">„angerechnet“ bei Lineare Algebra und Analysis: Die Note gibt das Ergebnis einer Prüfung wieder, die in einem anderen Studiengang oder an einer anderen Hochschule abgelegt und als Prüfungsleistung angerechnet wurde.</p>
+              </div>
+            </details>
+          </div>
+        </li>
+        <li class="ausbildung" id="station-12">
+          <span class="achse" aria-hidden="true"><span class="jahr">2008</span><span class="balken"></span><span class="jahr">2002</span></span>
+          <div class="karte">
+            <p class="kartenkopf"><span class="spur">Ausbildung</span><span class="zeit">2002–2008</span></p>
+            <h2>Universität Duisburg-Essen</h2>
+            <p>Studium der Mathematik an der Universität Duisburg-Essen, Fachbereich Mathematik; Nachweise auch aus der Informatik.</p>
+            <details class="fenster">
+              <summary>Weitere Nachweise in Essen <span class="zaehler">(6 Nachweise, 3 mit Note)</span></summary>
+              <div class="fenster-inhalt">
+                <p class="fenster-text">Aufgeführt sind die Nachweise, die in der Hagener Übersicht nicht unter demselben Titel stehen.</p>
+                <div class="tab" role="region" tabindex="0" aria-label="Weitere Nachweise in Essen (6 Nachweise, 3 mit Note)">
+                  <table class="mittel" role="table">
+                    <caption>Weitere Nachweise in Essen</caption>
+                    <thead role="rowgroup">
+                      <tr role="row">
+                        <th scope="col" role="columnheader">Titel</th>
+                        <th scope="col" role="columnheader">Art</th>
+                        <th scope="col" role="columnheader">Zeit</th>
+                        <th scope="col" role="columnheader" class="note">Note</th>
+                      </tr>
+                    </thead>
+                    <tbody role="rowgroup">
+                      <tr role="row"><td role="cell" data-label="Titel">Analysis III</td><td role="cell" data-label="Art">Übungsschein (erfolgreiche Teilnahme)</td><td class="zeitspalte" role="cell" data-label="Zeit">WS 2003/04</td><td class="note" role="cell" data-label="Note">4 (ausreichend)</td></tr>
+                      <tr role="row"><td role="cell" data-label="Titel">Einführung in die Modelltheorie/Axiomatische Mengenlehre</td><td role="cell" data-label="Art">Leistungsnachweis, mündliche Prüfung (Vorlesung 4 SWS, Übungen 2 SWS)</td><td class="zeitspalte" role="cell" data-label="Zeit">SS 2006</td><td class="note ohne" role="cell" data-label="Note">–</td></tr>
+                      <tr role="row"><td role="cell" data-label="Titel">Diskrete Mathematik</td><td role="cell" data-label="Art">Leistungsnachweis (Übungen)</td><td class="zeitspalte" role="cell" data-label="Zeit">SS 2006</td><td class="note ohne" role="cell" data-label="Note">–</td></tr>
+                      <tr role="row"><td role="cell" data-label="Titel">Modelle der Informatik 1</td><td role="cell" data-label="Art">Leistungsnachweis, Klausur (6 SWS: 4 Vorlesung, 2 Übung)</td><td class="zeitspalte" role="cell" data-label="Zeit">WS 2006/07</td><td class="note" role="cell" data-label="Note">2,3</td></tr>
+                      <tr role="row"><td role="cell" data-label="Titel">Stochastische Netze 1</td><td role="cell" data-label="Art">Leistungsnachweis, Klausur (Vorlesung 2 SWS, Übungsbetrieb 2 SWS)</td><td class="zeitspalte" role="cell" data-label="Zeit">SS 2007</td><td class="note" role="cell" data-label="Note">4,0</td></tr>
+                      <tr role="row"><td role="cell" data-label="Titel">Gewöhnliche Differentialgleichungen</td><td role="cell" data-label="Art">Seminarschein (erfolgreiche Teilnahme)</td><td class="zeitspalte" role="cell" data-label="Zeit">SS 2008</td><td class="note ohne" role="cell" data-label="Note">–</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="fenster-text klein">„–“ in der Spalte Note: Der Nachweis nennt keine Note.</p>
+              </div>
+            </details>
           </div>
         </li>
       </ol>
