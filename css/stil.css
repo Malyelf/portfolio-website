@@ -311,7 +311,7 @@ main { display: block; padding-bottom: clamp(4rem, 9vw, 8rem); overflow-x: clip;
 
 /* ---------- Startseite: hervorgehobenes Videoprojekt ---------- */
 .video-karte { position: relative; margin: 0 0 1rem; border: 1px solid var(--akzent-rand); border-radius: calc(var(--radius) + 4px); background-color: var(--ebene-1); box-shadow: 0 30px 80px -40px var(--schatten), 0 0 0 6px var(--schein-ring); overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr); }
-.video-karte:hover { border-color: var(--akzent); background-color: var(--ebene-2); }
+.video-karte:hover { border-color: var(--akzent); }
 .video-karte:focus-within { border-color: var(--warm); }
 .video-karte-bild { position: relative; display: block; min-width: 0; background-color: var(--ebene-2); }
 .video-karte-bild video { display: block; width: 100%; max-width: 100%; min-width: 0; height: auto; aspect-ratio: 16 / 9; background-color: var(--video-grund); }
@@ -319,6 +319,8 @@ main { display: block; padding-bottom: clamp(4rem, 9vw, 8rem); overflow-x: clip;
 .video-karte-marke { position: absolute; left: 1rem; top: 1rem; z-index: 1; padding: 0.3rem 0.75rem; border: 1px solid var(--akzent-rand); border-radius: 999px; background-color: var(--grund); color: var(--akzent); font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; pointer-events: none; }
 .video-karte-text { display: flex; flex-direction: column; align-items: flex-start; gap: 0.8rem; padding: clamp(1.4rem, 4vw, 2.6rem); }
 .video-karte-text h3 { color: var(--text); font-size: clamp(1.6rem, 3.2vw, 2.6rem); }
+.video-karte-text h3 a { color: inherit; }
+.video-karte-text h3 a:hover, .video-karte-text h3 a:focus-visible { color: var(--akzent); }
 .video-karte-text p { margin: 0; }
 .video-karte-nummer { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.08em; color: var(--akzent); }
 .video-karte-satz { max-width: 34rem; color: var(--leise); font-size: 1.05rem; }
