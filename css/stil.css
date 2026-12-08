@@ -414,12 +414,15 @@ main { display: block; padding-bottom: clamp(4rem, 9vw, 8rem); overflow-x: clip;
 .arch .kante { fill: none; stroke-width: 1.6; stroke-linecap: round; }
 .arch .kante-fertig { stroke: var(--kante-fertig); }
 .arch .kante-teil { stroke: var(--warm); stroke-width: 2; stroke-dasharray: 6 5; }
+.arch .kante-reserve { stroke: #8a94a6; stroke-dasharray: 2 3; }
 .arch .pfeil-fertig path { fill: var(--kante-fertig); }
 .arch .kante-geplant { stroke: var(--leise); stroke-dasharray: 6 5; }
 .arch .pfeil-teil path { fill: var(--warm); }
+.arch .pfeil-reserve path { fill: #8a94a6; }
 .arch .pfeil-geplant path { fill: var(--leise); }
 .arch .kb { font-size: 14px; text-anchor: middle; color: var(--leise); stroke: var(--ebene-1); stroke-width: 5px; stroke-linejoin: round; paint-order: stroke; }
 .arch .kb-teil { color: var(--warm); font-weight: 600; }
+.arch .kb-reserve { color: var(--reserve-text); }
 .arch .kb-geplant { color: var(--leise); }
 .arch .flaeche { fill: var(--ebene-2); stroke: var(--linie-stark); }
 .arch .streifen, .arch .lampe { fill: var(--akzent); }
