@@ -35,14 +35,14 @@
         <p class="lead">Eine selbst gebaute Infrastruktur, in der KI-Agenten Aufträge planen, ausführen und prüfen lassen.</p>
         <dl class="kurzfassung">
           <div><dt>Aufgabe</dt><dd>KI-Agenten sollen Aufträge planen, ausführen und prüfen lassen.</dd></div>
-          <div><dt>Lösung</dt><dd>Kostenwächter vor jedem Start, Prüfumgebung im Container mit headless-Browser, unabhängige Zweitprüfung und ein Register mit Schritten, Abnahmen und Belegen je Auftrag.</dd></div>
-          <div><dt>Ergebnis</dt><dd>Bitgenaue Wiederherstellung einer Raspberry-Pi-Systemkarte nachgewiesen, über 350 automatisierte Tests, 0 EUR Zusatzkosten im Betrieb.</dd></div>
+          <div><dt>Lösung</dt><dd>Kostenwächter vor jedem bezahlten Aufruf, Prüfumgebung im Container mit headless-Browser, Zweitprüfung durch eine andere Rolle als die Umsetzung und ein Register mit Schritten, Abnahmen und Belegen je Auftrag.</dd></div>
+          <div><dt>Ergebnis</dt><dd>Bitgenaue Wiederherstellung einer Raspberry-Pi-Systemkarte nachgewiesen, über 350 automatisierte Tests, Kosten nur über bestehende Abos und kostenlose Modelle; bezahlte Aufrufe nur über den Kostenwächter.</dd></div>
         </dl>
       </div>
         <ul class="zahlenband" aria-label="Kennzahlen">
           <li><b>31,7 GB</b> <span>bitgenau wiederhergestellt, Gleichheit per SHA-256 nachgewiesen</span></li>
           <li><b>&gt; 350</b> <span>automatisierte Tests für die Sicherungs- und Steuerwerkzeuge</span></li>
-          <li><b>0 EUR</b> <span>Zusatzkosten im Betrieb</span></li>
+          <li><b>Kostenwächter</b> <span>Kosten laufen über bestehende Abos und kostenlose Modelle; bezahlte Aufrufe nur über den Kostenwächter</span></li>
         </ul>
 
       <div class="fall">
@@ -69,12 +69,12 @@
           </section>
               <section aria-labelledby="architektur">
             <h2 id="architektur">Architektur</h2>
-            <p>Die Grafik zeigt die 17 Bausteine der Infrastruktur in sechs Ebenen und die 23 Verbindungen zwischen ihnen, jeweils mit Status. Man liest sie von oben nach unten: Oben stehen die Standorte, der Mac als Hauptstandort und der Raspberry Pi als Reserve, dazu das Auftragsregister je Standort und die Sitzungen. Darunter leitet Fable 5.2 als Orchestrator die Aufträge, mit Astra 6.2 für Fachfragen und einem Ausweichmodell für den Fall einer Sperre. Es folgen die ausführenden Rollen: kostenlose OpenCode-Rollen für öffentliche Arbeitspakete, Claude-Unteragenten für nicht öffentliche. Danach kommen Prüfung und Freigabe durch den Inhaber, ganz unten die Zielumgebung mit Sicherung und Wiederherstellung.</p>
-            <p class="stand"><strong>Stand 07.12.2026:</strong> 14 Bausteine „Fertig“, 2 „Teilweise umgesetzt“, 1 „Geplant“. Vier Verbindungen sind noch nicht fertig: „Tests in Sandbox · Korrektur“, „Rückmeldung an Fable“ und „Bei Sperre“ (alle teilweise umgesetzt) sowie „Reserve übernimmt bei Ausfall“ (geplant); die übrigen 19 stehen auf „Fertig“. Der erste Team-Auftrag am Mac vom 07.12.2026 (Leitung durch Fable, Umsetzung durch einen günstigen Unteragenten, Test- und Prüfrolle getrennt, Abnahme grün) belegt Mac und Claude-Unteragenten. Noch nicht belegt sind die Umschaltung auf die Reserve und ein echter Limitfall beim Ausweichmodell.</p>
+            <p>Die Grafik zeigt die 17 Bausteine der Infrastruktur in sechs Ebenen und die 23 Verbindungen zwischen ihnen, jeweils mit Status. Man liest sie von oben nach unten: Oben stehen die Standorte, der Mac als Hauptstandort und der Raspberry Pi als Reserve, dazu das Auftragsregister je Standort und die Sitzungen. Darunter leitet Fable 5.2 als Orchestrator die Aufträge, mit Astra 6.2 für Fachfragen und einem Ausweichmodell für den Fall einer Sperre. Die Reihenfolge der Rollen ist festgelegt: zuerst kostenlose Modelle, dann Claude-Unteragenten über das bestehende Abo, Astra nur für begründete Fachfragen; die Prüfung übernimmt immer eine andere Rolle als die Umsetzung. Bezahlte Aufrufe laufen ausschließlich über einen Kostenwächter, der vor jedem bezahlten Aufruf prüft, feste Grenzen kennt und unklare Aufrufe sperrt. Fällt der Mac aus, übernimmt der Raspberry Pi als Reservestandort automatisch; bei einer Nutzungssperre wechselt das Ausweichmodell am Pi und am Mac automatisch. Es folgen die ausführenden Rollen: kostenlose OpenCode-Rollen für öffentliche Arbeitspakete, Claude-Unteragenten für nicht öffentliche. Danach kommen Prüfung und Freigabe durch den Inhaber, ganz unten die Zielumgebung mit Sicherung und Wiederherstellung.</p>
+            <p class="stand"><strong>Stand 08.12.2026:</strong> 14 Bausteine „Fertig“, 1 „Teilweise umgesetzt“, 1 „Beleg veraltet“, 1 „Geplant“. Drei Verbindungen sind noch nicht fertig: „Tests in Sandbox · Korrektur“, „Rückmeldung an Fable“ und „Bei Sperre“ (alle teilweise umgesetzt); die übrigen 20 stehen auf „Fertig“. Der erste Team-Auftrag am Mac vom 07.12.2026 (Leitung durch Fable, Umsetzung durch einen günstigen Unteragenten, Test- und Prüfrolle getrennt, Abnahme grün) belegt Mac und Claude-Unteragenten. Die Übernahme durch den Reservestandort bei einem Ausfall des Macs ist in einer Probe belegt; ein echter Ausfall und ein echter Limitfall beim Ausweichmodell sind noch nicht beobachtet.</p>
             <div class="grafikrahmen" role="region" aria-label="Architektur-Grafik, bei schmalem Bildschirm seitlich verschiebbar" tabindex="0">
             <svg class="arch" viewBox="0 0 1232 1160" role="img" aria-labelledby="arch-titel arch-beschr">
             <title id="arch-titel">KI-Agenten-Infrastruktur: Ist und offene Integrationen</title>
-            <desc id="arch-beschr">17 Bausteine in sechs Ebenen und 23 Verbindungen, jeweils mit Status. Vierzehn Bausteine sind fertig, zwei teilweise umgesetzt, einer ist geplant. 19 Verbindungen sind fertig, drei teilweise umgesetzt, eine ist geplant. Alle Bausteine und Verbindungen stehen als Text unter der Grafik.</desc>
+            <desc id="arch-beschr">17 Bausteine in sechs Ebenen und 23 Verbindungen, jeweils mit Status. Vierzehn Bausteine sind fertig, einer teilweise umgesetzt, bei einem ist der Beleg veraltet, einer ist geplant. 20 Verbindungen sind fertig, drei teilweise umgesetzt. Alle Bausteine und Verbindungen stehen als Text unter der Grafik.</desc>
             <defs>
             <marker id="pfeil-fertig" class="pfeil-fertig" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker>
             <marker id="pfeil-teil" class="pfeil-teil" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker>
@@ -96,7 +96,7 @@
             <path class="kante kante-fertig" data-von="fable" data-nach="routing" data-text="Geprüfte Gratisdelegation" data-status="Fertig" d="M559,338 C559,353.3 773,353.3 773,440" marker-end="url(#pfeil-fertig)"/>
             <path class="kante kante-teil" data-von="opencode" data-nach="fable" data-text="Tests in Sandbox · Korrektur" data-status="Teilweise umgesetzt" d="M539,440 L539,338" marker-end="url(#pfeil-teil)"/>
             <path class="kante kante-teil" data-von="harness" data-nach="fable" data-text="Rückmeldung an Fable" data-status="Teilweise umgesetzt" d="M245,640 C245,605 302,605 302,570 L302,408 C302,373 399,373 399,338" marker-end="url(#pfeil-teil)"/>
-            <path class="kante kante-geplant" data-von="mac" data-nach="pi" data-text="Reserve übernimmt bei Ausfall" data-status="Geplant" d="M270,89 L334,89" marker-end="url(#pfeil-geplant)"/>
+            <path class="kante kante-fertig" data-von="mac" data-nach="pi" data-text="Reserve übernimmt bei Ausfall" data-status="Fertig" d="M270,89 L334,89" marker-end="url(#pfeil-fertig)"/>
             <path class="kante kante-fertig" data-von="mac" data-nach="fable" data-text="Leitung durch Fable" data-status="Fertig" d="M145,138 C145,189 379,189 379,240" marker-end="url(#pfeil-fertig)"/>
             <path class="kante kante-fertig" data-von="pi" data-nach="fable" data-text="Leitung am Pi" data-status="Fertig" d="M459,138 L459,240" marker-end="url(#pfeil-fertig)"/>
             <path class="kante kante-fertig" data-von="register" data-nach="fable" data-text="Wiederaufnahme" data-status="Fertig" d="M773,138 C773,189 529,189 529,240" marker-end="url(#pfeil-fertig)"/>
@@ -120,7 +120,7 @@
             <text class="kb kb-teil" x="612.8" y="395.7">Tests in Sandbox</text>
             <text class="kb kb-teil" x="612.8" y="411.7">· Korrektur</text>
             <text class="kb kb-teil" x="302" y="559.1">Rückmeldung an Fable</text>
-            <text class="kb kb-geplant" x="302" y="28.5">Reserve übernimmt bei Ausfall</text>
+            <text class="kb kb-fertig" x="302" y="28.5">Reserve übernimmt bei Ausfall</text>
             <text class="kb kb-fertig" x="262" y="193.5">Leitung durch Fable</text>
             <text class="kb kb-fertig" x="459" y="193.5">Leitung am Pi</text>
             <text class="kb kb-fertig" x="651" y="193.5">Wiederaufnahme</text>
@@ -128,16 +128,16 @@
             <text class="kb kb-fertig" x="930" y="828.5">Prüfung → Freigabe</text>
             <text class="kb kb-fertig" x="901.1" y="985.7">Freigabe vor Eingriff</text>
             <g class="knoten knoten-fertig" data-baustein="mac" data-gruppe="Agenten" data-name="Mac · Hauptstandort" data-status="Fertig" transform="translate(20,40)"><rect class="flaeche" width="250" height="98" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="72" rx="2"/><text class="gruppe" x="18" y="25">Agenten</text><text class="name" x="18" y="52">Mac · Hauptstandort</text><circle class="lampe" cx="22" cy="77" r="4"/><text class="status" x="33" y="82">Fertig</text></g>
-            <g class="knoten knoten-teil" data-baustein="pi" data-gruppe="Agenten" data-name="Raspberry Pi · Reservestandort" data-status="Teilweise umgesetzt" transform="translate(334,40)"><rect class="flaeche" width="250" height="98" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="72" rx="2"/><text class="gruppe" x="18" y="25">Agenten</text><text class="name" x="18" y="46">Raspberry Pi ·</text><text class="name" x="18" y="64">Reservestandort</text><circle class="lampe" cx="22" cy="83" r="4"/><text class="status" x="33" y="88">Teilweise umgesetzt</text></g>
+            <g class="knoten knoten-fertig" data-baustein="pi" data-gruppe="Agenten" data-name="Raspberry Pi · Reservestandort" data-status="Fertig" transform="translate(334,40)"><rect class="flaeche" width="250" height="98" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="72" rx="2"/><text class="gruppe" x="18" y="25">Agenten</text><text class="name" x="18" y="46">Raspberry Pi ·</text><text class="name" x="18" y="64">Reservestandort</text><circle class="lampe" cx="22" cy="83" r="4"/><text class="status" x="33" y="88">Fertig</text></g>
             <g class="knoten knoten-fertig" data-baustein="register" data-gruppe="Agenten" data-name="Auftragsregister je Standort" data-status="Fertig" transform="translate(648,40)"><rect class="flaeche" width="250" height="98" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="72" rx="2"/><text class="gruppe" x="18" y="25">Agenten</text><text class="name" x="18" y="46">Auftragsregister</text><text class="name" x="18" y="64">je Standort</text><circle class="lampe" cx="22" cy="83" r="4"/><text class="status" x="33" y="88">Fertig</text></g>
             <g class="knoten knoten-fertig" data-baustein="herdr" data-gruppe="Agenten" data-name="Herdr · Sitzungen" data-status="Fertig" transform="translate(962,40)"><rect class="flaeche" width="250" height="98" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="72" rx="2"/><text class="gruppe" x="18" y="25">Agenten</text><text class="name" x="18" y="52">Herdr · Sitzungen</text><circle class="lampe" cx="22" cy="77" r="4"/><text class="status" x="33" y="82">Fertig</text></g>
             <g class="knoten knoten-fertig" data-baustein="astra" data-gruppe="Agenten" data-name="Astra 6.2 · Spezialist" data-status="Fertig" transform="translate(20,240)"><rect class="flaeche" width="250" height="98" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="72" rx="2"/><text class="gruppe" x="18" y="25">Agenten</text><text class="name" x="18" y="52">Astra 6.2 · Spezialist</text><circle class="lampe" cx="22" cy="77" r="4"/><text class="status" x="33" y="82">Fertig</text></g>
             <g class="knoten knoten-fertig" data-baustein="fable" data-gruppe="Agenten" data-name="Fable 5.2 · Orchestrator" data-status="Fertig" transform="translate(334,240)"><rect class="flaeche" width="250" height="98" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="72" rx="2"/><text class="gruppe" x="18" y="25">Agenten</text><text class="name" x="18" y="52">Fable 5.2 · Orchestrator</text><circle class="lampe" cx="22" cy="77" r="4"/><text class="status" x="33" y="82">Fertig</text></g>
-            <g class="knoten knoten-teil" data-baustein="fallback" data-gruppe="Agenten" data-name="Ausweichmodell · Pi automatisch, Mac von Hand" data-status="Teilweise umgesetzt" transform="translate(648,240)"><rect class="flaeche" width="250" height="98" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="72" rx="2"/><text class="gruppe" x="18" y="25">Agenten</text><text class="name" x="18" y="46">Ausweichmodell · Pi</text><text class="name" x="18" y="64">automatisch, Mac von Hand</text><circle class="lampe" cx="22" cy="83" r="4"/><text class="status" x="33" y="88">Teilweise umgesetzt</text></g>
+            <g class="knoten knoten-teil" data-baustein="fallback" data-gruppe="Agenten" data-name="Ausweichmodell · Pi und Mac automatisch" data-status="Teilweise umgesetzt" transform="translate(648,240)"><rect class="flaeche" width="250" height="98" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="72" rx="2"/><text class="gruppe" x="18" y="25">Agenten</text><text class="name" x="18" y="46">Ausweichmodell · Pi</text><text class="name" x="18" y="64">und Mac automatisch</text><circle class="lampe" cx="22" cy="83" r="4"/><text class="status" x="33" y="88">Teilweise umgesetzt</text></g>
             <g class="knoten knoten-fertig" data-baustein="subagents" data-gruppe="Agenten" data-name="Claude-Unteragenten (Umsetzung · Test · Prüfung)" data-status="Fertig" transform="translate(20,440)"><rect class="flaeche" width="250" height="98" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="72" rx="2"/><text class="gruppe" x="18" y="25">Agenten</text><text class="name" x="18" y="46">Claude-Unteragenten</text><text class="name" x="18" y="64">(Umsetzung · Test · Prüfung)</text><circle class="lampe" cx="22" cy="83" r="4"/><text class="status" x="33" y="88">Fertig</text></g>
             <g class="knoten knoten-fertig" data-baustein="opencode" data-gruppe="Agenten" data-name="OpenCode · Rollen" data-status="Fertig" transform="translate(334,440)"><rect class="flaeche" width="250" height="98" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="72" rx="2"/><text class="gruppe" x="18" y="25">Agenten</text><text class="name" x="18" y="52">OpenCode · Rollen</text><circle class="lampe" cx="22" cy="77" r="4"/><text class="status" x="33" y="82">Fertig</text></g>
             <g class="knoten knoten-fertig" data-baustein="routing" data-gruppe="Routing" data-name="FreeLLMAPI / OpenRouter" data-status="Fertig" transform="translate(648,440)"><rect class="flaeche" width="250" height="98" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="72" rx="2"/><text class="gruppe" x="18" y="25">Routing</text><text class="name" x="18" y="52">FreeLLMAPI / OpenRouter</text><circle class="lampe" cx="22" cy="77" r="4"/><text class="status" x="33" y="82">Fertig</text></g>
-            <g class="knoten knoten-fertig" data-baustein="harness" data-gruppe="Browser" data-name="BrowserHarness / Chrome" data-status="Fertig" transform="translate(20,640)"><rect class="flaeche" width="250" height="98" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="72" rx="2"/><text class="gruppe" x="18" y="25">Browser</text><text class="name" x="18" y="52">BrowserHarness / Chrome</text><circle class="lampe" cx="22" cy="77" r="4"/><text class="status" x="33" y="82">Fertig</text></g>
+            <g class="knoten knoten-veraltet" data-baustein="harness" data-gruppe="Browser" data-name="BrowserHarness / Chrome" data-status="Beleg veraltet" transform="translate(20,640)"><rect class="flaeche" width="250" height="98" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="72" rx="2"/><text class="gruppe" x="18" y="25">Browser</text><text class="name" x="18" y="52">BrowserHarness / Chrome</text><circle class="lampe" cx="22" cy="77" r="4"/><text class="status" x="33" y="82">Beleg veraltet</text></g>
             <g class="knoten knoten-fertig" data-baustein="workbench" data-gruppe="Browser" data-name="Webwerkbank / Container" data-status="Fertig" transform="translate(334,640)"><rect class="flaeche" width="250" height="98" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="72" rx="2"/><text class="gruppe" x="18" y="25">Browser</text><text class="name" x="18" y="52">Webwerkbank / Container</text><circle class="lampe" cx="22" cy="77" r="4"/><text class="status" x="33" y="82">Fertig</text></g>
             <g class="knoten knoten-fertig" data-baustein="security" data-gruppe="Security" data-name="Blue Team / Releasegates" data-status="Fertig" transform="translate(648,840)"><rect class="flaeche" width="250" height="98" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="72" rx="2"/><text class="gruppe" x="18" y="25">Security</text><text class="name" x="18" y="52">Blue Team / Releasegates</text><circle class="lampe" cx="22" cy="77" r="4"/><text class="status" x="33" y="82">Fertig</text></g>
             <g class="knoten knoten-fertig" data-baustein="owner" data-gruppe="Security" data-name="Freigabe durch den Inhaber" data-status="Fertig" transform="translate(962,840)"><rect class="flaeche" width="250" height="98" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="72" rx="2"/><text class="gruppe" x="18" y="25">Security</text><text class="name" x="18" y="46">Freigabe durch</text><text class="name" x="18" y="64">den Inhaber</text><circle class="lampe" cx="22" cy="83" r="4"/><text class="status" x="33" y="88">Fertig</text></g>
@@ -151,21 +151,22 @@
             <li><span class="probe probe-fertig" aria-hidden="true"></span>Fertig (im benannten Umfang), Linie durchgezogen</li>
             <li><span class="probe probe-teil" aria-hidden="true"></span>Teilweise umgesetzt, Linie gestrichelt, Baustein mit gestricheltem Rahmen</li>
             <li><span class="probe probe-geplant" aria-hidden="true"></span>Geplant, grau, Linie und Rahmen gestrichelt</li>
+            <li><span class="probe probe-veraltet" aria-hidden="true"></span>Beleg veraltet, Baustein mit gepunktetem Rahmen; der frühere Nachweis ist überholt und wird erneuert</li>
             </ul>
             <details class="textfassung" open>
             <summary>Bausteine mit Status als Text (17)</summary>
             <ul class="statusliste">
             <li><span class="sl-name">Mac · Hauptstandort</span> <span class="sl-gruppe">Gruppe: Agenten</span> <span class="sl-status sl-fertig">Fertig</span></li>
-            <li><span class="sl-name">Raspberry Pi · Reservestandort</span> <span class="sl-gruppe">Gruppe: Agenten</span> <span class="sl-status sl-teil">Teilweise umgesetzt</span></li>
+            <li><span class="sl-name">Raspberry Pi · Reservestandort</span> <span class="sl-gruppe">Gruppe: Agenten</span> <span class="sl-status sl-fertig">Fertig</span></li>
             <li><span class="sl-name">Auftragsregister je Standort</span> <span class="sl-gruppe">Gruppe: Agenten</span> <span class="sl-status sl-fertig">Fertig</span></li>
             <li><span class="sl-name">Herdr · Sitzungen</span> <span class="sl-gruppe">Gruppe: Agenten</span> <span class="sl-status sl-fertig">Fertig</span></li>
             <li><span class="sl-name">Astra 6.2 · Spezialist</span> <span class="sl-gruppe">Gruppe: Agenten</span> <span class="sl-status sl-fertig">Fertig</span></li>
             <li><span class="sl-name">Fable 5.2 · Orchestrator</span> <span class="sl-gruppe">Gruppe: Agenten</span> <span class="sl-status sl-fertig">Fertig</span></li>
-            <li><span class="sl-name">Ausweichmodell · Pi automatisch, Mac von Hand</span> <span class="sl-gruppe">Gruppe: Agenten</span> <span class="sl-status sl-teil">Teilweise umgesetzt</span></li>
+            <li><span class="sl-name">Ausweichmodell · Pi und Mac automatisch</span> <span class="sl-gruppe">Gruppe: Agenten</span> <span class="sl-status sl-teil">Teilweise umgesetzt</span></li>
             <li><span class="sl-name">Claude-Unteragenten (Umsetzung · Test · Prüfung)</span> <span class="sl-gruppe">Gruppe: Agenten</span> <span class="sl-status sl-fertig">Fertig</span></li>
             <li><span class="sl-name">OpenCode · Rollen</span> <span class="sl-gruppe">Gruppe: Agenten</span> <span class="sl-status sl-fertig">Fertig</span></li>
             <li><span class="sl-name">FreeLLMAPI / OpenRouter</span> <span class="sl-gruppe">Gruppe: Routing</span> <span class="sl-status sl-fertig">Fertig</span></li>
-            <li><span class="sl-name">BrowserHarness / Chrome</span> <span class="sl-gruppe">Gruppe: Browser</span> <span class="sl-status sl-fertig">Fertig</span></li>
+            <li><span class="sl-name">BrowserHarness / Chrome</span> <span class="sl-gruppe">Gruppe: Browser</span> <span class="sl-status sl-veraltet">Beleg veraltet</span></li>
             <li><span class="sl-name">Webwerkbank / Container</span> <span class="sl-gruppe">Gruppe: Browser</span> <span class="sl-status sl-fertig">Fertig</span></li>
             <li><span class="sl-name">Blue Team / Releasegates</span> <span class="sl-gruppe">Gruppe: Security</span> <span class="sl-status sl-fertig">Fertig</span></li>
             <li><span class="sl-name">Freigabe durch den Inhaber</span> <span class="sl-gruppe">Gruppe: Security</span> <span class="sl-status sl-fertig">Fertig</span></li>
@@ -193,16 +194,16 @@
             <li><span class="sl-name">Fable 5.2 · Orchestrator → FreeLLMAPI / OpenRouter</span> <span class="sl-gruppe">Geprüfte Gratisdelegation</span> <span class="sl-status sl-fertig">Fertig</span></li>
             <li><span class="sl-name">OpenCode · Rollen → Fable 5.2 · Orchestrator</span> <span class="sl-gruppe">Tests in Sandbox · Korrektur</span> <span class="sl-status sl-teil">Teilweise umgesetzt</span></li>
             <li><span class="sl-name">BrowserHarness / Chrome → Fable 5.2 · Orchestrator</span> <span class="sl-gruppe">Rückmeldung an Fable</span> <span class="sl-status sl-teil">Teilweise umgesetzt</span></li>
-            <li><span class="sl-name">Mac · Hauptstandort → Raspberry Pi · Reservestandort</span> <span class="sl-gruppe">Reserve übernimmt bei Ausfall</span> <span class="sl-status sl-geplant">Geplant</span></li>
+            <li><span class="sl-name">Mac · Hauptstandort → Raspberry Pi · Reservestandort</span> <span class="sl-gruppe">Reserve übernimmt bei Ausfall</span> <span class="sl-status sl-fertig">Fertig</span></li>
             <li><span class="sl-name">Mac · Hauptstandort → Fable 5.2 · Orchestrator</span> <span class="sl-gruppe">Leitung durch Fable</span> <span class="sl-status sl-fertig">Fertig</span></li>
             <li><span class="sl-name">Raspberry Pi · Reservestandort → Fable 5.2 · Orchestrator</span> <span class="sl-gruppe">Leitung am Pi</span> <span class="sl-status sl-fertig">Fertig</span></li>
             <li><span class="sl-name">Auftragsregister je Standort → Fable 5.2 · Orchestrator</span> <span class="sl-gruppe">Wiederaufnahme</span> <span class="sl-status sl-fertig">Fertig</span></li>
-            <li><span class="sl-name">Fable 5.2 · Orchestrator → Ausweichmodell · Pi automatisch, Mac von Hand</span> <span class="sl-gruppe">Bei Sperre</span> <span class="sl-status sl-teil">Teilweise umgesetzt</span></li>
+            <li><span class="sl-name">Fable 5.2 · Orchestrator → Ausweichmodell · Pi und Mac automatisch</span> <span class="sl-gruppe">Bei Sperre</span> <span class="sl-status sl-teil">Teilweise umgesetzt</span></li>
             <li><span class="sl-name">Blue Team / Releasegates → Freigabe durch den Inhaber</span> <span class="sl-gruppe">Prüfung → Freigabe</span> <span class="sl-status sl-fertig">Fertig</span></li>
             <li><span class="sl-name">Freigabe durch den Inhaber → Proxmox · isoliertes Staging</span> <span class="sl-gruppe">Freigabe vor Eingriff</span> <span class="sl-status sl-fertig">Fertig</span></li>
             </ul>
             </details>
-            <p class="hinweis">Eigene Fassung der Architektur-Ansicht aus dem Atlas, ohne Adressen. Zum Orchestrator hält der Atlas fest: „Fable hat am 06.12.2026 einen echten Auftrag (Portfolio-Website) über die Infrastruktur von der Planung über Bau, Prüfung und Korrektur bis zur Veröffentlichung geführt; Abnahme grün.“ Das ist diese Website selbst.</p>
+            <p class="hinweis">Eigene Fassung der Architektur-Ansicht aus dem Atlas, ohne Adressen. Zum Orchestrator hält der Atlas fest: „Fable hat am 06.12.2026 einen echten Auftrag (Portfolio-Website) über die Infrastruktur von der Planung über Bau, Prüfung und Korrektur bis zur Veröffentlichung geführt; Abnahme grün.“ Das ist diese Website selbst. Die Übernahme durch den Reservestandort ist in einer Probe belegt; ein echter Ausfall des Macs wurde nicht beobachtet.</p>
           </section>
               <section aria-labelledby="atlas">
             <h2 id="atlas">Atlas</h2>
@@ -223,7 +224,7 @@
               <li><strong>Aktualisiert sich selbst</strong> Ein kleiner Dienst auf dem Rechner des Inhabers bemerkt geänderte Quellen und erzeugt die Ansicht neu. Ein geöffneter Browser lädt den neuen Stand automatisch.</li>
               <li><strong>An Prüfsummen gebunden</strong> Die eigenen Programme des Atlas sind über Prüfsummen (SHA-256) an eine geprüfte Fassung gebunden. Wird ein Programm geändert, hält der Atlas an, bis die Änderung geprüft und ausdrücklich übernommen ist. Bei fehlerhaften Quellen bleibt die letzte gültige Ansicht stehen.</li>
               <li><strong>Nur lokal</strong> Der Atlas läuft nur lokal und ist nicht aus dem Internet erreichbar.</li>
-              <li><strong>275 automatische Tests</strong> für den Atlas (Stand 07.12.2026).</li>
+              <li><strong>280 automatische Tests</strong> für den Atlas (Stand 08.12.2026).</li>
             </ul>
           </section>
               <section aria-labelledby="ablauf">
@@ -231,10 +232,10 @@
             <p>Der Weg eines Auftrags in sieben Schritten, stark vereinfacht. Die technischen Bausteine zeigt die <a href="#architektur">Architektur-Grafik</a>.</p>
             <ol class="kette">
               <li><span class="kette-titel">Auftrag</span> <span class="kette-text">an die KI-Agenten</span></li>
-              <li><span class="kette-titel">Kostenwächter</span> <span class="kette-text">Prüfung vor jedem Start</span></li>
+              <li><span class="kette-titel">Kostenwächter</span> <span class="kette-text">Prüfung vor jedem bezahlten Aufruf</span></li>
               <li><span class="kette-titel">Planen und Ausführen</span> <span class="kette-text">durch KI-Agenten</span></li>
               <li><span class="kette-titel">Prüfumgebung</span> <span class="kette-text">Container mit headless-Browser</span></li>
-              <li><span class="kette-titel">Zweitprüfung</span> <span class="kette-text">zweiter, unabhängiger Agent</span></li>
+              <li><span class="kette-titel">Zweitprüfung</span> <span class="kette-text">andere Rolle als die Umsetzung</span></li>
               <li><span class="kette-titel">Register</span> <span class="kette-text">Schritte, Abnahmen und Belege je Auftrag</span></li>
               <li class="kette-mensch"><span class="kette-titel">Freigabepunkt</span> <span class="kette-text">Der Mensch gibt frei</span></li>
             </ol>
@@ -244,9 +245,10 @@
             <ul class="belege">
               <li><strong>31,7 GB</strong> Bitgenaue Wiederherstellung einer Raspberry-Pi-Systemkarte, Gleichheit per SHA-256 nachgewiesen.</li>
               <li><strong>Über 350</strong> automatisierte Tests für die Sicherungs- und Steuerwerkzeuge.</li>
-              <li><strong>0 EUR</strong> Zusatzkosten im Betrieb (bestehende Abos, kostenlose Modelle, Kostenwächter vor jedem Start).</li>
-              <li><strong>Unabhängige Zweitprüfung</strong> Jede Änderung prüft ein zweiter, unabhängiger Agent.</li>
+              <li><strong>Kostenwächter</strong> Kosten laufen über bestehende Abos und kostenlose Modelle; bezahlte Aufrufe nur über den Kostenwächter, der vor jedem bezahlten Aufruf prüft und unklare Aufrufe sperrt.</li>
+              <li><strong>Zweitprüfung durch eine andere Rolle</strong> Jede Änderung prüft eine andere Rolle als die, die sie umgesetzt hat.</li>
               <li><strong>Prüfumgebung und Register</strong> Prüfumgebung im Container mit headless-Browser, Register mit Schritten, Abnahmen und Belegen je Auftrag.</li>
+              <li><strong>Ausfallsicherheit</strong> Fällt der Mac aus, übernimmt der Raspberry Pi als Reservestandort automatisch (in einer Probe belegt). Bei einer Nutzungssperre wechselt das Ausweichmodell am Pi und am Mac automatisch (teilweise umgesetzt, ein echter Fall ist noch nicht aufgetreten).</li>
             </ul>
           </section>
               <section aria-labelledby="weiteres">
