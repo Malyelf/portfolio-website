@@ -616,6 +616,7 @@ main { display: block; padding-bottom: clamp(4rem, 9vw, 8rem); overflow-x: clip;
   .verzeichnis a:hover { color: var(--text); }
   .verzeichnis a[aria-current="true"] { color: var(--akzent); border-left-color: var(--akzent); }
 }
+.belege.belege-einspaltig { grid-template-columns: minmax(0, 1fr); }
 
 /* Sehr breite Bildschirme: das ganze System wächst mit, statt in der Mitte klein zu bleiben */
 @media (min-width: 110rem) {

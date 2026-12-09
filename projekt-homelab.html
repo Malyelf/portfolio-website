@@ -39,8 +39,8 @@
           <li>Alles steht zu Hause</li>
         </ul>
         <dl class="kurzfassung">
-          <div><dt>Aufbau</dt><dd>Ein Mini-PC als Virtualisierungsserver mit Proxmox VE 9, darauf 11 virtuelle Maschinen und 4 Container. Dazu ein Raspberry Pi als Steuerknoten für die KI-Aufträge und als Reservestandort: Er übernimmt automatisch, wenn der Mac ausfällt (in einer Probe belegt).</dd></div>
-          <div><dt>Sicherung</dt><dd>Zwei Wege: Proxmox Backup Server mit wöchentlichem, automatischem Sicherungslauf der KI-Gäste, mit Aufbewahrung und Bereinigung, und zusätzlich ein verschlüsseltes Archiv mit Aufbewahrungsregel auf einer externen Festplatte.</dd></div>
+          <div><dt>Aufbau</dt><dd>Ein Mini-PC als Virtualisierungsserver mit Proxmox VE 9, darauf 11 virtuelle Maschinen und 4 Container. Dazu ein Raspberry Pi als Steuerknoten für die KI-Aufträge und als Reservestandort: Er übernimmt bei einem Ausfall des Macs (in einer Probe belegt; ein echter Ausfall wurde nicht beobachtet).</dd></div>
+          <div><dt>Sicherung</dt><dd>Zwei Wege: Proxmox Backup Server mit einem wöchentlich eingerichteten Sicherungslauf der KI-Gäste, mit Aufbewahrung und Bereinigung, und zusätzlich ein verschlüsseltes Archiv mit Aufbewahrungsregel auf einer externen Festplatte.</dd></div>
           <div><dt>Wiederherstellung</dt><dd>Praktisch erprobt (Dezember 2026): ein Container, eine virtuelle Maschine und die Systemkarte des Raspberry Pi.</dd></div>
         </dl>
         <p class="hinweis">Adressen und Hostnamen der Umgebung werden auf dieser Seite nicht genannt.</p>
@@ -68,7 +68,7 @@
         <div class="lesespalte">
           <section aria-labelledby="aufbau">
             <h2 id="aufbau">Aufbau</h2>
-            <p>Ein Mini-PC mit AMD Ryzen 5 (6 Kerne, 12 Threads) und 16 GB Arbeitsspeicher dient als Virtualisierungsserver, dazu kommt ein Raspberry Pi als Steuerknoten für die KI-Aufträge und als Reservestandort, der bei einem Ausfall des Macs automatisch übernimmt (in einer Probe belegt). Alles steht zu Hause. Auf dem Server läuft Proxmox VE 9 mit 11 virtuellen Maschinen und 4 Containern. Im Dauerbetrieb laufen davon 5 virtuelle Maschinen und 3 Container; die übrigen sind Labor- und Testsysteme, die nur bei Bedarf gestartet werden.</p>
+            <p>Ein Mini-PC mit AMD Ryzen 5 (6 Kerne, 12 Threads) und 16 GB Arbeitsspeicher dient als Virtualisierungsserver, dazu kommt ein Raspberry Pi als Steuerknoten für die KI-Aufträge und als Reservestandort, der bei einem Ausfall des Macs übernimmt (in einer Probe belegt; ein echter Ausfall wurde nicht beobachtet). Alles steht zu Hause. Auf dem Server läuft Proxmox VE 9 mit 11 virtuellen Maschinen und 4 Containern. Im Dauerbetrieb laufen davon 5 virtuelle Maschinen und 3 Container; die übrigen sind Labor- und Testsysteme, die nur bei Bedarf gestartet werden.</p>
             <p>Das Schema zeigt die Rollen der Systeme. Eigene Darstellung, ohne Namen und Adressen.</p>
             <div class="schema">
               <div class="schema-server">
@@ -88,7 +88,7 @@
                   <div class="schema-gruppe">
                     <p class="etikett">KI-Infrastruktur</p>
                     <ul class="rollen">
-                      <li><span class="art art-ct">Container</span> <strong>Arbeits- und Prüfcontainer für die KI-Agenten</strong> <span class="rolle-text">Tests, Build, Browserprüfung; vom Heimnetz per Firewall-Regeln abgeschottet.</span></li>
+                      <li><span class="art art-ct">Container</span> <strong>Arbeits- und Prüfcontainer für die KI-Agenten</strong> <span class="rolle-text">Ausführung der kostenlosen Modelle und Browserprüfung der Website; vom Heimnetz per Firewall-Regeln abgeschottet.</span></li>
                       <li><span class="art art-vm">Virtuelle Maschinen</span> <strong>Staging-VM und Wiederherstellungs-VM</strong> <span class="rolle-text">Für die KI-Infrastruktur.</span></li>
                     </ul>
                   </div>
@@ -115,7 +115,7 @@
                 <div class="schema-kasten">
                   <p class="etikett">Steuerknoten und Reserve</p>
                   <h3>Raspberry Pi</h3>
-                  <p>Steuerknoten für die KI-Aufträge und Reservestandort: übernimmt automatisch, wenn der Mac ausfällt (in einer Probe belegt). Erreicht im Heimnetz nur die ausdrücklich freigegebenen Ziele.</p>
+                  <p>Steuerknoten für die KI-Aufträge und Reservestandort: übernimmt bei einem Ausfall des Macs (in einer Probe belegt; ein echter Ausfall wurde nicht beobachtet). Erreicht im Heimnetz nur die ausdrücklich freigegebenen Ziele.</p>
                 </div>
                 <div class="schema-kasten">
                   <p class="etikett">Externer Archivweg</p>
@@ -129,7 +129,7 @@
             <h2 id="sicherung">Sicherung und Wiederherstellung</h2>
             <p>Gesichert wird auf zwei Wegen.</p>
             <ol class="wege">
-              <li><strong>Proxmox Backup Server</strong> Wöchentlicher, automatischer Sicherungslauf der KI-Gäste, sonntags früh, mit Aufbewahrung und automatischer Bereinigung älterer Stände. Ein Lauf im Dezember 2026 sicherte zwei virtuelle Maschinen und zwei Container in rund 10 Minuten, inkrementell.</li>
+              <li><strong>Proxmox Backup Server</strong> Wöchentlicher Sicherungslauf der KI-Gäste, sonntags früh eingerichtet, mit Aufbewahrung; die automatische Bereinigung älterer Stände ist eingerichtet. Ein Lauf im Dezember 2026 sicherte zwei virtuelle Maschinen und zwei Container in rund 10 Minuten, inkrementell.</li>
               <li><strong>Verschlüsseltes Archiv (restic)</strong> Zusätzlich auf einer externen Festplatte, für Mac, Raspberry Pi und Proxmox-Gäste. Eine Aufbewahrungsregel für mehrere wöchentliche und monatliche Stände ist eingerichtet; Konfigurationsstände und das Abbild des Raspberry Pi sind von der Bereinigung ausgenommen. Der Schlüssel liegt im Schlüsselbund und nicht neben der Sicherung.</li>
             </ol>
             <p>Jede Sicherung eines Proxmox-Gasts ins externe Archiv wird per Prüfsumme gegen das Original auf dem Server nachgewiesen.</p>
