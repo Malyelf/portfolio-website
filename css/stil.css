@@ -756,6 +756,16 @@ main { display: block; padding-bottom: clamp(4rem, 9vw, 8rem); overflow-x: clip;
 .zeitstrahl details[open] > summary::before { transform: rotate(45deg); margin-bottom: 0.1rem; }
 .zeitstrahl summary:hover { color: var(--akzent); }
 .zeitstrahl summary:focus-visible { outline: 3px solid var(--warm); outline-offset: 3px; }
+
+/* Unterpunkt-Einrückung für Karte */
+.zeitstrahl li.unterpunkt .karte { margin-left: 1.25rem; }
+@media (max-width: 600px) {
+  .zeitstrahl li.unterpunkt .karte { margin-left: 0.6rem; }
+}
+
+/* Formatierung für neue Elemente */
+.teil-von { font-size: 0.85rem; margin: 0 0 0.25rem; color: var(--leise); }
+.mitgenommen { font-size: 0.92rem; color: var(--leise); }
 .zeitstrahl details[open] > summary { border-bottom: 1px solid var(--linie); border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
 .zaehler { font-family: var(--mono); font-size: 0.8rem; font-weight: 500; color: var(--leise); }
 .teilfenster { margin: 0.7rem 0 0; border: 1px solid var(--linie); border-radius: calc(var(--radius) - 4px); background-color: var(--ebene-1); }
