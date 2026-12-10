@@ -236,7 +236,7 @@
               <li><strong>Wiederherstellungs-Prüflauf</strong> Er wird am Mac gestartet, bisher vom Inhaber begleitet. Er spielt das jüngste Backup der Staging-Maschine (höchstens 8 Tage alt) über den Backup-Server in eine isolierte Testkopie zurück, startet sie, prüft Daten und Anwendung gegen festgehaltene Werte der künstlichen Pilotdaten und löscht die Kopie wieder; die Staging-Maschine selbst wird nur gelesen. Er hat am 09.12.2026 bestanden. Ein Zeitplan ist eingerichtet, der erste Planlauf steht am 03.01.2027 an. Der Lauf erneuert PBS und Proxmox, nicht die Release-Kette.</li>
               <li><strong>Release-Kette und Blue Team</strong> Die Release-Kette ist der Weg einer neuen Version bis zum Ausrollen: Bau im isolierten Staging, Build und Qualitätsnachweise an das Blue Team, Prüfung, Freigabe an genau den geprüften Stand gebunden. Sie ist als Regel festgelegt und wird nur bei einem neuen Release gebraucht; darum stehen Blue Team und die drei Pfeile der Kette auf „Reserve (bei Bedarf)“. Das Blue Team ist eine Sicherheitsprüfung, die vor einem Release nur liest und nichts ändert; zuletzt war sie im November 2026 belegt, beim nächsten Release wird die Kette mit einem begleiteten Lauf neu belegt. Die Prüfung jeder Änderung im Alltag macht die Prüfungs-Rolle der Claude-Unteragenten, nicht das Blue Team.</li>
               <li><strong>Freigaben durch den Inhaber</strong> Veröffentlichungen und Eingriffe in Systeme gibt es nur nach Freigabe des Inhabers; ohne Freigabe geht ein Auftrag nicht weiter. Belegt sind Freigaben für Veröffentlichungen und wörtliche Freigaben vor Eingriffen am Proxmox-Server (09.12.2026). Schritte mit Administratorrechten in der Staging-Maschine und den Start der Prüfläufe führt der Inhaber selbst aus. Kosten laufen innerhalb fester Grenzen über den Kostenwächter.</li>
-              <li><strong>Herdr</strong> Das Terminal, in dem die interaktive Sitzung mit Fable läuft (beobachtet am 09.12.2026).</li>
+              <li><strong>Herdr</strong> Das Terminal, in dem die interaktive Sitzung mit Fable läuft (zuletzt beobachtet am 10.12.2026).</li>
             </ul>
           </section>
               <section aria-labelledby="atlas">
@@ -258,7 +258,7 @@
               <li><strong>Aktualisiert sich selbst</strong> Ein kleiner Dienst auf dem Rechner des Inhabers bemerkt geänderte Quellen und erzeugt die Ansicht neu. Ein geöffneter Browser lädt den neuen Stand automatisch.</li>
               <li><strong>An Prüfsummen gebunden</strong> Die eigenen Programme des Atlas sind über Prüfsummen (SHA-256) an eine geprüfte Fassung gebunden. Wird ein Programm geändert, hält der Atlas an, bis die Änderung geprüft und ausdrücklich übernommen ist. Bei fehlerhaften Quellen bleibt die letzte gültige Ansicht stehen.</li>
               <li><strong>Nur lokal</strong> Der Atlas läuft nur lokal und ist nicht aus dem Internet erreichbar.</li>
-              <li><strong>412 automatische Tests</strong> für den Atlas (Stand 10.12.2026).</li>
+              <li><strong>436 automatische Tests</strong> für den Atlas (Stand 10.12.2026).</li>
             </ul>
           </section>
               <section aria-labelledby="ablauf">
