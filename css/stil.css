@@ -408,7 +408,7 @@ main { display: block; padding-bottom: clamp(4rem, 9vw, 8rem); overflow-x: clip;
 /* ---------- Architektur-Grafik (eingebettetes SVG) ---------- */
 .lesespalte > section > .grafikrahmen, .lesespalte > section > .legende, .lesespalte > section > .textfassung, .lesespalte > section > .bindung { max-width: none; }
 .stand { color: var(--leise); }
-.grafikrahmen { margin: 1.8rem 0 0; border: 1px solid var(--linie-bedienung); border-radius: var(--radius); background-color: var(--ebene-1); overflow-x: auto; overscroll-behavior-x: contain; scroll-margin-top: 0.5rem; box-shadow: 0 14px 30px -18px var(--schatten); }
+.grafikrahmen { margin: 1.8rem 0 0; border: 1px solid var(--linie-bedienung); border-radius: var(--radius); background-color: var(--ebene-1); overflow-x: auto; overscroll-behavior-x: contain; scroll-margin-top: 50vh; box-shadow: 0 14px 30px -18px var(--schatten); }
 .arch { display: block; width: 100%; min-width: 60rem; height: auto; font-family: var(--sans); }
 .arch text { fill: currentColor; }
 .arch .kante { fill: none; stroke-width: 1.6; stroke-linecap: round; }
