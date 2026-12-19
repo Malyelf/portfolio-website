@@ -742,10 +742,10 @@ main { display: block; padding-bottom: clamp(4rem, 9vw, 8rem); overflow-x: clip;
 .meilenstein .karte { background-color: var(--ebene-2); border-color: var(--akzent-rand); box-shadow: 0 10px 28px -16px var(--akzent-schein); }
 .kartenkopf { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; margin: 0 0 0.7rem; font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; }
 .kartenkopf .spur { padding: 0.12rem 0.6rem; border: 1px solid var(--linie-stark); border-radius: 999px; color: var(--leise); }
-.ausbildung .kartenkopf .spur { border-color: var(--akzent-rand-leise); color: var(--akzent); }
+.ausbildung .kartenkopf .spur, .weiterbildung .kartenkopf .spur { border-color: var(--akzent-rand-leise); color: var(--akzent); }
 .kartenkopf .zeit { color: var(--akzent); font-size: 1rem; font-weight: 700; letter-spacing: 0.04em; }
 .beruf .kartenkopf .zeit { color: var(--text); }
-.karte h2 { margin: 0 0 0.6rem; font-size: clamp(1.3rem, 2.2vw, 1.7rem); }
+.karte h2, .karte h3 { margin: 0 0 0.6rem; font-size: clamp(1.3rem, 2.2vw, 1.7rem); }
 .karte p { max-width: 46rem; margin: 0 0 0.7rem; }
 .karte > :last-child { margin-bottom: 0; }
 
@@ -811,13 +811,13 @@ main { display: block; padding-bottom: clamp(4rem, 9vw, 8rem); overflow-x: clip;
   .achse .jahr { display: block; grid-row: auto; padding: 0.15rem 0.5rem; background-color: var(--grund); font-family: var(--mono); font-size: 0.85rem; font-weight: 600; color: var(--text); }
   .achse .jahr:first-child { grid-row: 1; }
   .achse .jahr:last-child { grid-row: 3; }
-  .ausbildung .achse .jahr { grid-column: 1; justify-self: end; }
+  .ausbildung .achse .jahr, .weiterbildung .achse .jahr { grid-column: 1; justify-self: end; }
   .beruf .achse .jahr { grid-column: 3; justify-self: start; }
   .achse .marke-punkt { grid-column: 2; grid-row: 1; margin-top: 0.8rem; }
   .meilenstein .achse .jahr { margin-top: 0.55rem; align-self: start; color: var(--akzent); }
-  .ausbildung.meilenstein .achse .jahr { margin-right: 0.3rem; }
+  .ausbildung.meilenstein .achse .jahr, .weiterbildung.meilenstein .achse .jahr { margin-right: 0.3rem; }
   .beruf.meilenstein .achse .jahr { margin-left: 0.8rem; }
-  .ausbildung .karte { grid-column: 1; grid-row: 1; margin-right: 0.6rem; }
+  .ausbildung .karte, .weiterbildung .karte { grid-column: 1; grid-row: 1; margin-right: 0.6rem; }
   .beruf .karte { grid-column: 3; grid-row: 1; margin-left: 0.6rem; }
   .zeitstrahl > li:has(.fenster[open]) .karte { grid-column: 1 / -1; margin: 0; position: relative; z-index: 1; }
   .zeitstrahl > li:has(.fenster[open]) .achse { visibility: hidden; }
