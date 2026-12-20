@@ -37,7 +37,7 @@
           <li>Projekt im März 2026, IHK-Abschluss im Mai 2026</li>
           <li>Im Pflichtpraktikum bei IT.NRW geplant und aufgebaut</li>
           <li>Eigenständig von Anfang bis Ende umgesetzt</li>
-          <li>Auf einem dedizierten, gemieteten Server</li>
+          <li>Auf einem dedizierten Server</li>
           <li>Projektarbeit mit 90&nbsp;% bewertet</li>
         </ul>
         <dl class="kurzfassung">
@@ -71,7 +71,7 @@
         <div class="lesespalte">
           <section aria-labelledby="ausgangslage">
             <h2 id="ausgangslage">Ausgangslage</h2>
-            <p>Eine webbasierte Fachanwendung läuft in einer hochsicheren Produktivumgebung. Für Tests unter realitätsnahen Bedingungen gab es keine eigenständige Umgebung. Änderungen mussten im Produktivbetrieb vorbereitet oder lokal simuliert werden, was riskant war.</p>
+            <p>Eine webbasierte Fachanwendung läuft in einer hochsicheren Produktivumgebung. Für Tests unter realitätsnahen Bedingungen gab es keine eigenständige Umgebung. Änderungen ließen sich nur im Produktivbetrieb vorbereiten oder lokal simulieren.</p>
           </section>
               <section aria-labelledby="ziel">
             <h2 id="ziel">Ziel</h2>
@@ -107,7 +107,7 @@
             <div class="grafikrahmen" role="region" aria-label="Grafik der Zielarchitektur, bei schmalem Bildschirm seitlich verschiebbar" tabindex="0">
 <svg class="zielarch" viewBox="0 0 1000 745" role="img" aria-labelledby="zielarch-titel zielarch-beschr">
 <title id="zielarch-titel">Zielarchitektur der Fachanwendung: Proxmox-Host mit pfSense-Firewall und drei Sicherheitszonen</title>
-<desc id="zielarch-beschr">Ein gemieteter Server mit Proxmox VE und vier virtuellen Bridges (WAN, Zugangsnetz, Anwendungsnetz, Verwaltungsnetz). Alle laufen über die pfSense-Firewall. Dahinter liegen die Zugangszone mit zwei Clients, die Anwendungszone mit Anwendungs- und Verwaltungsserver und die Verwaltungszone mit zwei Domänencontrollern und Admin-Arbeitsplatz. Der Fernzugriff vom Homeoffice läuft über ein WireGuard-VPN in die Zugangszone. Ein zweiter Server mit Proxmox Backup Server ist über eine verschlüsselte Verbindung angebunden. Die Verbindungen stehen zusätzlich als Liste unter der Grafik.</desc>
+<desc id="zielarch-beschr">Ein Server mit Proxmox VE und vier virtuellen Bridges (WAN, Zugangsnetz, Anwendungsnetz, Verwaltungsnetz). Alle laufen über die pfSense-Firewall. Dahinter liegen die Zugangszone mit zwei Clients, die Anwendungszone mit Anwendungs- und Verwaltungsserver und die Verwaltungszone mit zwei Domänencontrollern und Admin-Arbeitsplatz. Der Fernzugriff vom Homeoffice läuft über ein WireGuard-VPN in die Zugangszone. Ein zweiter Server mit Proxmox Backup Server ist über eine verschlüsselte Verbindung angebunden. Die Verbindungen stehen zusätzlich als Liste unter der Grafik.</desc>
 <defs><marker id="zpfeil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="zp" d="M0 0L10 5L0 10z"/></marker></defs>
 <rect class="srv" x="210" y="10" width="550" height="725" rx="14"/>
 <text class="ti" x="230" y="34">Server (Proxmox-Host)</text>
@@ -194,7 +194,7 @@
             <p class="schiebehinweis"><span aria-hidden="true">↔</span> Die Grafik lässt sich seitlich verschieben.</p>
             <p>Dieselben Aussagen als Liste:</p>
             <ul>
-              <li>Ein gemieteter Server mit Proxmox VE und vier virtuellen Bridges (WAN, Zugangsnetz, Anwendungsnetz, Verwaltungsnetz); alle Verbindungen laufen durch die pfSense-Firewall.</li>
+              <li>Ein Server mit Proxmox VE und vier virtuellen Bridges (WAN, Zugangsnetz, Anwendungsnetz, Verwaltungsnetz); alle Verbindungen laufen durch die pfSense-Firewall.</li>
               <li>Zugangszone: Verfahrensbetrieb-Client (VLAN 20) und Anwender-Client (VLAN 10); beide VLANs laufen als Trunk über eine Leitung zur Firewall.</li>
               <li>Anwendungszone: Anwendungsserver (Tomcat) und Verwaltungsserver.</li>
               <li>Verwaltungszone: zwei Domänencontroller (Active Directory, DNS) und ein Admin-Arbeitsplatz.</li>
