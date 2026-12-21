@@ -9,7 +9,7 @@ Persönliche Portfolio- und Bewerbungsseite: https://marcinsgeekom.de
 - KI-Agenten-Infrastruktur (Referenzprojekt): Selbst gebaute Infrastruktur, in der KI-Agenten Aufträge planen, ausführen und prüfen lassen.
 - LG-TV-Control-Center: Fernbedienung für einen LG-Fernseher mit webOS als eigenes Dashboard in Home Assistant.
 - HomeLab: Proxmox, Proxmox Backup Server (PBS), virtuelle Maschinen und Container. Eigene Heimumgebung für Betrieb, Sicherung und Wiederherstellung.
-- Sichere, virtualisierte Testumgebung für eine Fachanwendung (IHK-Projektarbeit 2026): Isolierte, dokumentierte Testumgebung mit Netzzonierung, Active Directory, Reverse Proxy, Applikationsserver und Backup mit nachgewiesener Wiederherstellung.
+- Isolierte Testumgebung für eine Fachanwendung (IHK-Abschlussprojekt, 03/2026): Isolierte, dokumentierte Testumgebung mit Netzzonierung, Active Directory, Reverse Proxy, Applikationsserver und Backup mit nachgewiesener Wiederherstellung.
 
 ## Technik
 
