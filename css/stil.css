@@ -14,6 +14,7 @@
   --akzent: #5eead4;
   --akzent-tief: #0f766e;
   --warm: #fbbf24;
+  --start: #ff7a1a;
   --auf-akzent: #04211c;
   --text-stark: #ffffff;
   --punktraster: rgba(255, 255, 255, 0.11);
@@ -65,6 +66,7 @@
     --akzent: #0f766e;
     --akzent-tief: #0b5f59;
     --warm: #8a5a00;
+    --start: #c2410c;
     --auf-akzent: #ffffff;
     --text-stark: #0a1118;
     --punktraster: rgba(16, 38, 48, 0.12);
@@ -111,6 +113,7 @@
   --akzent: #0f766e;
   --akzent-tief: #0b5f59;
   --warm: #8a5a00;
+  --start: #c2410c;
   --auf-akzent: #ffffff;
   --text-stark: #0a1118;
   --punktraster: rgba(16, 38, 48, 0.12);
@@ -445,11 +448,14 @@ main { display: block; padding-bottom: clamp(4rem, 9vw, 8rem); overflow-x: clip;
 .arch .knoten-reserve .streifen, .arch .knoten-reserve .lampe { fill: #8a94a6; }
 .arch .knoten-reserve .status { color: var(--reserve-text); }
 .arch .knoten[data-baustein="fable"] .flaeche { stroke: var(--akzent); }
+.arch .start-punkt { fill: var(--start); }
+.arch .start-wort { font-size: 13px; font-weight: 700; text-anchor: end; color: var(--start); }
 .schiebehinweis { margin: 0.6rem 0 0; font-family: var(--mono); font-size: 0.8rem; color: var(--warm); }
 .legende { list-style: none; margin: 1rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.8rem; font-family: var(--mono); font-size: 0.82rem; color: var(--leise); }
 .legende li { margin: 0; display: flex; align-items: center; gap: 0.6rem; }
 .probe { display: inline-block; flex: none; width: 1.8rem; height: 0; border-top: 2px solid var(--kante-fertig); }
 .probe-teil { border-top: 2px dashed var(--warm); }
+.probe-start { width: 0.8rem; height: 0.8rem; margin: 0 0.5rem; border: 0; border-radius: 50%; background-color: var(--start); }
 .probe-doppel { position: relative; }
 .probe-doppel::before, .probe-doppel::after { content: ""; position: absolute; top: -6px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
 .probe-doppel::before { left: -1px; border-right: 7px solid var(--kante-fertig); }
@@ -517,7 +523,9 @@ main { display: block; padding-bottom: clamp(4rem, 9vw, 8rem); overflow-x: clip;
 .art { display: inline-block; margin-bottom: 0.45rem; padding: 0.1rem 0.5rem; border: 1px solid var(--linie-stark); border-radius: 999px; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--leise); }
 .art-vm { border-color: var(--akzent-rand); color: var(--akzent); }
 .art-ct { border-style: dashed; color: var(--text); }
-.ports { display: flex; gap: 0.3rem; margin-top: 0.6rem; }
+.ports-zeile { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.7rem; margin-top: 0.6rem; }
+.ports { display: flex; gap: 0.3rem; }
+.ports-text { font-size: 0.8rem; color: var(--leise); }
 .ports i { width: 1.1rem; height: 0.7rem; border: 1px solid var(--akzent); border-radius: 2px; }
 .ports .port-dmz { border-style: dashed; border-color: var(--leise); margin-left: 0.5rem; }
 .schema-labor .rollen li { background-color: transparent; border-style: dashed; }
@@ -653,6 +661,7 @@ main { display: block; padding-bottom: clamp(4rem, 9vw, 8rem); overflow-x: clip;
     --akzent: #0f766e;
     --akzent-tief: #0b5f59;
     --warm: #8a5a00;
+    --start: #c2410c;
     --auf-akzent: #ffffff;
     --text-stark: #0a1118;
     --punktraster: rgba(16, 38, 48, 0.12);
