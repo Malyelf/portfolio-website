@@ -68,14 +68,14 @@
         <div class="lesespalte">
           <section aria-labelledby="aufbau">
             <h2 id="aufbau">Aufbau</h2>
-            <p>Ein Mini-PC mit AMD Ryzen 5 (6 Kerne, 12 Threads) und 40 GB Arbeitsspeicher dient als Virtualisierungsserver, dazu kommt ein Raspberry Pi als Steuerknoten für die KI-Aufträge und als zweite Reserve bei einem Ausfall des Macs; die erste Reserve ist ein Container auf dem Server (beides in Proben mit angehaltenen Lebenszeichen belegt; ein echter Ausfall wurde nicht beobachtet). Alles steht zu Hause. Auf dem Server läuft Proxmox VE 9 mit derzeit 12 virtuellen Maschinen und 5 Containern; weitere kommen hinzu. Im Dauerbetrieb laufen davon 4 virtuelle Maschinen und 4 Container; die übrigen sind Labor- und Testsysteme, die nur bei Bedarf gestartet werden.</p>
+            <p>Ein Mini-PC mit AMD Ryzen 5 (6 Kerne, 12 Threads) und 64 GB Arbeitsspeicher dient als Virtualisierungsserver, dazu kommt ein Raspberry Pi als Steuerknoten für die KI-Aufträge und als zweite Reserve bei einem Ausfall des Macs; die erste Reserve ist ein Container auf dem Server (beides in Proben mit angehaltenen Lebenszeichen belegt; ein echter Ausfall wurde nicht beobachtet). Alles steht zu Hause. Auf dem Server läuft Proxmox VE 9 mit derzeit 12 virtuellen Maschinen und 5 Containern; weitere kommen hinzu. Im Dauerbetrieb laufen davon 4 virtuelle Maschinen und 4 Container; die übrigen sind Labor- und Testsysteme, die nur bei Bedarf gestartet werden.</p>
             <p>Das Schema zeigt die Rollen der Systeme. Eigene Darstellung, ohne Namen und Adressen.</p>
             <div class="schema">
               <div class="schema-server">
                 <div class="schema-kopf">
                   <p class="etikett">Virtualisierungsserver</p>
                   <h3>Mini-PC mit Proxmox VE 9</h3>
-                  <p class="schema-daten">AMD Ryzen 5 (6 Kerne, 12 Threads) · 40 GB Arbeitsspeicher · derzeit 12 virtuelle Maschinen · 5 Container</p>
+                  <p class="schema-daten">AMD Ryzen 5 (6 Kerne, 12 Threads) · 64 GB Arbeitsspeicher · derzeit 12 virtuelle Maschinen · 5 Container</p>
                 </div>
                 <div class="schema-gruppen">
                   <div class="schema-gruppe">
@@ -138,9 +138,11 @@
             <ul class="belege">
               <li><strong>Container</strong> Ein Container vollständig zurückgespielt.</li>
               <li><strong>Virtuelle Maschine</strong> Eine virtuelle Maschine aus der Sicherung bis zur Anmeldung gestartet.</li>
-              <li><strong>31,7 GB</strong> Die Systemkarte des Raspberry Pi bitgenau zurückgeschrieben, Gleichheit per SHA-256.</li>
+              <li><strong>31,7 GB</strong> Die Systemkarte des Raspberry Pi bitgenau zurückgeschrieben, Gleichheit per SHA-256; der Pi startete davon (Probestart ohne Netz).</li>
             </ul>
             <p>Wiederherstellungen laufen zuerst isoliert, damit nichts doppelt ausgeführt wird; produktive Systeme werden für einen Test nicht überschrieben.</p>
+            <h3>Eigenes Wiederherstellungswerkzeug</h3>
+            <p>Für den Ernstfall gibt es ein eigenes Werkzeug am Mac, die KI-Rettung. Im Terminal stellte es am 22.12.2026 vier ausgewählte Gäste aus der Sicherung als Kopie ohne Netz bereit, ohne das Original zu verändern; bei der virtuellen Maschine ist nur der Start bis zum Startbildschirm belegt, nicht die Anwendung. Ein Original ersetzen, mit Vorabsicherung und Rückweg, kann es für zwei davon; erprobt ist das nur an Wegwerf-Gästen, ein echtes Ersetzen ist noch nie gelaufen. Dazu gehört eine Mac-App, die für die Gäste nur das Menü des Werkzeugs öffnet. Daten des Macs holt sie selbst zurück. Erprobt ist das im Testkonto nur mit dem Auftragsregister, vollständig bisher nur mit künstlichen Testdaten, auf einem neuen Mac noch nie. Am 23.12.2026 schrieb die App außerdem auf Knopfdruck ein aktuelles Abbild auf eine zweite Karte für den Raspberry Pi (rund 57 Minuten); der Pi startete davon ohne Netzwerkkabel bis zur Anmeldung an der Konsole und lief danach wieder mit der Originalkarte. Nicht erprobt sind die Rückkehr mit der neuen Karte in den laufenden Betrieb und das Zurückspielen der Pi-Daten, die zusätzlich wöchentlich gesichert werden sollen.</p>
           </section>
           <section aria-labelledby="netz">
             <h2 id="netz">Netz und Zugriff</h2>
