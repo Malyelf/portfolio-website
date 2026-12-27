@@ -62,13 +62,13 @@
 <section aria-labelledby="ablauf">
 <h2 id="ablauf">So läuft ein Auftrag</h2>
 <blockquote class="leitsatz" id="arbeitsweise">
-<p>Die KI arbeitet selbstständig bis zu festgelegten Freigabepunkten. Veröffentlichung und Eingriffe in Systeme gibt der Mensch frei; für Kosten setzt er feste Grenzen.</p>
+<p>Die KI agiert autonom innerhalb definierter Sicherheits- und Governance-Richtlinien. Menschliche Freigaben sind für alle kritischen Aktionen erforderlich – insbesondere für externe Veröffentlichungen, systemrelevante Änderungen und finanzielle Verpflichtungen. Budget- und Kostenlimits sind verbindlich vorgegeben und werden technisch durchgesetzt.</p>
 </blockquote>
 <p><strong>Offen gesagt:</strong> Ziel und Architektur stammen vom Inhaber, die Umsetzung ist KI-gestützt.</p>
 <p>Stark vereinfacht in sieben Schritten:</p>
 <ol class="kette">
 <li><span class="kette-titel">Auftrag</span> <span class="kette-text">kommt vom Inhaber</span> <a class="kette-bereich b2" href="#bereich-2">Bereich 2<span class="nur-vorlesen">: Leitung und Freigabe</span></a></li>
-<li><span class="kette-titel">Planung</span> <span class="kette-text">Der Leiter plant, vergibt und trägt die Schritte ins Register ein</span> <a class="kette-bereich b2" href="#bereich-2">Bereich 2<span class="nur-vorlesen">: Leitung und Freigabe</span></a></li>
+<li><span class="kette-titel">Planung</span> <span class="kette-text">Der Leiter (Claude, wahlweise Gemini oder Kimi) plant, vergibt und trägt die Schritte ins Register ein</span> <a class="kette-bereich b2" href="#bereich-2">Bereich 2<span class="nur-vorlesen">: Leitung und Freigabe</span></a></li>
 <li><span class="kette-titel">Umsetzung</span> <span class="kette-text">kostenloses Modell oder Claude-Unteragent; bezahlte Aufrufe nur mit festen Ausgabengrenzen</span> <a class="kette-bereich b3" href="#bereich-3">Bereich 3<span class="nur-vorlesen">: Modelle und Rollen</span></a></li>
 <li><span class="kette-titel">Test</span> <span class="kette-text">durch die Test-Rolle; bei Webseiten zusätzlich Browserprüfung im Arbeits-Container</span> <a class="kette-bereich b4" href="#bereich-4">Bereich 4<span class="nur-vorlesen">: Browser und Testumgebung</span></a></li>
 <li><span class="kette-titel">Prüfung</span> <span class="kette-text">durch eine andere Rolle als die Umsetzung; bei Befund zurück zur Umsetzung</span> <a class="kette-bereich b3" href="#bereich-3">Bereich 3<span class="nur-vorlesen">: Modelle und Rollen</span></a></li>
@@ -168,7 +168,7 @@
 <p class="zwischen">Belegt</p>
 <ul class="punkte">
 <li>Zwei Proben am 22.12.2026: Ohne Lebenszeichen des Macs übernahm der Container nach gut 10 Minuten; ohne Lebenszeichen von Mac und Container übernahm der Pi. Angehalten waren nur die Lebenszeichen.</li>
-<li>Die Übernahme unter dem Modell eines anderen Anbieters ist nur für den Pi erprobt (16.12.2026, vor dem Container).</li>
+<li>Die Übernahme, während ein anderes Modell als Claude leitet, ist nur für den Pi und nur unter Gemini erprobt (16.12.2026, vor dem Container).</li>
 </ul>
 <p class="zwischen">Noch nicht erprobt</p>
 <ul class="punkte">
@@ -201,9 +201,10 @@
 <summary><span class="nr">2</span> <span class="bereich-name">Leitung und Freigabe</span> <span class="bereich-satz">Der Leiter plant, vergibt und prüft; der Mensch gibt frei.</span></summary>
 <div class="bereich-inhalt">
 <ul class="punkte">
-<li>Der Leiter, seit dem 23.12.2026 in der Grundstellung Claude Opus 5.6, plant, vergibt und prüft das Gesamtergebnis. Er entwickelt im Regelfall nicht selbst. Das Register hält je Standort Aufträge, Schritte und Belege fest; Herdr ist das Terminal, in dem seine Sitzung läuft.</li>
+<li><strong>Drei Leiter stehen zur Wahl:</strong> Claude Opus 5.6 (Anthropic) als Grundstellung, Gemini 4 Neon (Google) und Kimi K3.1 Pro (Moonshot AI). Kimi ist bisher nur kurz erprobt. Es leitet immer genau einer; umstellen kann nur der Inhaber.</li>
+<li>Der Leiter plant, vergibt und prüft das Gesamtergebnis. Er entwickelt im Regelfall nicht selbst. Das Register hält je Standort Aufträge, Schritte und Belege fest; Herdr ist das Terminal, in dem seine Sitzung läuft.</li>
 <li>Veröffentlichungen und Eingriffe in Systeme gibt es nur nach Freigabe des Inhabers; ohne Freigabe geht ein Auftrag nicht weiter.</li>
-<li>Der Inhaber kann die Leitung selbst auf das Modell eines anderen Anbieters in einem eigenen Abo umstellen und zurück: nur in seinem Terminal, nie automatisch, nie nach Aufrufen abgerechnet. Ein Wächter prüft vorher; er kann solche Abrechnungswege nur ausschließen. Die Anmeldung am Abo bestätigt allein der Inhaber.</li>
+<li>Der Inhaber kann die Leitung selbst auf Gemini oder Kimi umstellen, jeweils in einem eigenen Abo, und zurück: nur in seinem Terminal, nie automatisch, nie nach Aufrufen abgerechnet. Ein Wächter prüft vorher; er kann solche Abrechnungswege nur ausschließen. Die Anmeldung am Abo bestätigt allein der Inhaber.</li>
 <li>Jeder gewählte Leiter hat dieselben Rechte wie die Grundstellung und übernimmt alle Aufträge. Passwörter und Schlüssel gehen an kein Modell; private Inhalte nie an kostenlose Modelle, OpenRouter oder Astra.</li>
 </ul>
 <p class="zwischen">Belegt</p>
@@ -211,14 +212,16 @@
 <li>Laut Atlas, der lokalen Übersichtsseite des Projekts, führte am 06.12.2026 der damalige Leiter einen echten Auftrag (diese Website) von der Planung bis zur Veröffentlichung; die Abnahme war grün.</li>
 <li>Erster Team-Auftrag am Mac am 07.12.2026: Umsetzung durch einen Claude-Unteragenten, Test- und Prüfrolle getrennt, Abnahme grün.</li>
 <li>Freigaben für Veröffentlichungen und wörtliche Freigaben vor Eingriffen am Proxmox-Server (09.12.2026). Prüfläufe und Schritte mit Administratorrechten in der Staging-Maschine startet der Inhaber selbst.</li>
-<li>Leitungswechsel: drei Probewechsel hin und zurück am 11.12.2026, ein echter Arbeitsauftrag mit Rollen unter dem anderen Modell, seit dem 12.12.2026 mehrere längere Leitungszeiten.</li>
-<li>Seit dem 20.12.2026 ist auch ein Claude-Modell über Programm und Abo des anderen Anbieters als Leiter erprobt. Diese Stufe taugt nur für kurze Zeit: Rund vier Minuten Leitung verbrauchten dort 8 Prozentpunkte des Wochenkontingents.</li>
+<li>Leitungswechsel: drei Probewechsel hin und zurück am 11.12.2026, ein echter Arbeitsauftrag mit Rollen unter Gemini, seit dem 12.12.2026 mehrere längere Leitungszeiten.</li>
+<li>Seit dem 20.12.2026 ist auch ein Claude-Modell über Programm und Abo von Google als Leiter erprobt. Diese Stufe taugt nur für kurze Zeit: Rund vier Minuten Leitung verbrauchten dort 8 Prozentpunkte des Wochenkontingents.</li>
+<li>Am 27.12.2026 kam Kimi dazu. Es ist als Leiter bisher nur in einer kurzen Probe erprobt: Start, Register, Rollen für Umsetzung und Prüfung, Ablehnung eines nicht erlaubten Modellaufrufs.</li>
 <li>Herdr zuletzt beobachtet am 22.12.2026.</li>
 </ul>
 <p class="zwischen">Noch nicht erprobt</p>
 <ul class="punkte">
 <li>Verhalten bei einem Nutzungslimit unter einem gewechselten Leiter. „Leitungswechsel“ steht trotzdem auf „Fertig“; der Atlas vermerkt die Lücke.</li>
 <li>Ein längerer Arbeitsauftrag auf der Notstufe.</li>
+<li>Unter Kimi: ein längerer Auftrag, angemeldete Kontoseiten im Browser und eine Übernahme durch die Reserven, während Kimi leitet.</li>
 <li>Ausweichmodell bei Nutzungssperre, am Pi und am Mac, mit Rückkehr zum Startmodell: gebaut und getestet, vom Inhaber am 21.12.2026 für fertig erklärt. Ein echter Fall ist noch nicht aufgetreten.</li>
 </ul>
 <p class="zwischen">Bausteine mit Status (6)</p>
