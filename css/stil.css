@@ -44,6 +44,12 @@
   --sonne-anzeige: block;
   --mond-anzeige: none;
   --schema-rand: rgba(255, 255, 255, 0.55);
+  --b1: #bcd65c; --b1-flaeche: #171d0f;
+  --b2: #b9a2ff; --b2-flaeche: #16142a;
+  --b3: #f59ad6; --b3-flaeche: #211320;
+  --b4: #7cbcff; --b4-flaeche: #0f1a2b;
+  --b5: #ff9494; --b5-flaeche: #231416;
+  --b6: #d6b699; --b6-flaeche: #1f1913;
   --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI Variable Display", "Segoe UI", "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Menlo, Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace;
   --breite: 76rem;
@@ -96,6 +102,12 @@
     --sonne-anzeige: none;
     --mond-anzeige: block;
     --schema-rand: rgba(16, 38, 48, 0.55);
+    --b1: #466000; --b1-flaeche: #eef4db;
+    --b2: #5b32b4; --b2-flaeche: #f1edfc;
+    --b3: #9c1f6a; --b3-flaeche: #fcecf5;
+    --b4: #17569f; --b4-flaeche: #e8f1fc;
+    --b5: #a82631; --b5-flaeche: #fdecec;
+    --b6: #6f4526; --b6-flaeche: #f5ede5;
     color-scheme: light;
   }
 }
@@ -143,6 +155,12 @@
   --sonne-anzeige: none;
   --mond-anzeige: block;
   --schema-rand: rgba(16, 38, 48, 0.55);
+  --b1: #466000; --b1-flaeche: #eef4db;
+  --b2: #5b32b4; --b2-flaeche: #f1edfc;
+  --b3: #9c1f6a; --b3-flaeche: #fcecf5;
+  --b4: #17569f; --b4-flaeche: #e8f1fc;
+  --b5: #a82631; --b5-flaeche: #fdecec;
+  --b6: #6f4526; --b6-flaeche: #f5ede5;
   color-scheme: light;
 }
 
@@ -448,6 +466,9 @@ main { display: block; padding-bottom: clamp(4rem, 9vw, 8rem); overflow-x: clip;
 .arch .knoten-reserve .streifen, .arch .knoten-reserve .lampe { fill: #8a94a6; }
 .arch .knoten-reserve .status { color: var(--reserve-text); }
 .arch .knoten[data-baustein="fable"] .flaeche { stroke: var(--akzent); }
+/* Streifen und Etikett zeigen den Bereich; Lampe und Rahmen zeigen weiter den Status */
+.arch .knoten.b1 .streifen, .arch .knoten.b2 .streifen, .arch .knoten.b3 .streifen, .arch .knoten.b4 .streifen, .arch .knoten.b5 .streifen, .arch .knoten.b6 .streifen { fill: var(--bf); }
+.arch .knoten .gruppe { color: var(--bf); font-weight: 700; }
 .arch .start-punkt { fill: var(--start); }
 .arch .start-wort { font-size: 13px; font-weight: 700; text-anchor: end; color: var(--start); }
 .schiebehinweis { margin: 0.6rem 0 0; font-family: var(--mono); font-size: 0.8rem; color: var(--warm); }
@@ -476,6 +497,108 @@ main { display: block; padding-bottom: clamp(4rem, 9vw, 8rem); overflow-x: clip;
 .sl-veraltet { color: var(--veraltet-text); }
 .sl-reserve { color: var(--reserve-text); }
 .lesespalte > section > .hinweis { margin-top: 1.6rem; }
+
+/* ---------- KI-Seite: Bereichsfarben, Übersichtsskizze, Bereiche ----------
+   Die Farbe kommt immer zusammen mit Nummer und Name; Status zeigen weiterhin Lampe, Punkt und Wort. */
+.b1 { --bf: var(--b1); --bg: var(--b1-flaeche); }
+.b2 { --bf: var(--b2); --bg: var(--b2-flaeche); }
+.b3 { --bf: var(--b3); --bg: var(--b3-flaeche); }
+.b4 { --bf: var(--b4); --bg: var(--b4-flaeche); }
+.b5 { --bf: var(--b5); --bg: var(--b5-flaeche); }
+.b6 { --bf: var(--b6); --bg: var(--b6-flaeche); }
+.nur-vorlesen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.nr { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 2.1rem; height: 2.1rem; border: 2px solid var(--bf); border-radius: 10px; color: var(--bf); font-size: 1.25rem; font-weight: 800; line-height: 1; }
+
+.kette li a.kette-bereich { position: absolute; top: 0.75rem; right: 0.8rem; padding: 0.2rem 0.45rem; border: 1px solid var(--bf); border-radius: 6px; background-color: var(--bg); color: var(--bf); font-family: var(--mono); font-size: 0.75rem; line-height: 1.3; text-decoration: none; white-space: nowrap; }
+.kette li a.kette-bereich:hover { text-decoration: underline; }
+
+.lesespalte > section > .skizze, .lesespalte > section > .bereich, .lesespalte > section > .vollskizze { max-width: none; }
+.skizze { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.35rem; margin: 1.6rem 0 0; }
+.feld { position: relative; min-width: 0; padding: 0.9rem 0.85rem 1rem; border: 1px solid var(--bf); border-top-width: 5px; border-radius: 12px; background-color: var(--bg); }
+.feld:hover { box-shadow: 0 0 0 1px var(--bf); }
+.feld-titel { margin: 0 0 0.7rem; }
+.feld-titel a { display: flex; align-items: center; gap: 0.6rem; color: var(--text); font-weight: 700; line-height: 1.2; text-decoration: none; overflow-wrap: break-word; hyphens: auto; }
+/* Das ganze Feld ist anklickbar; der Link selbst bleibt kurz */
+.feld-titel a::after { content: ""; position: absolute; inset: 0; border-radius: 12px; }
+/* Fokus am Link und um das ganze Feld */
+.feld-titel a:focus-visible::after { outline: 3px solid var(--warm); outline-offset: 3px; }
+.chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.chips .chip { display: flex; align-items: center; gap: 0.4rem; margin: 0; padding: 0.25rem 0.55rem; border: 1px solid var(--linie-stark); border-radius: 8px; background-color: var(--ebene-2); font-size: 0.875rem; line-height: 1.35; }
+.chip-punkt, .chip-punkt-probe { flex: none; width: 0.5rem; height: 0.5rem; border-radius: 50%; background-color: var(--akzent); }
+.chip-punkt-probe { margin: 0 0.65rem; }
+.chips .s-teil, .chips .s-reserve, .chips .s-geplant { border-style: dashed; }
+.chips .s-teil { border-color: var(--warm); }
+.s-teil .chip-punkt { background-color: var(--warm); }
+.s-reserve .chip-punkt { background-color: var(--reserve-text); }
+.s-geplant .chip-punkt { background-color: transparent; border: 1px solid var(--leise); }
+.chip-wort { font-family: var(--mono); font-size: 0.75rem; color: var(--leise); }
+.s-teil .chip-wort { color: var(--warm); }
+.chip-start { display: inline-flex; align-items: center; gap: 0.3rem; font-weight: 700; color: var(--start); }
+.chip-start::after { content: ""; width: 0.75rem; height: 0.75rem; border-radius: 50%; background-color: var(--start); }
+
+/* Wege: schmal als Zeile zwischen den Feldern, breit als Pfeil zwischen den Feldern */
+.weg { margin: 0; display: flex; align-items: center; justify-content: center; gap: 0.55rem; padding: 0.15rem 0; font-family: var(--mono); font-size: 0.875rem; line-height: 1.3; color: var(--leise); text-align: center; }
+.weg.haupt { color: var(--akzent); font-weight: 700; }
+.weg-strich { display: none; }
+.weg-mehr { margin: 0.6rem 0 0; font-family: var(--mono); font-size: 0.875rem; color: var(--leise); text-align: center; }
+.weg-zusatz { display: inline-block; }
+.skizze-legende { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; margin: 1.2rem 0 0; padding: 0; font-size: 0.875rem; color: var(--leise); }
+.probe-haupt { border-top-width: 4px; }
+.probe-weg { border-top: 2px dashed var(--leise); }
+
+@media (min-width: 56rem) {
+  .skizze { grid-template-columns: minmax(0, 1fr) 6.25rem minmax(0, 1fr) 6.25rem minmax(0, 1fr); grid-template-rows: auto 4.5rem auto; gap: 0; }
+  .feld-1 { grid-area: 1 / 1; } .feld-2 { grid-area: 1 / 3; } .feld-3 { grid-area: 1 / 5; }
+  .feld-6 { grid-area: 3 / 1; } .feld-5 { grid-area: 3 / 3; } .feld-4 { grid-area: 3 / 5; }
+  /* breit zeigen die Pfeile die Wege; die Zwischenzeile bleibt nur für Vorleseprogramme */
+  .weg-mehr { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .weg-a { grid-area: 1 / 2; } .weg-b { grid-area: 1 / 4; }
+  .weg-f { grid-area: 3 / 2; } .weg-e { grid-area: 3 / 4; }
+  .weg-g { grid-area: 2 / 1; } .weg-d { grid-area: 2 / 3; } .weg-c { grid-area: 2 / 5; }
+  .weg-von { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .weg-strich { display: block; position: relative; flex: none; --strich: var(--linie-bedienung); --dicke: 2px; }
+  .haupt .weg-strich { --strich: var(--kante-fertig); --dicke: 4px; }
+  .quer { flex-direction: column; padding: 0 0.3rem; }
+  .quer .weg-strich { align-self: stretch; order: 2; border-top: var(--dicke) solid var(--strich); margin: 0 0.1rem; }
+  .hoch { flex-direction: row; }
+  .hoch .weg-strich { align-self: stretch; margin: 0.45rem 0; border-left: var(--dicke) solid var(--strich); }
+  .hoch .weg-wort { max-width: 9rem; text-align: left; }
+  .reserve .weg-strich { border-top-style: dashed; }
+  /* Pfeilspitzen */
+  .weg-strich::before, .weg-strich::after { position: absolute; border: 6px solid transparent; }
+  .quer .weg-strich::before, .quer .weg-strich::after { top: calc(var(--dicke) / -2 - 6px); }
+  .quer.rechts .weg-strich::after, .quer.beide .weg-strich::after { content: ""; right: -0.3rem; border-left: 9px solid var(--strich); border-right: 0; }
+  .quer.links .weg-strich::before, .quer.beide .weg-strich::before { content: ""; left: -0.3rem; border-right: 9px solid var(--strich); border-left: 0; }
+  .hoch .weg-strich::before, .hoch .weg-strich::after { left: calc(var(--dicke) / -2 - 6px); }
+  .hoch.rechts .weg-strich::after, .hoch.beide .weg-strich::after { content: ""; bottom: -0.35rem; border-top: 9px solid var(--strich); border-bottom: 0; }
+  .hoch.beide .weg-strich::before { content: ""; top: -0.35rem; border-bottom: 9px solid var(--strich); border-top: 0; }
+}
+
+.bereich { margin: 0.8rem 0 0; border: 1px solid var(--linie); border-left: 5px solid var(--bf); border-radius: 12px; background-color: var(--ebene-1); scroll-margin-top: 1rem; }
+.bereich summary { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 0.9rem; align-items: center; padding: 0.85rem 1rem; cursor: pointer; list-style: none; }
+.bereich summary::-webkit-details-marker { display: none; }
+.bereich summary .nr { grid-row: span 2; background-color: var(--bg); }
+.bereich-name { font-weight: 700; line-height: 1.25; }
+.bereich-name::after { content: " ▸"; color: var(--bf); }
+.bereich[open] .bereich-name::after { content: " ▾"; }
+.bereich-satz { color: var(--leise); font-size: 0.93rem; line-height: 1.4; }
+.bereich summary:focus-visible { outline: 3px solid var(--warm); outline-offset: 3px; border-radius: 6px; }
+.bereich[open] summary { border-bottom: 1px solid var(--linie); }
+.bereich-inhalt { padding: 0.2rem 1.2rem 0.8rem; }
+.bereich-inhalt .statusliste { padding: 0; }
+.punkte { margin: 0.8rem 0 0; padding-left: 1.2rem; max-width: 46rem; }
+.punkte li { margin: 0.35rem 0; line-height: 1.55; }
+.punkte li::marker { color: var(--bf); }
+.zwischen { margin: 1.4rem 0 0.4rem; font-weight: 700; color: var(--bf); }
+.fragen { margin: 0.6rem 0 0; }
+.fragen div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.1rem 1rem; padding: 0.6rem 0; border-bottom: 1px solid var(--linie); }
+.fragen dt { font-weight: 700; }
+.fragen dd { margin: 0; line-height: 1.55; }
+.skizze-legende + .hinweis + .stand { margin-top: 1.2rem; }
+@media (min-width: 40rem) { .fragen div { grid-template-columns: 11rem minmax(0, 1fr); } }
+.querverweis { margin: 0.8rem 0 0; max-width: 46rem; line-height: 1.55; }
+.vollskizze-inhalt { padding: 0 1rem 1rem; }
+@media print { .bereich::details-content, .vollskizze::details-content { content-visibility: visible; } .ein { opacity: 1 !important; transform: none !important; } }
 
 /* Atlas-Schema: Bindung der Programme an Prüfsummen */
 .bindung { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; margin: 0 0 2.6rem; }
@@ -691,6 +814,12 @@ main { display: block; padding-bottom: clamp(4rem, 9vw, 8rem); overflow-x: clip;
     --sonne-anzeige: none;
     --mond-anzeige: block;
     --schema-rand: rgba(16, 38, 48, 0.55);
+    --b1: #466000; --b1-flaeche: #eef4db;
+    --b2: #5b32b4; --b2-flaeche: #f1edfc;
+    --b3: #9c1f6a; --b3-flaeche: #fcecf5;
+    --b4: #17569f; --b4-flaeche: #e8f1fc;
+    --b5: #a82631; --b5-flaeche: #fdecec;
+    --b6: #6f4526; --b6-flaeche: #f5ede5;
     color-scheme: light;
   }
   .kopf, .verzeichnis, .topologie, .schema-eintrag, .schema-knopf { display: none; }

@@ -1,9 +1,37 @@
 /* Kleine eigene Skriptdatei der Portfolio-Website.
-   Nur Darstellung: Einblenden beim Scrollen und Markierung im Inhaltsverzeichnis.
+   Nur Darstellung: Einblenden beim Scrollen, Markierung im Inhaltsverzeichnis und Öffnen des angesprungenen Bereichs.
    Keine Bibliotheken, kein Netzwerkzugriff, keine Speicherung im Browser, keine Cookies.
    Ohne JavaScript ist die Seite vollständig lesbar und bedienbar. */
 (function () {
   'use strict';
+
+  // Sprung oder Laden mit Anker: den zugehörigen Ausklappbereich öffnen
+  var oeffnen = function (anker) {
+    var ziel = anker.length > 1 && document.getElementById(anker.slice(1));
+    var bereich = ziel && ziel.closest('details');
+    if (!bereich || bereich.open) { return; }
+    bereich.open = true;
+    ziel.scrollIntoView();
+  };
+  window.addEventListener('hashchange', function () { oeffnen(window.location.hash); });
+  // auch wenn derselbe Anker erneut gewählt wird (dann ändert sich der Hash nicht)
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (a) { oeffnen(a.getAttribute('href')); }
+  });
+  oeffnen(window.location.hash);
+
+  // Drucken: geschlossene Bereiche vorher öffnen, danach den alten Zustand wiederherstellen
+  var zumDrucken = [];
+  window.addEventListener('beforeprint', function () {
+    Array.prototype.forEach.call(document.querySelectorAll('details.bereich, details.vollskizze'), function (d) {
+      if (!d.open) { d.open = true; zumDrucken.push(d); }
+    });
+  });
+  window.addEventListener('afterprint', function () {
+    zumDrucken.forEach(function (d) { d.open = false; });
+    zumDrucken = [];
+  });
   if (!('IntersectionObserver' in window)) { return; }
 
   // Inhaltsverzeichnis: den Abschnitt markieren, der gerade gelesen wird
