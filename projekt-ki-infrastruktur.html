@@ -109,7 +109,7 @@
 <li class="chip s-fertig"><span class="chip-punkt" aria-hidden="true"></span>OpenCode<span class="nur-vorlesen">, fertig</span></li>
 <li class="chip s-fertig"><span class="chip-punkt" aria-hidden="true"></span>OpenRouter<span class="nur-vorlesen">, fertig</span></li>
 <li class="chip s-fertig"><span class="chip-punkt" aria-hidden="true"></span>Kostenwächter<span class="nur-vorlesen">, fertig</span></li>
-<li class="chip s-fertig"><span class="chip-punkt" aria-hidden="true"></span>Astra 6.2<span class="nur-vorlesen">, fertig</span></li>
+<li class="chip s-fertig"><span class="chip-punkt" aria-hidden="true"></span>Astra 6.3<span class="nur-vorlesen">, fertig</span></li>
 </ul>
 </div>
 <p class="weg weg-c hoch beide haupt"><span class="weg-strich" aria-hidden="true"></span><span class="weg-von"><span class="nur-vorlesen">Weg zwischen Bereich </span>3 ↔ 4<span class="nur-vorlesen">: </span></span> <span class="weg-wort">Test</span></p>
@@ -250,7 +250,7 @@
 <summary><span class="nr">3</span> <span class="bereich-name">Modelle und Rollen</span> <span class="bereich-satz">Wer die Arbeit macht: kostenlose Modelle, Claude, Astra nur für Fachfragen.</span></summary>
 <div class="bereich-inhalt">
 <ul class="punkte">
-<li>Reihenfolge: zuerst kostenlose Modelle, dann Claude-Unteragenten über das bestehende Abo, Astra 6.2 nur für begründete Fachfragen.</li>
+<li>Reihenfolge: zuerst kostenlose Modelle, dann Claude-Unteragenten über das bestehende Abo, Astra 6.3 nur für begründete Fachfragen.</li>
 <li>Öffentliche Arbeitspakete gehen an den Gratis-Katalog. Er prüft jeden Morgen, welche kostenlosen Modelle erreichbar sind, und ordnet sie nach bisherigen Ergebnissen. Die Aufgabe geht an das beste verfügbare; fällt es aus, übernimmt das nächste. OpenCode läuft im Arbeits-Container; OpenRouter ist die zweite Quelle, nur über den Katalog, nie direkt vom Leiter, mit bezahlter Stufe samt fester Ausgabengrenze seit dem 18.12.2026.</li>
 <li>Nicht öffentliche Pakete setzen Claude-Unteragenten am Mac um. Sie testen und prüfen auch; die Prüfung macht eine andere Rolle als die Umsetzung.</li>
 <li>Bezahlte Aufrufe an Astra laufen laut Regel nur über den Kostenwächter; ältere Direktwege werden nicht mehr benutzt. Er verlangt eine Reservierung vor jedem Versand, hat feste Grenzen und sperrt bei ungewissem Aufruf, überschrittener Grenze, fehlendem Ledger oder unbekanntem oder abgelaufenem Preis. Er betrifft Aufrufe von Rollen, nicht die Leitung.</li>
@@ -260,7 +260,8 @@
 <li>Gratis-Katalog, Probelauf 09.12.2026: Das erste Modell überschritt das Zeitlimit, das zweite löste die Aufgabe (51 von 51 Tests grün, 0 Euro).</li>
 <li>OpenRouter: kostenlose Stufe seit dem 10.12.2026 in Nutzung, vier Modelle mit bestandener Probe, eine echte Vergabe am 11.12.2026 (0 Euro).</li>
 <li>Korrekturschleife, Probe vom 08.12.2026: Eine kostenlose OpenCode-Rolle setzte um, ein Lauf wurde absichtlich per Zeitlimit unterbrochen und neu aufgenommen, die Test-Rolle meldete 10 von 51 Tests rot, nach einer Korrektur waren alle 51 grün. Damals ging die Umsetzung noch direkt an OpenCode.</li>
-<li>Kostenwächter: ein echter Probeaufruf am 07.12.2026, im Ledger abgerechnet.</li>
+<li>Kostenwächter: ein echter Probeaufruf am 07.12.2026 (damals mit GPT-6.2 Astra), im Ledger abgerechnet.</li>
+<li>Seit dem 27.12.2026 ist GPT-6.3 Astra der Spezialist; ein Probeaufruf über den Kostenwächter ist belegt.</li>
 </ul>
 <p class="zwischen">Bausteine mit Status (6)</p>
 <ul class="statusliste">
@@ -269,11 +270,11 @@
 <li data-baustein="opencode"><span class="sl-name">OpenCode · kostenlose Modelle im Container</span> <span class="sl-status sl-fertig">Fertig</span></li>
 <li data-baustein="openrouter"><span class="sl-name">OpenRouter · externer Anbieter</span> <span class="sl-status sl-fertig">Fertig</span></li>
 <li data-baustein="kostenwaechter"><span class="sl-name">Kostenwächter · OpenAI-Ledger</span> <span class="sl-status sl-fertig">Fertig</span></li>
-<li data-baustein="astra"><span class="sl-name">Astra 6.2 · Spezialist</span> <span class="sl-status sl-fertig">Fertig</span></li>
+<li data-baustein="astra"><span class="sl-name">Astra 6.3 · Spezialist</span> <span class="sl-status sl-fertig">Fertig</span></li>
 </ul>
 <p class="zwischen">Verbindungen, die hier beginnen (7)</p>
 <ul class="statusliste">
-<li data-von="kostenwaechter" data-nach="astra"><span class="sl-name">Kostenwächter · OpenAI-Ledger ↔ Astra 6.2 · Spezialist</span> <span class="sl-gruppe">Aufruf nach Reservierung / Antwort</span> <span class="sl-status sl-fertig">Fertig</span></li>
+<li data-von="kostenwaechter" data-nach="astra"><span class="sl-name">Kostenwächter · OpenAI-Ledger ↔ Astra 6.3 · Spezialist</span> <span class="sl-gruppe">Aufruf nach Reservierung / Antwort</span> <span class="sl-status sl-fertig">Fertig</span></li>
 <li data-von="routing" data-nach="openrouter"><span class="sl-name">Gratis-Katalog · Modelle von OpenCode / OpenRouter ↔ OpenRouter · externer Anbieter</span> <span class="sl-gruppe">Anfrage (nur öffentliche Inhalte) / Antwort</span> <span class="sl-status sl-fertig">Fertig</span></li>
 <li data-von="routing" data-nach="opencode"><span class="sl-name">Gratis-Katalog · Modelle von OpenCode / OpenRouter ↔ OpenCode · kostenlose Modelle im Container</span> <span class="sl-gruppe">Start mit gewähltem Modell / Ergebnis zurück</span> <span class="sl-status sl-fertig">Fertig</span></li>
 <li data-von="opencode" data-nach="workbench"><span class="sl-name">OpenCode · kostenlose Modelle im Container → Webwerkbank · Arbeits-Container</span> <span class="sl-gruppe">läuft im Container</span> <span class="sl-status sl-fertig">Fertig</span></li>
@@ -508,7 +509,7 @@
             <g class="knoten knoten-fertig b1" data-baustein="pi" data-gruppe="Standorte und Ausfallschutz" data-name="Raspberry Pi · zweite Reserve" data-status="Fertig" transform="translate(334,40)"><rect class="flaeche" width="250" height="98" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="72" rx="2"/><text class="gruppe" x="18" y="25">1 · Standorte</text><text class="name" x="18" y="46">Raspberry Pi ·</text><text class="name" x="18" y="64">zweite Reserve</text><circle class="lampe" cx="22" cy="83" r="4"/><text class="status" x="33" y="88">Fertig</text></g>
             <g class="knoten knoten-fertig b2" data-baustein="register" data-gruppe="Leitung und Freigabe" data-name="Auftragsregister je Standort" data-status="Fertig" transform="translate(648,40)"><rect class="flaeche" width="250" height="98" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="72" rx="2"/><text class="gruppe" x="18" y="25">2 · Leitung</text><text class="name" x="18" y="46">Auftragsregister</text><text class="name" x="18" y="64">je Standort</text><circle class="lampe" cx="22" cy="83" r="4"/><text class="status" x="33" y="88">Fertig</text></g>
             <g class="knoten knoten-fertig b2" data-baustein="herdr" data-gruppe="Leitung und Freigabe" data-name="Herdr · Sitzungen" data-status="Fertig" transform="translate(962,40)"><rect class="flaeche" width="250" height="98" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="72" rx="2"/><text class="gruppe" x="18" y="25">2 · Leitung</text><text class="name" x="18" y="52">Herdr · Sitzungen</text><circle class="lampe" cx="22" cy="77" r="4"/><text class="status" x="33" y="82">Fertig</text></g>
-            <g class="knoten knoten-fertig b3" data-baustein="astra" data-gruppe="Modelle und Rollen" data-name="Astra 6.2 · Spezialist" data-status="Fertig" transform="translate(20,840)"><rect class="flaeche" width="250" height="98" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="72" rx="2"/><text class="gruppe" x="18" y="25">3 · Modelle</text><text class="name" x="18" y="52">Astra 6.2 · Spezialist</text><circle class="lampe" cx="22" cy="77" r="4"/><text class="status" x="33" y="82">Fertig</text></g>
+            <g class="knoten knoten-fertig b3" data-baustein="astra" data-gruppe="Modelle und Rollen" data-name="Astra 6.3 · Spezialist" data-status="Fertig" transform="translate(20,840)"><rect class="flaeche" width="250" height="98" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="72" rx="2"/><text class="gruppe" x="18" y="25">3 · Modelle</text><text class="name" x="18" y="52">Astra 6.3 · Spezialist</text><circle class="lampe" cx="22" cy="77" r="4"/><text class="status" x="33" y="82">Fertig</text></g>
             <g class="knoten knoten-fertig b2" data-baustein="fable" data-gruppe="Leitung und Freigabe" data-name="Leiter" data-status="Fertig" transform="translate(334,240)"><rect class="flaeche" width="250" height="98" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="72" rx="2"/><text class="gruppe" x="18" y="25">2 · Leitung</text><text class="name" x="18" y="52">Leiter</text><circle class="lampe" cx="22" cy="77" r="4"/><text class="status" x="33" y="82">Fertig</text></g>
             <g class="knoten knoten-fertig b2" data-baustein="leitungswechsel" data-gruppe="Leitung und Freigabe" data-name="Leitungswechsel nach Wahl · nur im Abo" data-status="Fertig" transform="translate(962,240)"><rect class="flaeche" width="250" height="98" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="72" rx="2"/><text class="gruppe" x="18" y="25">2 · Leitung</text><text class="name" x="18" y="46">Leitungswechsel nach Wahl</text><text class="name" x="18" y="64">· nur im Abo</text><circle class="lampe" cx="22" cy="83" r="4"/><text class="status" x="33" y="88">Fertig</text></g>
             <g class="knoten knoten-fertig b2" data-baustein="fallback" data-gruppe="Leitung und Freigabe" data-name="Ausweichmodell · Pi und Mac automatisch" data-status="Fertig" transform="translate(648,240)"><rect class="flaeche" width="250" height="98" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="72" rx="2"/><text class="gruppe" x="18" y="25">2 · Leitung</text><text class="name" x="18" y="46">Ausweichmodell · Pi</text><text class="name" x="18" y="64">und Mac automatisch</text><circle class="lampe" cx="22" cy="83" r="4"/><text class="status" x="33" y="88">Fertig</text></g>
