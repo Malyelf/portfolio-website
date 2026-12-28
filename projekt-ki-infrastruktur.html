@@ -36,12 +36,12 @@
         <dl class="kurzfassung">
           <div><dt>Aufgabe</dt><dd>KI-Agenten sollen Aufträge planen, ausführen und prüfen lassen.</dd></div>
           <div><dt>Lösung</dt><dd>Feste Ausgabengrenzen für bezahlte Aufrufe, Prüfumgebung im Container mit headless-Browser, Zweitprüfung durch eine andere Rolle als die Umsetzung und ein Register mit Schritten, Abnahmen und Belegen je Auftrag.</dd></div>
-          <div><dt>Ergebnis</dt><dd>Bitgenaue Wiederherstellung einer Raspberry-Pi-Systemkarte nachgewiesen, über 350 automatisierte Tests, Kosten nur über bestehende Abos und kostenlose Modelle; bezahlte Aufrufe nur mit festen Ausgabengrenzen.</dd></div>
+          <div><dt>Ergebnis</dt><dd>Bitgenaue Wiederherstellung einer Raspberry-Pi-Systemkarte nachgewiesen, über 3.400 automatisierte Tests, Kosten nur über bestehende Abos und kostenlose Modelle; bezahlte Aufrufe nur mit festen Ausgabengrenzen.</dd></div>
         </dl>
       </div>
         <ul class="zahlenband" id="belege" aria-label="Kennzahlen">
           <li><b>31,7 GB</b> <span>bitgenau wiederhergestellt, Gleichheit per SHA-256 nachgewiesen</span></li>
-          <li><b>&gt; 350</b> <span>automatisierte Tests für die Sicherungs- und Steuerwerkzeuge</span></li>
+          <li><b>&gt; 3.400</b> <span>automatisierte Tests für Steuerung, Atlas und Begleitwerkzeuge</span></li>
           <li><b>Kostenwächter</b> <span>Kosten laufen über bestehende Abos und kostenlose Modelle; bezahlte Aufrufe nur mit festen Ausgabengrenzen</span></li>
         </ul>
 
@@ -68,8 +68,8 @@
 <p>Stark vereinfacht in sieben Schritten:</p>
 <ol class="kette">
 <li><span class="kette-titel">Auftrag</span> <span class="kette-text">kommt vom Inhaber</span> <a class="kette-bereich b2" href="#bereich-2">Bereich 2<span class="nur-vorlesen">: Leitung und Freigabe</span></a></li>
-<li><span class="kette-titel">Planung</span> <span class="kette-text">Der Leiter (Claude, wahlweise Gemini oder Kimi) plant, vergibt und trägt die Schritte ins Register ein</span> <a class="kette-bereich b2" href="#bereich-2">Bereich 2<span class="nur-vorlesen">: Leitung und Freigabe</span></a></li>
-<li><span class="kette-titel">Umsetzung</span> <span class="kette-text">kostenloses Modell oder Claude-Unteragent; bezahlte Aufrufe nur mit festen Ausgabengrenzen</span> <a class="kette-bereich b3" href="#bereich-3">Bereich 3<span class="nur-vorlesen">: Modelle und Rollen</span></a></li>
+<li><span class="kette-titel">Planung</span> <span class="kette-text">Der Leiter (Gemini, wahlweise Claude oder Kimi) plant, vergibt und trägt die Schritte ins Register ein</span> <a class="kette-bereich b2" href="#bereich-2">Bereich 2<span class="nur-vorlesen">: Leitung und Freigabe</span></a></li>
+<li><span class="kette-titel">Umsetzung</span> <span class="kette-text">kostenloses Modell oder Unteragent des aktiven Leiters; bezahlte Aufrufe nur mit festen Ausgabengrenzen</span> <a class="kette-bereich b3" href="#bereich-3">Bereich 3<span class="nur-vorlesen">: Modelle und Rollen</span></a></li>
 <li><span class="kette-titel">Test</span> <span class="kette-text">durch die Test-Rolle; bei Webseiten zusätzlich Browserprüfung im Arbeits-Container</span> <a class="kette-bereich b4" href="#bereich-4">Bereich 4<span class="nur-vorlesen">: Browser und Testumgebung</span></a></li>
 <li><span class="kette-titel">Prüfung</span> <span class="kette-text">durch eine andere Rolle als die Umsetzung; bei Befund zurück zur Umsetzung</span> <a class="kette-bereich b3" href="#bereich-3">Bereich 3<span class="nur-vorlesen">: Modelle und Rollen</span></a></li>
 <li><span class="kette-titel">Abnahme</span> <span class="kette-text">Der Leiter prüft das Gesamtergebnis; Beleg im Register</span> <a class="kette-bereich b2" href="#bereich-2">Bereich 2<span class="nur-vorlesen">: Leitung und Freigabe</span></a></li>
@@ -104,7 +104,7 @@
 <div class="feld feld-3 b3">
 <p class="feld-titel"><a href="#bereich-3"><span class="nr">3</span> <span>Modelle und Rollen</span></a></p>
 <ul class="chips">
-<li class="chip s-fertig"><span class="chip-punkt" aria-hidden="true"></span>Claude-Unteragenten<span class="nur-vorlesen">, fertig</span></li>
+<li class="chip s-fertig"><span class="chip-punkt" aria-hidden="true"></span>Unteragenten<span class="nur-vorlesen">, fertig</span></li>
 <li class="chip s-fertig"><span class="chip-punkt" aria-hidden="true"></span>Gratis-Katalog<span class="nur-vorlesen">, fertig</span></li>
 <li class="chip s-fertig"><span class="chip-punkt" aria-hidden="true"></span>OpenCode<span class="nur-vorlesen">, fertig</span></li>
 <li class="chip s-fertig"><span class="chip-punkt" aria-hidden="true"></span>OpenRouter<span class="nur-vorlesen">, fertig</span></li>
@@ -152,7 +152,7 @@
 <li><span class="chip-punkt-probe" aria-hidden="true"></span>Punkt ohne Zusatz: fertig, sonst steht der Status dabei</li>
 </ul>
 <p class="hinweis">Die Skizze bündelt die Wege zwischen den Bereichen; die 36 einzelnen Verbindungen stehen in den Bereichen darunter. Zwei Einzelwege sind nicht gezeichnet: der Prüflauf vom Mac zu Proxmox und die Tests vom Pi in der Werkbank.</p>
-<p class="stand"><strong>Stand 23.12.2026:</strong> Von 26 Bausteinen sind 22 „Fertig“, 1 „Teilweise umgesetzt“ (KI-Rettung), 2 „Reserve (bei Bedarf)“ (BrowserHarness, Blue Team) und 1 „Geplant“ (dedizierte Hardware). Von 36 Verbindungen sind 28 „Fertig“, 2 „Teilweise umgesetzt“ und 6 „Reserve (bei Bedarf)“; manches „Fertig“ beruht auf der Erklärung des Inhabers, nicht auf einem Abnahmelauf. „Beleg veraltet“ (ein Baustein, dessen Nachweis älter als 30 Tage ist; kaputt ist er deshalb nicht) kommt derzeit nicht vor.</p>
+<p class="stand"><strong>Stand 28.12.2026:</strong> Von 26 Bausteinen sind 22 „Fertig“, 1 „Teilweise umgesetzt“ (KI-Rettung), 2 „Reserve (bei Bedarf)“ (BrowserHarness, Blue Team) und 1 „Geplant“ (dedizierte Hardware). Von 36 Verbindungen sind 28 „Fertig“, 2 „Teilweise umgesetzt“ und 6 „Reserve (bei Bedarf)“; manches „Fertig“ beruht auf der Erklärung des Inhabers, nicht auf einem Abnahmelauf. „Beleg veraltet“ (ein Baustein, dessen Nachweis älter als 30 Tage ist; kaputt ist er deshalb nicht) kommt derzeit nicht vor.</p>
 </section>
 <section aria-labelledby="bereiche">
 <h2 id="bereiche">Die sechs Bereiche</h2>
@@ -201,16 +201,16 @@
 <summary><span class="nr">2</span> <span class="bereich-name">Leitung und Freigabe</span> <span class="bereich-satz">Der Leiter plant, vergibt und prüft; der Mensch gibt frei.</span></summary>
 <div class="bereich-inhalt">
 <ul class="punkte">
-<li><strong>Drei Leiter stehen zur Wahl:</strong> Claude Opus 5.6 (Anthropic) als Grundstellung, Gemini 4 Neon (Google) und Kimi K3.1 Pro (Moonshot AI). Kimi ist bisher nur kurz erprobt. Es leitet immer genau einer; umstellen kann nur der Inhaber.</li>
+<li><strong>Drei Leiter stehen zur Wahl:</strong> Gemini 4 Neon (Google) als Grundstellung seit dem 28.12.2026, Claude Opus 5.6 (Anthropic) als stille Reserve (für die Ausfallreserven und auf ausdrückliche Wahl am Mac) und Kimi K3.1 Pro (Moonshot AI, bisher nur kurz erprobt). Es leitet immer genau einer; umstellen kann nur der Inhaber.</li>
 <li>Der Leiter plant, vergibt und prüft das Gesamtergebnis. Er entwickelt im Regelfall nicht selbst. Das Register hält je Standort Aufträge, Schritte und Belege fest; Herdr ist das Terminal, in dem seine Sitzung läuft.</li>
 <li>Veröffentlichungen und Eingriffe in Systeme gibt es nur nach Freigabe des Inhabers; ohne Freigabe geht ein Auftrag nicht weiter.</li>
-<li>Der Inhaber kann die Leitung selbst auf Gemini oder Kimi umstellen, jeweils in einem eigenen Abo, und zurück: nur in seinem Terminal, nie automatisch, nie nach Aufrufen abgerechnet. Ein Wächter prüft vorher; er kann solche Abrechnungswege nur ausschließen. Die Anmeldung am Abo bestätigt allein der Inhaber.</li>
+<li>Der Inhaber kann die Leitung selbst auf Claude oder Kimi umstellen, jeweils in einem eigenen Abo, und zurück auf Gemini: nur in seinem Terminal, nie automatisch, nie nach Aufrufen abgerechnet. Ein Wächter prüft vorher; er kann solche Abrechnungswege nur ausschließen. Die Anmeldung am Abo bestätigt allein der Inhaber.</li>
 <li>Jeder gewählte Leiter hat dieselben Rechte wie die Grundstellung und übernimmt alle Aufträge. Passwörter und Schlüssel gehen an kein Modell; private Inhalte nie an kostenlose Modelle, OpenRouter oder Astra.</li>
 </ul>
 <p class="zwischen">Belegt</p>
 <ul class="punkte">
 <li>Laut Atlas, der lokalen Übersichtsseite des Projekts, führte am 06.12.2026 der damalige Leiter einen echten Auftrag (diese Website) von der Planung bis zur Veröffentlichung; die Abnahme war grün.</li>
-<li>Erster Team-Auftrag am Mac am 07.12.2026: Umsetzung durch einen Claude-Unteragenten, Test- und Prüfrolle getrennt, Abnahme grün.</li>
+<li>Erster Team-Auftrag am Mac am 07.12.2026: Umsetzung durch einen Unteragenten des Leiters, Test- und Prüfrolle getrennt, Abnahme grün.</li>
 <li>Freigaben für Veröffentlichungen und wörtliche Freigaben vor Eingriffen am Proxmox-Server (09.12.2026). Prüfläufe und Schritte mit Administratorrechten in der Staging-Maschine startet der Inhaber selbst.</li>
 <li>Leitungswechsel: drei Probewechsel hin und zurück am 11.12.2026, ein echter Arbeitsauftrag mit Rollen unter Gemini, seit dem 12.12.2026 mehrere längere Leitungszeiten.</li>
 <li>Seit dem 20.12.2026 ist auch ein Claude-Modell über Programm und Abo von Google als Leiter erprobt. Diese Stufe taugt nur für kurze Zeit: Rund vier Minuten Leitung verbrauchten dort 8 Prozentpunkte des Wochenkontingents.</li>
@@ -219,10 +219,10 @@
 </ul>
 <p class="zwischen">Noch nicht erprobt</p>
 <ul class="punkte">
-<li>Verhalten bei einem Nutzungslimit unter einem gewechselten Leiter. „Leitungswechsel“ steht trotzdem auf „Fertig“; der Atlas vermerkt die Lücke.</li>
+<li>Verhalten bei einem Nutzungslimit unter Gemini oder einem anderen Nicht-Claude-Leiter. „Leitungswechsel“ steht trotzdem auf „Fertig“; der Atlas vermerkt die Lücke.</li>
 <li>Ein längerer Arbeitsauftrag auf der Notstufe.</li>
 <li>Unter Kimi: ein längerer Auftrag, angemeldete Kontoseiten im Browser und eine Übernahme durch die Reserven, während Kimi leitet.</li>
-<li>Ausweichmodell bei Nutzungssperre, am Pi und am Mac, mit Rückkehr zum Startmodell: gebaut und getestet, vom Inhaber am 21.12.2026 für fertig erklärt. Ein echter Fall ist noch nicht aufgetreten.</li>
+<li>Ausweichmodell bei Nutzungssperre (am Mac nur unter Leiter Claude sowie auf Reserve-Container und Pi), mit Rückkehr zum Startmodell: gebaut und getestet, vom Inhaber am 21.12.2026 für fertig erklärt. Ein echter Fall ist noch nicht aufgetreten.</li>
 </ul>
 <p class="zwischen">Bausteine mit Status (6)</p>
 <ul class="statusliste">
@@ -236,9 +236,9 @@
 <p class="zwischen">Verbindungen, die hier beginnen (11)</p>
 <ul class="statusliste">
 <li data-von="herdr" data-nach="fable"><span class="sl-name">Herdr · Sitzungen → Leiter</span> <span class="sl-gruppe">hostet die interaktive Sitzung</span> <span class="sl-status sl-fertig">Fertig</span></li>
-<li data-von="fable" data-nach="subagents"><span class="sl-name">Leiter ↔ Claude-Unteragenten (Umsetzung · Recherche · Test · Prüfung)</span> <span class="sl-gruppe">Delegation / Rückgabe · Test · Korrektur</span> <span class="sl-status sl-fertig">Fertig</span></li>
+<li data-von="fable" data-nach="subagents"><span class="sl-name">Leiter ↔ Unteragenten des Leiters (Umsetzung · Recherche · Test · Prüfung)</span> <span class="sl-gruppe">Delegation / Rückgabe · Test · Korrektur</span> <span class="sl-status sl-fertig">Fertig</span></li>
 <li data-von="owner" data-nach="leitungswechsel"><span class="sl-name">Freigabe durch den Inhaber → Leitungswechsel nach Wahl · nur im Abo</span> <span class="sl-gruppe">bestimmt den Leiter (Umschalter, nur im Terminal des Nutzers)</span> <span class="sl-status sl-fertig">Fertig</span></li>
-<li data-von="leitungswechsel" data-nach="fable"><span class="sl-name">Leitungswechsel nach Wahl · nur im Abo → Leiter</span> <span class="sl-gruppe">Grundstellung Opus 5.6, Wechsel erprobt</span> <span class="sl-status sl-fertig">Fertig</span></li>
+<li data-von="leitungswechsel" data-nach="fable"><span class="sl-name">Leitungswechsel nach Wahl · nur im Abo → Leiter</span> <span class="sl-gruppe">Grundstellung Gemini 4 Neon, Wechsel erprobt</span> <span class="sl-status sl-fertig">Fertig</span></li>
 <li data-von="register" data-nach="fable"><span class="sl-name">Auftragsregister je Standort ↔ Leiter</span> <span class="sl-gruppe">Wiederaufnahme / Schritte · Belege</span> <span class="sl-status sl-fertig">Fertig</span></li>
 <li data-von="fable" data-nach="fallback"><span class="sl-name">Leiter ↔ Ausweichmodell · Pi und Mac automatisch</span> <span class="sl-gruppe">Bei Sperre / Rückkehr nach Rücksetzung</span> <span class="sl-status sl-fertig">Fertig</span></li>
 <li data-von="fable" data-nach="routing"><span class="sl-name">Leiter ↔ Gratis-Katalog · Modelle von OpenCode / OpenRouter</span> <span class="sl-gruppe">Auftrag / Ergebnis · Beleg</span> <span class="sl-status sl-fertig">Fertig</span></li>
@@ -250,12 +250,12 @@
 </div>
 </details>
 <details class="bereich b3" id="bereich-3">
-<summary><span class="nr">3</span> <span class="bereich-name">Modelle und Rollen</span> <span class="bereich-satz">Wer die Arbeit macht: kostenlose Modelle, Claude, Astra nur für Fachfragen.</span></summary>
+<summary><span class="nr">3</span> <span class="bereich-name">Modelle und Rollen</span> <span class="bereich-satz">Wer die Arbeit macht: kostenlose Modelle, Unteragenten im Abo, Astra nur für Fachfragen.</span></summary>
 <div class="bereich-inhalt">
 <ul class="punkte">
-<li>Reihenfolge: zuerst kostenlose Modelle, dann Claude-Unteragenten über das bestehende Abo, Astra 6.3 nur für begründete Fachfragen.</li>
+<li>Reihenfolge: bei öffentlichen Aufgaben kostenlose Modelle bzw. die OpenRouter-Stufe mit fester Ausgabengrenze, dann Unteragenten des aktiven Leiters über das bestehende Abo, Astra 6.3 nur für begründete Fachfragen.</li>
 <li>Öffentliche Arbeitspakete gehen an den Gratis-Katalog. Er prüft jeden Morgen, welche kostenlosen Modelle erreichbar sind, und ordnet sie nach bisherigen Ergebnissen. Die Aufgabe geht an das beste verfügbare; fällt es aus, übernimmt das nächste. OpenCode läuft im Arbeits-Container; OpenRouter ist die zweite Quelle, nur über den Katalog, nie direkt vom Leiter, mit bezahlter Stufe samt fester Ausgabengrenze seit dem 18.12.2026.</li>
-<li>Nicht öffentliche Pakete setzen Claude-Unteragenten am Mac um. Sie testen und prüfen auch; die Prüfung macht eine andere Rolle als die Umsetzung.</li>
+<li>Nicht öffentliche Pakete setzen Unteragenten des aktiven Leiters am Mac um. Sie testen und prüfen auch; die Prüfung macht eine andere Rolle als die Umsetzung.</li>
 <li>Bezahlte Aufrufe an Astra laufen laut Regel nur über den Kostenwächter; ältere Direktwege werden nicht mehr benutzt. Er verlangt eine Reservierung vor jedem Versand, hat feste Grenzen und sperrt bei ungewissem Aufruf, überschrittener Grenze, fehlendem Ledger oder unbekanntem oder abgelaufenem Preis. Er betrifft Aufrufe von Rollen, nicht die Leitung.</li>
 </ul>
 <p class="zwischen">Belegt</p>
@@ -268,7 +268,7 @@
 </ul>
 <p class="zwischen">Bausteine mit Status (6)</p>
 <ul class="statusliste">
-<li data-baustein="subagents"><span class="sl-name">Claude-Unteragenten (Umsetzung · Recherche · Test · Prüfung)</span> <span class="sl-status sl-fertig">Fertig</span></li>
+<li data-baustein="subagents"><span class="sl-name">Unteragenten des Leiters (Umsetzung · Recherche · Test · Prüfung)</span> <span class="sl-status sl-fertig">Fertig</span></li>
 <li data-baustein="routing"><span class="sl-name">Gratis-Katalog · Modelle von OpenCode / OpenRouter</span> <span class="sl-status sl-fertig">Fertig</span></li>
 <li data-baustein="opencode"><span class="sl-name">OpenCode · kostenlose Modelle im Container</span> <span class="sl-status sl-fertig">Fertig</span></li>
 <li data-baustein="openrouter"><span class="sl-name">OpenRouter · externer Anbieter</span> <span class="sl-status sl-fertig">Fertig</span></li>
@@ -281,9 +281,9 @@
 <li data-von="routing" data-nach="openrouter"><span class="sl-name">Gratis-Katalog · Modelle von OpenCode / OpenRouter ↔ OpenRouter · externer Anbieter</span> <span class="sl-gruppe">Anfrage (nur öffentliche Inhalte) / Antwort</span> <span class="sl-status sl-fertig">Fertig</span></li>
 <li data-von="routing" data-nach="opencode"><span class="sl-name">Gratis-Katalog · Modelle von OpenCode / OpenRouter ↔ OpenCode · kostenlose Modelle im Container</span> <span class="sl-gruppe">Start mit gewähltem Modell / Ergebnis zurück</span> <span class="sl-status sl-fertig">Fertig</span></li>
 <li data-von="opencode" data-nach="workbench"><span class="sl-name">OpenCode · kostenlose Modelle im Container → Webwerkbank · Arbeits-Container</span> <span class="sl-gruppe">läuft im Container</span> <span class="sl-status sl-fertig">Fertig</span></li>
-<li data-von="subagents" data-nach="harness"><span class="sl-name">Claude-Unteragenten (Umsetzung · Recherche · Test · Prüfung) ↔ BrowserHarness · eigenes Profil</span> <span class="sl-gruppe">Browserbelege anfordern / Ergebnis · Belege</span> <span class="sl-status sl-reserve">Reserve (bei Bedarf)</span></li>
-<li data-von="subagents" data-nach="workbench"><span class="sl-name">Claude-Unteragenten (Umsetzung · Recherche · Test · Prüfung) ↔ Webwerkbank · Arbeits-Container</span> <span class="sl-gruppe">Browserprüfung / Ergebnis · Fotos</span> <span class="sl-status sl-fertig">Fertig</span></li>
-<li data-von="subagents" data-nach="chrome"><span class="sl-name">Claude-Unteragenten (Umsetzung · Recherche · Test · Prüfung) ↔ Chrome des Nutzers · Kontoseiten</span> <span class="sl-gruppe">Kontoseite lesen / Werte · Quelle</span> <span class="sl-status sl-fertig">Fertig</span></li>
+<li data-von="subagents" data-nach="harness"><span class="sl-name">Unteragenten des Leiters (Umsetzung · Recherche · Test · Prüfung) ↔ BrowserHarness · eigenes Profil</span> <span class="sl-gruppe">Browserbelege anfordern / Ergebnis · Belege</span> <span class="sl-status sl-reserve">Reserve (bei Bedarf)</span></li>
+<li data-von="subagents" data-nach="workbench"><span class="sl-name">Unteragenten des Leiters (Umsetzung · Recherche · Test · Prüfung) ↔ Webwerkbank · Arbeits-Container</span> <span class="sl-gruppe">Browserprüfung / Ergebnis · Fotos</span> <span class="sl-status sl-fertig">Fertig</span></li>
+<li data-von="subagents" data-nach="chrome"><span class="sl-name">Unteragenten des Leiters (Umsetzung · Recherche · Test · Prüfung) ↔ Chrome des Nutzers · Kontoseiten</span> <span class="sl-gruppe">Kontoseite lesen / Werte · Quelle</span> <span class="sl-status sl-fertig">Fertig</span></li>
 </ul>
 </div>
 </details>
@@ -293,12 +293,12 @@
 <ul class="punkte">
 <li>Die Werkbank ist ein abgeschotteter Container auf dem Proxmox-Server. Dort laufen die kostenlosen Modelle mit einem kleinen Arbeitsordner und die Browserprüfungen der Website. Er enthält keine Container-Software und baut keine Container.</li>
 <li>Angemeldete Kontoseiten liest ein Unteragent nur lesend im Chrome des Inhabers. Anmeldung oder Prüfung übernimmt der Inhaber selbst; Zugangsdaten und Cookies bleiben auf seinem Rechner. Der BrowserHarness ist nur Reserve und wird derzeit nicht gebraucht.</li>
-<li>Release-Kette (Reserve): Bau im isolierten Staging, Nachweise an das Blue Team, Prüfung, Freigabe nur für den geprüften Stand. Sie wird nur bei einem neuen Release gebraucht. Das Blue Team liest nur; die Prüfung im Alltag macht die Prüfungs-Rolle der Claude-Unteragenten.</li>
+<li>Release-Kette (Reserve): Bau im isolierten Staging, Nachweise an das Blue Team, Prüfung, Freigabe nur für den geprüften Stand. Sie wird nur bei einem neuen Release gebraucht. Das Blue Team liest nur; die Prüfung im Alltag macht die Prüfungs-Rolle der Unteragenten.</li>
 </ul>
 <p class="zwischen">Belegt</p>
 <ul class="punkte">
 <li>OpenCode lief am 09.12.2026 im Container.</li>
-<li>Browserprüfung der Website im Container: ein Lauf am 09.12.2026, von einem Claude-Unteragenten gestartet, Ergebnis und Fotos kamen zurück.</li>
+<li>Browserprüfung der Website im Container: ein Lauf am 09.12.2026, von einem Unteragenten des Leiters gestartet, Ergebnis und Fotos kamen zurück.</li>
 <li>Kontoseite: ein Lauf am 09.12.2026.</li>
 </ul>
 <p class="zwischen">Stand der Release-Kette</p>
@@ -358,8 +358,8 @@
 <div class="bereich-inhalt">
 <dl class="fragen">
 <div><dt>Was wird gesichert?</dt><dd>Mac, Raspberry Pi sowie Maschinen und Host-Konfiguration der Proxmox-Umgebung, soweit belegt.</dd></div>
-<div><dt>Wohin?</dt><dd>Auf eine externe Platte (Hauptsicherung, eigenes verschlüsseltes Archiv). Zusätzlich sichert der Backup-Server (PBS) die Maschinen des Proxmox-Servers; er ist die Grundlage der Wiederherstellungsprobe. Eine Zweitkopie außer Haus umfasst Mac und Raspberry Pi.</dd></div>
-<div><dt>Wie oft?</dt><dd>Externe Platte: auf einen wöchentlichen Lauf eingerichtet; der automatische Lauf vom 21.12.2026 lief vollständig durch. Backup-Server: wöchentlicher Sicherungsauftrag, darin Reserve-Container und Sprachassistent.</dd></div>
+<div><dt>Wohin?</dt><dd>Auf eine externe Platte (Hauptsicherung, eigenes verschlüsseltes Archiv). Zusätzlich sichert der Backup-Server (PBS) die Maschinen des Proxmox-Servers; er ist die Grundlage der Wiederherstellungsprobe. Seit dem 28.12.2026 legt er neue Sicherungen clientseitig verschlüsselt ab. Eine Zweitkopie außer Haus umfasst Mac und Raspberry Pi.</dd></div>
+<div><dt>Wie oft?</dt><dd>Externe Platte: auf einen wöchentlichen Lauf eingerichtet; die automatischen Läufe vom 21.12. und 28.12.2026 liefen vollständig durch. Backup-Server: wöchentlicher Sicherungsauftrag, darin Reserve-Container und Sprachassistent.</dd></div>
 <div><dt>Wie kommt es zurück?</dt><dd>Als Probe belegt: Mac am selben Rechner, Raspberry Pi auf eine zweite Karte, Proxmox einzelne Maschinen als abgeschottete Testkopie. Werkzeug für den Ernstfall ist die KI-Rettung (teilweise umgesetzt); der Prüflauf probt die Rückspielung der Staging-Maschine.</dd></div>
 </dl>
 <p class="zwischen">Was ist noch nie gelaufen oder nicht belegt?</p>
@@ -385,6 +385,7 @@
 <p class="zwischen">Belegt</p>
 <ul class="punkte">
 <li>Prüflauf am 09.12.2026 bestanden.</li>
+<li>Backup-Server: seit dem 28.12.2026 verschlüsselte Sicherungen; eine verschlüsselte Kopie eines Containers wurde zurückgespielt, gestartet und wieder entfernt.</li>
 <li>Am 22.12.2026 starteten vier Maschinen als Kopie ohne Netz (eine vom Backup-Server, drei aus dem externen Archiv; die virtuelle Maschine nur bis zum Startbildschirm), ohne ein Original zu ersetzen.</li>
 <li>Raspberry Pi: 31,7 GB bitgenau auf eine zweite Karte zurückgeschrieben, Probestart ohne Netz.</li>
 <li>Mac-App: an einer echten Pi-Karte erprobt; Mac-Daten im Testkonto nur mit dem Auftragsregister, vollständig nur mit künstlichen Testdaten.</li>
@@ -433,7 +434,7 @@
             <path class="kante kante-reserve" data-von="workbench" data-nach="security" data-text="Release-Nachweise (Regel)" data-status="Reserve (bei Bedarf)" d="M530.4,738 C530.4,789 773,789 773,840" marker-end="url(#pfeil-reserve)"/>
             <path class="kante kante-reserve" data-von="security" data-nach="proxmox" data-text="Releasefreigabe (Regel)" data-status="Reserve (bei Bedarf)" d="M773,938 C773,989 459,989 459,1040" marker-end="url(#pfeil-reserve)"/>
             <path class="kante kante-fertig" data-von="owner" data-nach="leitungswechsel" data-text="bestimmt den Leiter (Umschalter, nur im Terminal des Nutzers)" data-status="Fertig" d="M1212,889 L1218,889 Q1226,889 1226,881 L1226,297 Q1226,289 1218,289 L1212,289" marker-end="url(#pfeil-fertig)"/>
-            <path class="kante kante-fertig" data-von="leitungswechsel" data-nach="fable" data-text="Grundstellung Opus 5.6, Wechsel erprobt" data-status="Fertig" d="M962,289 L938,289 Q930,289 930,297 L930,402 Q930,410 922,410 L568,410 Q560,410 560,402 L560,338" marker-end="url(#pfeil-fertig)"/>
+            <path class="kante kante-fertig" data-von="leitungswechsel" data-nach="fable" data-text="Grundstellung Gemini 4 Neon, Wechsel erprobt" data-status="Fertig" d="M962,289 L938,289 Q930,289 930,297 L930,402 Q930,410 922,410 L568,410 Q560,410 560,402 L560,338" marker-end="url(#pfeil-fertig)"/>
             <path class="kante kante-fertig" data-von="mac" data-nach="reserve" data-text="Lebenszeichen · Pakete (erste Reserve)" data-status="Fertig" d="M20,120 L12,120 Q4,120 4,128 L4,1304 Q4,1312 12,1312 L334,1312" marker-end="url(#pfeil-fertig)"/>
             <path class="kante kante-fertig" data-von="reserve" data-nach="pi" data-text="Anspruch · Lebenszeichen" data-status="Fertig" d="M334,1262 L302,1262 Q294,1262 294,1254 L294,70 Q294,62 302,62 L334,62" marker-end="url(#pfeil-fertig)"/>
             <path class="kante kante-teil" data-von="rettung" data-nach="proxmox" data-text="Kopie ohne Netz / Ersetzen" data-status="Teilweise umgesetzt" d="M962,689 L922,689 Q914,689 914,697 L914,1014 Q914,1022 906,1022 L573,1022 Q565,1022 565,1030 L565,1040" marker-end="url(#pfeil-teil)"/>
@@ -498,7 +499,7 @@
             <text class="kb kb-fertig" x="1012" y="574">Inhalte) / Antwort</text>
             <text class="kb kb-fertig" x="1082" y="690">bestimmt den Leiter (Umschalter,</text>
             <text class="kb kb-fertig" x="1082" y="706">nur im Terminal des Nutzers)</text>
-            <text class="kb kb-fertig" x="975" y="372">Grundstellung Opus 5.6, Wechsel erprobt</text>
+            <text class="kb kb-fertig" x="975" y="372">Grundstellung Gemini 4 Neon, Wechsel erprobt</text>
             <text class="kb kb-fertig" x="792" y="1214">wöchentlich gesichert</text>
             <text class="kb kb-fertig" x="930" y="1232">zeigt beim Sprechen</text>
             <text class="kb kb-fertig" x="620" y="756">Pflege über Aufträge</text>
@@ -516,7 +517,7 @@
             <g class="knoten knoten-fertig b2" data-baustein="fable" data-gruppe="Leitung und Freigabe" data-name="Leiter" data-status="Fertig" transform="translate(334,240)"><rect class="flaeche" width="250" height="98" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="72" rx="2"/><text class="gruppe" x="18" y="25">2 · Leitung</text><text class="name" x="18" y="52">Leiter</text><circle class="lampe" cx="22" cy="77" r="4"/><text class="status" x="33" y="82">Fertig</text></g>
             <g class="knoten knoten-fertig b2" data-baustein="leitungswechsel" data-gruppe="Leitung und Freigabe" data-name="Leitungswechsel nach Wahl · nur im Abo" data-status="Fertig" transform="translate(962,240)"><rect class="flaeche" width="250" height="98" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="72" rx="2"/><text class="gruppe" x="18" y="25">2 · Leitung</text><text class="name" x="18" y="46">Leitungswechsel nach Wahl</text><text class="name" x="18" y="64">· nur im Abo</text><circle class="lampe" cx="22" cy="83" r="4"/><text class="status" x="33" y="88">Fertig</text></g>
             <g class="knoten knoten-fertig b2" data-baustein="fallback" data-gruppe="Leitung und Freigabe" data-name="Ausweichmodell · Pi und Mac automatisch" data-status="Fertig" transform="translate(648,240)"><rect class="flaeche" width="250" height="98" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="72" rx="2"/><text class="gruppe" x="18" y="25">2 · Leitung</text><text class="name" x="18" y="46">Ausweichmodell · Pi</text><text class="name" x="18" y="64">und Mac automatisch</text><circle class="lampe" cx="22" cy="83" r="4"/><text class="status" x="33" y="88">Fertig</text></g>
-            <g class="knoten knoten-fertig b3" data-baustein="subagents" data-gruppe="Modelle und Rollen" data-name="Claude-Unteragenten (Umsetzung · Recherche · Test · Prüfung)" data-status="Fertig" transform="translate(20,440)"><rect class="flaeche" width="250" height="98" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="72" rx="2"/><text class="gruppe" x="18" y="25">3 · Modelle</text><text class="name" x="18" y="41">Claude-Unteragenten</text><text class="name" x="18" y="56">(Umsetzung · Recherche ·</text><text class="name" x="18" y="71">Test · Prüfung)</text><circle class="lampe" cx="22" cy="88" r="4"/><text class="status" x="33" y="93">Fertig</text></g>
+            <g class="knoten knoten-fertig b3" data-baustein="subagents" data-gruppe="Modelle und Rollen" data-name="Unteragenten des Leiters (Umsetzung · Recherche · Test · Prüfung)" data-status="Fertig" transform="translate(20,440)"><rect class="flaeche" width="250" height="98" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="72" rx="2"/><text class="gruppe" x="18" y="25">3 · Modelle</text><text class="name" x="18" y="41">Unteragenten des Leiters</text><text class="name" x="18" y="56">(Umsetzung · Recherche ·</text><text class="name" x="18" y="71">Test · Prüfung)</text><circle class="lampe" cx="22" cy="88" r="4"/><text class="status" x="33" y="93">Fertig</text></g>
             <g class="knoten knoten-fertig b3" data-baustein="opencode" data-gruppe="Modelle und Rollen" data-name="OpenCode · kostenlose Modelle im Container" data-status="Fertig" transform="translate(334,440)"><rect class="flaeche" width="250" height="98" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="72" rx="2"/><text class="gruppe" x="18" y="25">3 · Modelle</text><text class="name" x="18" y="46">OpenCode · kostenlose</text><text class="name" x="18" y="64">Modelle im Container</text><circle class="lampe" cx="22" cy="83" r="4"/><text class="status" x="33" y="88">Fertig</text></g>
             <g class="knoten knoten-fertig b3" data-baustein="routing" data-gruppe="Modelle und Rollen" data-name="Gratis-Katalog · Modelle von OpenCode / OpenRouter" data-status="Fertig" transform="translate(648,440)"><rect class="flaeche" width="250" height="98" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="72" rx="2"/><text class="gruppe" x="18" y="25">3 · Modelle</text><text class="name" x="18" y="46">Gratis-Katalog · Modelle</text><text class="name" x="18" y="64">von OpenCode / OpenRouter</text><circle class="lampe" cx="22" cy="83" r="4"/><text class="status" x="33" y="88">Fertig</text></g>
             <g class="knoten knoten-fertig b4" data-baustein="chrome" data-gruppe="Browser und Testumgebung" data-name="Chrome des Nutzers · Kontoseiten" data-status="Fertig" transform="translate(20,640)"><rect class="flaeche" width="250" height="98" rx="12"/><rect class="streifen" x="0" y="13" width="4" height="72" rx="2"/><text class="gruppe" x="18" y="25">4 · Testumgebung</text><text class="name" x="18" y="46">Chrome des Nutzers ·</text><text class="name" x="18" y="64">Kontoseiten</text><circle class="lampe" cx="22" cy="83" r="4"/><text class="status" x="33" y="88">Fertig</text></g>
@@ -568,7 +569,7 @@
               <li><strong>Belege statt Behauptungen</strong> Der Atlas erzeugt seine Anzeige aus dem Auftragsregister und aus Belegdateien. Ein Baustein wird nur „Fertig“, wenn ein Beleg dazu vorliegt oder der Inhaber ihn ausdrücklich für fertig erklärt; dann ist das so ausgewiesen. Es gibt vier Statusklassen (Fertig, Teilweise umgesetzt, Blockiert, Geplant), dazu „Beleg veraltet“ und „Reserve (bei Bedarf)“ für Bausteine, die derzeit nicht gebraucht werden oder nur als Regel festgelegt sind.</li>
               <li><strong>Aktualisiert sich selbst</strong> Ein kleiner Dienst auf dem Rechner des Inhabers bemerkt geänderte Quellen und erzeugt die Ansicht neu. Ein geöffneter Browser lädt den neuen Stand automatisch.</li>
               <li><strong>Nur lokal</strong> Der Atlas läuft nur lokal und ist nicht aus dem Internet erreichbar.</li>
-              <li><strong>539 automatische Tests</strong> für den Atlas (Stand 23.12.2026).</li>
+              <li><strong>543 automatische Tests</strong> für den Atlas (Stand 28.12.2026).</li>
             </ul>
           </section>
 <section aria-labelledby="weiteres">

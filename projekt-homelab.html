@@ -40,7 +40,7 @@
         </ul>
         <dl class="kurzfassung">
           <div><dt>Aufbau</dt><dd>Ein Mini-PC als Virtualisierungsserver mit Proxmox VE 9, darauf derzeit 11 virtuelle Maschinen und 5 Container; weitere kommen hinzu. Dazu ein Raspberry Pi als Steuerknoten für die KI-Aufträge. Bei einem Ausfall des Macs übernimmt zuerst ein Reserve-Container auf dem Server, der Pi ist die zweite Reserve (in Proben mit angehaltenen Lebenszeichen belegt; ein echter Ausfall wurde nicht beobachtet).</dd></div>
-          <div><dt>Sicherung</dt><dd>Zwei Wege: Proxmox Backup Server mit einem wöchentlich eingerichteten Sicherungslauf der KI-Gäste, mit Aufbewahrung und Bereinigung, und zusätzlich ein verschlüsseltes Archiv mit Aufbewahrungsregel auf einer externen Festplatte.</dd></div>
+          <div><dt>Sicherung</dt><dd>Zwei Wege: Proxmox Backup Server mit einem wöchentlich eingerichteten Sicherungslauf der KI-Gäste, mit Aufbewahrung und Bereinigung, und zusätzlich ein verschlüsseltes Archiv mit Aufbewahrungsregel auf einer externen Festplatte. Der Proxmox Backup Server legt neue Sicherungen seit dem 28.12.2026 clientseitig verschlüsselt ab; eine verschlüsselte Container-Sicherung wurde im Probelauf erfolgreich zurückgespielt, gestartet und wieder entfernt.</dd></div>
           <div><dt>Wiederherstellung</dt><dd>Praktisch erprobt (Dezember 2026): ein Container, eine virtuelle Maschine und die Systemkarte des Raspberry Pi.</dd></div>
         </dl>
         <p class="hinweis">Adressen und Hostnamen der Umgebung werden auf dieser Seite nicht genannt.</p>
@@ -131,13 +131,13 @@
             <h2 id="sicherung">Sicherung und Wiederherstellung</h2>
             <p>Gesichert wird auf zwei Wegen.</p>
             <ol class="wege">
-              <li><strong>Proxmox Backup Server</strong> Wöchentlicher Sicherungslauf der KI-Gäste, sonntags früh eingerichtet, mit Aufbewahrung; die automatische Bereinigung älterer Stände ist eingerichtet. Ein Lauf im Dezember 2026 sicherte zwei virtuelle Maschinen und zwei Container in rund 10 Minuten, inkrementell.</li>
+              <li><strong>Proxmox Backup Server</strong> Wöchentlicher Sicherungslauf der KI-Gäste, sonntags früh eingerichtet, mit Aufbewahrung; die automatische Bereinigung älterer Stände ist eingerichtet. Ein Lauf im Dezember 2026 sicherte zwei virtuelle Maschinen und zwei Container in rund 10 Minuten, inkrementell. Neue Sicherungen legt der Server seit dem 28.12.2026 clientseitig verschlüsselt ab.</li>
               <li><strong>Verschlüsseltes Archiv (restic)</strong> Zusätzlich auf einer externen Festplatte, für Mac, Raspberry Pi und ausgewählte Proxmox-Gäste. Eine Aufbewahrungsregel für mehrere wöchentliche und monatliche Stände ist eingerichtet; Konfigurationsstände und das Abbild des Raspberry Pi sind von der Bereinigung ausgenommen. Der Schlüssel liegt im Schlüsselbund und nicht neben der Sicherung.</li>
             </ol>
             <p>Jede Sicherung eines Proxmox-Gasts ins externe Archiv wird per Prüfsumme gegen das Original auf dem Server nachgewiesen.</p>
             <h3>Wiederherstellung praktisch erprobt (Dezember 2026)</h3>
             <ul class="belege">
-              <li><strong>Container</strong> Ein Container vollständig zurückgespielt.</li>
+              <li><strong>Container</strong> Ein Container vollständig zurückgespielt. Eine verschlüsselte Container-Sicherung wurde im Probelauf erfolgreich zurückgespielt, gestartet und wieder entfernt.</li>
               <li><strong>Virtuelle Maschine</strong> Eine virtuelle Maschine aus der Sicherung bis zur Anmeldung gestartet.</li>
               <li><strong>31,7 GB</strong> Die Systemkarte des Raspberry Pi bitgenau zurückgeschrieben, Gleichheit per SHA-256; der Pi startete davon (Probestart ohne Netz).</li>
             </ul>

@@ -338,6 +338,7 @@ main { display: block; padding-bottom: clamp(4rem, 9vw, 8rem); overflow-x: clip;
 
 /* ---------- Startseite: hervorgehobenes Videoprojekt ---------- */
 .video-karte { position: relative; margin: 0 0 1rem; border: 1px solid var(--akzent-rand); border-radius: calc(var(--radius) + 4px); background-color: var(--ebene-1); box-shadow: 0 30px 80px -40px var(--schatten), 0 0 0 6px var(--schein-ring); overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr); }
+.kacheln + .video-karte { margin-top: 1rem; margin-bottom: 0; }
 .video-karte:hover { border-color: var(--akzent); }
 .video-karte:focus-within { border-color: var(--warm); }
 .video-karte-bild { position: relative; display: block; min-width: 0; background-color: var(--ebene-2); }
