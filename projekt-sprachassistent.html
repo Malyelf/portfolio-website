@@ -43,7 +43,7 @@
           <div><dt>Lösung</dt><dd>Er läuft in einem Linux-Container auf einem Proxmox-Server und steuert den Fernseher über Home Assistant. Die Sprachverarbeitung übernimmt wahlweise ein Echtzeit-Sprachmodell von Google (Gemini Live) oder von OpenAI (Realtime).</dd></div>
           <div><dt>Ergebnis</dt><dd>Der Assistent ist bei mir zu Hause im Einsatz. Er ist für den eigenen Haushalt gebaut und kein Produkt für andere.</dd></div>
         </dl>
-        <p class="hinweis">Was noch nicht systematisch gemessen ist, steht unten unter <a href="#stand">Stand und offene Punkte</a>.</p>
+        <p class="hinweis">Noch nicht systematisch gemessene Punkte sind unten aufgeführt unter <a href="#stand">Stand und offene Punkte</a>.</p>
       </div>
         <section class="einsatz" aria-labelledby="einsatz">
           <h2 id="einsatz">Im Einsatz</h2>
@@ -112,7 +112,7 @@
           <nav class="verzeichnis-innen" aria-label="Inhalt dieser Seite">
             <p class="etikett">Auf dieser Seite</p>
             <ol>
-              <li><a href="#nutzen">Was man damit tun kann</a></li>
+              <li><a href="#nutzen">Funktionsumfang</a></li>
               <li><a href="#ablauf">Wie es funktioniert</a></li>
               <li><a href="#entscheidungen">Technische Entscheidungen und Gründe</a></li>
               <li><a href="#sicherheit">Sicherheit und Kostenkontrolle</a></li>
@@ -124,7 +124,7 @@
         </aside>
         <div class="lesespalte">
           <section aria-labelledby="nutzen">
-            <h2 id="nutzen">Was man damit tun kann</h2>
+            <h2 id="nutzen">Funktionsumfang</h2>
             <p>Die Beispiele gelten für beide Sprachmodelle; die Gemini-Variante nutzt dieselben Werkzeuge, Prüfungen und Grenzen wie die OpenAI-Variante.</p>
             <ul>
               <li><strong>Wiedergabe:</strong> „Pause“, „Weiter“, „Stopp“, „Starte“. Die Wörter wirken appübergreifend; live geprüft sind nur Plex und YouTube.</li>
@@ -141,7 +141,7 @@
             <p>Aufgaben, die über die festen Fernseher-Werkzeuge hinausgehen (etwa Menüs, Titel wählen oder Texteingabe), gehen als Auftrag an einen „Kopf“: einen zweiten, stärkeren KI-Agenten. Zuerst wird Claude Code angesprochen; steht dieser Weg nicht zur Verfügung, übernimmt Codex.</p>
             <p>Über den Kopf kann der Assistent auch bei der Untersuchung des Heimnetzes helfen, zum Beispiel Zustände und Fehler von Geräten und Diensten abfragen und erklären. Dafür gilt eine feste Regel: Diagnose geschieht direkt, Änderungen an Netz und Servern erst nach einer kurzen gesprochenen Bestätigung.</p>
             <h3>Ein- und Ausschalten am Fernseher</h3>
-            <p>Auf dem Fernseher liegt eine kleine eigene App. Sie zeigt, ob der Assistent aus ist, startet oder läuft, und hat eine einzige Schaltfläche: „Starten“ oder „Beenden“. Nach dem Starten schließt sie sich von selbst, damit sie das Fernsehbild nicht verdeckt. So lässt sich der Assistent mit der Fernbedienung ein- und ausschalten, ohne dass ein Rechner nötig ist.</p>
+            <p>Auf dem Fernseher ist eine kleine eigene App installiert. Sie zeigt, ob der Assistent aus ist, startet oder läuft, und hat eine einzige Schaltfläche: „Starten“ oder „Beenden“. Nach dem Starten schließt sie sich von selbst, damit sie das Fernsehbild nicht verdeckt. So lässt sich der Assistent mit der Fernbedienung ein- und ausschalten, ohne dass ein Rechner nötig ist.</p>
             <p>Die Bedienung ohne Sprache, ein Fernbedienungs-Dashboard in Home Assistant, hat eine eigene Seite: <a href="projekt-lg-control-center.html">LG-TV-Control-Center</a>.</p>
           </section>
               <section aria-labelledby="ablauf">
@@ -178,10 +178,10 @@
             <h2 id="entscheidungen">Technische Entscheidungen und Gründe</h2>
             <ul>
               <li><strong>Zwei Sprachmodelle, eine Brücke.</strong> Gemini ist als zweiter, umschaltbarer Sprachteil gebaut. Die OpenAI-Variante verhält sich wie vorher; ohne Gemini-Einstellung wird die Brücke nicht geladen.</li>
-              <li><strong>Suche live statt über einen zweiten Agenten.</strong> Die Suche über Claude Code dauerte 11 bis 21 Sekunden und war zu lang. Live sind es rund 2 Sekunden bis zum ersten Ton.</li>
+              <li><strong>Suche live statt über einen zweiten Agenten.</strong> Die Suche über Claude Code dauerte 11 bis 21 Sekunden und war damit zu langsam. Live sind es rund 2 Sekunden bis zum ersten Ton.</li>
               <li><strong>Das Ziel „etwa 1 Sekunde“ ist nicht erreichbar.</strong> Der Server erkennt das Satzende erst 1,2 bis 1,3 Sekunden nach dem letzten Wort. Eine kürzere Sprechpause brachte kaum Gewinn bei höherem Abschneide-Risiko und wurde nicht übernommen.</li>
-              <li><strong>Stets ein Werkzeugaufruf als erste Reaktion.</strong> Anlass: Das kleine Sprachmodell redete zu lang, und der Assistent sollte aus dem Zusammenhang handeln. Bei OpenAI ist das eine Einstellung der Schnittstelle, bei Gemini bildet die Brücke es nach.</li>
-              <li><strong>Fernsehbefehle wortlos und sofort,</strong> Rückfrage nur für alles andere. Das war eine Entscheidung nach dem ersten echten Gespräch.</li>
+              <li><strong>Stets ein Werkzeugaufruf als erste Reaktion.</strong> Anlass: Das kleine Sprachmodell antwortete zu ausführlich, und der Assistent sollte aus dem Zusammenhang handeln. Bei OpenAI ist das eine Einstellung der Schnittstelle, bei Gemini bildet die Brücke es nach.</li>
+              <li><strong>Fernsehbefehle wortlos und sofort,</strong> Rückfrage nur für alles andere. Diese Entscheidung fiel nach dem ersten echten Gespräch.</li>
               <li><strong>Echo-Behandlung.</strong> Das Mikrofon wird zurückgehalten, solange die Antwort hörbar ist. Überschreitet der Pegel eine Schwelle, wird die Ausgabe sofort gestoppt (Unterbrechen durch Hineinsprechen). Die Standardwerte sind angenommen, nicht im Raum gemessen.</li>
               <li><strong>Eine abgelehnte oder nicht mögliche Ausgabe am Fernseher beendet die Sitzung nicht.</strong> Die Antwort kommt dann über das Headset.</li>
             </ul>
@@ -201,7 +201,7 @@
               <li><strong>Kaufen, Leihen und Abonnieren</strong> lösen nie einen Abspielbefehl aus, sondern nur eine Rückfrage.</li>
               <li><strong>Rückfrage vor heiklen Eingriffen.</strong> Aufträge an den Kopf starten sofort, außer bei einer geschützten Maßnahme (Kosten, E-Mail-Versand, Löschen, Installieren, Änderungen an Netzwerk und Servern, Konten und Rechte). Dann spricht der Assistent die Maßnahme aus, und es gilt erst ein gesprochenes oder getipptes Ja, das nur nach einer neuen Äußerung und einer eindeutigen Mitschrift akzeptiert wird.</li>
               <li>Auch den Zugriff auf E-Mails nutzt der Assistent nur im Rahmen der Freigaben des Inhabers.</li>
-              <li><strong>Eingeschränkter Kopf.</strong> Claude Code läuft in einem Modus, der alles verweigert, was eine Rückfrage bräuchte. Dazu kommen eine Liste verbotener Optionen, Schreibrechte nur im Projektordner, eine Sperre für Verzeichnisse mit Zugangsdaten und eine Shell nur in einer Sandbox oder über eine feste Positivliste von Befehlsanfängen. Ehrliche Grenze: Ein Skript aus der Direktliste läuft unbeschränkt; die Direktliste ist die eigentliche Vertrauensgrenze.</li>
+              <li><strong>Eingeschränkter Kopf.</strong> Claude Code läuft in einem Modus, der alles verweigert, was eine Rückfrage bräuchte. Dazu kommen eine Liste verbotener Optionen, Schreibrechte nur im Projektordner, eine Sperre für Verzeichnisse mit Zugangsdaten und eine Shell nur in einer Sandbox oder über eine feste Positivliste von Befehlsanfängen. Grenze dieses Schutzes: Ein Skript aus der Direktliste läuft unbeschränkt; die Direktliste ist die eigentliche Vertrauensgrenze.</li>
               <li><strong>Geschützte Regeln.</strong> Die Verhaltensregeln und die Konfiguration des Assistenten sind Dateien, die der Assistent selbst nicht ändern kann. Regeln lassen sich also nicht per Sprache umschreiben.</li>
               <li><strong>Schalter mit nur drei Befehlen.</strong> Die App am Fernseher spricht mit einem kleinen Schalterdienst im Container. Er kennt genau drei Befehle (Zustand abfragen, starten, beenden), nimmt Anfragen nur vom Fernseher und nur mit einem geheimen Schlüssel an und kann nichts anderes als den Assistenten starten und beenden.</li>
               <li><strong>Zugangsdaten</strong> liegen in einer Datei mit eng gesetzten Rechten. Der Client verweigert den Start bei falschen Rechten und gibt den Schlüssel nie aus.</li>

@@ -64,7 +64,7 @@
 <blockquote class="leitsatz" id="arbeitsweise">
 <p>Die KI agiert autonom innerhalb definierter Sicherheits- und Governance-Richtlinien. Menschliche Freigaben sind für alle kritischen Aktionen erforderlich – insbesondere für externe Veröffentlichungen, systemrelevante Änderungen und finanzielle Verpflichtungen. Budget- und Kostenlimits sind verbindlich vorgegeben und werden technisch durchgesetzt.</p>
 </blockquote>
-<p><strong>Offen gesagt:</strong> Ziel und Architektur stammen vom Inhaber, die Umsetzung ist KI-gestützt.</p>
+<p><strong>Rollenverteilung:</strong> Ziel und Architektur stammen vom Inhaber, die Umsetzung ist KI-gestützt.</p>
 <p>Stark vereinfacht in sieben Schritten:</p>
 <ol class="kette">
 <li><span class="kette-titel">Auftrag</span> <span class="kette-text">kommt vom Inhaber</span> <a class="kette-bereich b2" href="#bereich-2">Bereich 2<span class="nur-vorlesen">: Leitung und Freigabe</span></a></li>
@@ -213,8 +213,8 @@
 <li>Erster Team-Auftrag am Mac am 07.12.2026: Umsetzung durch einen Unteragenten des Leiters, Test- und Prüfrolle getrennt, Abnahme grün.</li>
 <li>Freigaben für Veröffentlichungen und wörtliche Freigaben vor Eingriffen am Proxmox-Server (09.12.2026). Prüfläufe und Schritte mit Administratorrechten in der Staging-Maschine startet der Inhaber selbst.</li>
 <li>Leitungswechsel: drei Probewechsel hin und zurück am 11.12.2026, ein echter Arbeitsauftrag mit Rollen unter Gemini, seit dem 12.12.2026 mehrere längere Leitungszeiten.</li>
-<li>Seit dem 20.12.2026 ist auch ein Claude-Modell über Programm und Abo von Google als Leiter erprobt. Diese Stufe taugt nur für kurze Zeit: Rund vier Minuten Leitung verbrauchten dort 8 Prozentpunkte des Wochenkontingents.</li>
-<li>Am 27.12.2026 kam Kimi dazu. Es ist als Leiter bisher nur in einer kurzen Probe erprobt: Start, Register, Rollen für Umsetzung und Prüfung, Ablehnung eines nicht erlaubten Modellaufrufs.</li>
+<li>Seit dem 20.12.2026 ist auch ein Claude-Modell über Programm und Abo von Google als Leiter erprobt. Diese Stufe eignet sich nur für kurze Zeit: Rund vier Minuten Leitung verbrauchten dort 8 Prozentpunkte des Wochenkontingents.</li>
+<li>Am 27.12.2026 kam Kimi hinzu. Als Leiter ist es bisher nur in einer kurzen Probe erprobt: Start, Register, Rollen für Umsetzung und Prüfung, Ablehnung eines nicht erlaubten Modellaufrufs.</li>
 <li>Herdr zuletzt beobachtet am 22.12.2026.</li>
 </ul>
 <p class="zwischen">Noch nicht erprobt</p>
@@ -292,8 +292,8 @@
 <div class="bereich-inhalt">
 <ul class="punkte">
 <li>Die Werkbank ist ein abgeschotteter Container auf dem Proxmox-Server. Dort laufen die kostenlosen Modelle mit einem kleinen Arbeitsordner und die Browserprüfungen der Website. Er enthält keine Container-Software und baut keine Container.</li>
-<li>Angemeldete Kontoseiten liest ein Unteragent nur lesend im Chrome des Inhabers. Anmeldung oder Prüfung übernimmt der Inhaber selbst; Zugangsdaten und Cookies bleiben auf seinem Rechner. Der BrowserHarness ist nur Reserve und wird derzeit nicht gebraucht.</li>
-<li>Release-Kette (Reserve): Bau im isolierten Staging, Nachweise an das Blue Team, Prüfung, Freigabe nur für den geprüften Stand. Sie wird nur bei einem neuen Release gebraucht. Das Blue Team liest nur; die Prüfung im Alltag macht die Prüfungs-Rolle der Unteragenten.</li>
+<li>Angemeldete Kontoseiten liest ein Unteragent nur lesend im Chrome des Inhabers. Anmeldung oder Prüfung übernimmt der Inhaber selbst; Zugangsdaten und Cookies bleiben auf seinem Rechner. Der BrowserHarness ist nur Reserve und wird derzeit nicht benötigt.</li>
+<li>Release-Kette (Reserve): Bau im isolierten Staging, Nachweise an das Blue Team, Prüfung, Freigabe nur für den geprüften Stand. Sie wird nur bei einem neuen Release benötigt. Das Blue Team liest nur; die Prüfung im Alltag macht die Prüfungs-Rolle der Unteragenten.</li>
 </ul>
 <p class="zwischen">Belegt</p>
 <ul class="punkte">
@@ -354,15 +354,15 @@
 </div>
 </details>
 <details class="bereich b6" id="bereich-6">
-<summary><span class="nr">6</span> <span class="bereich-name">Sicherung und Wiederherstellung</span> <span class="bereich-satz">Was wird gesichert, wohin, wie kommt es zurück, und was ist noch nie gelaufen?</span></summary>
+<summary><span class="nr">6</span> <span class="bereich-name">Sicherung und Wiederherstellung</span> <span class="bereich-satz">Was wird gesichert, wohin, wie wird es wiederhergestellt, und was wurde noch nie durchgeführt?</span></summary>
 <div class="bereich-inhalt">
 <dl class="fragen">
 <div><dt>Was wird gesichert?</dt><dd>Mac, Raspberry Pi sowie Maschinen und Host-Konfiguration der Proxmox-Umgebung, soweit belegt.</dd></div>
 <div><dt>Wohin?</dt><dd>Auf eine externe Platte (Hauptsicherung, eigenes verschlüsseltes Archiv). Zusätzlich sichert der Backup-Server (PBS) die Maschinen des Proxmox-Servers; er ist die Grundlage der Wiederherstellungsprobe. Seit dem 28.12.2026 legt er neue Sicherungen clientseitig verschlüsselt ab. Eine Zweitkopie außer Haus umfasst Mac und Raspberry Pi.</dd></div>
 <div><dt>Wie oft?</dt><dd>Externe Platte: auf einen wöchentlichen Lauf eingerichtet; die automatischen Läufe vom 21.12. und 28.12.2026 liefen vollständig durch. Backup-Server: wöchentlicher Sicherungsauftrag, darin Reserve-Container und Sprachassistent.</dd></div>
-<div><dt>Wie kommt es zurück?</dt><dd>Als Probe belegt: Mac am selben Rechner, Raspberry Pi auf eine zweite Karte, Proxmox einzelne Maschinen als abgeschottete Testkopie. Werkzeug für den Ernstfall ist die KI-Rettung (teilweise umgesetzt); der Prüflauf probt die Rückspielung der Staging-Maschine.</dd></div>
+<div><dt>Wie wird wiederhergestellt?</dt><dd>Als Probe belegt: Mac am selben Rechner, Raspberry Pi auf eine zweite Karte, Proxmox einzelne Maschinen als abgeschottete Testkopie. Werkzeug für den Ernstfall ist die KI-Rettung (teilweise umgesetzt); der Prüflauf probt die Rückspielung der Staging-Maschine.</dd></div>
 </dl>
-<p class="zwischen">Was ist noch nie gelaufen oder nicht belegt?</p>
+<p class="zwischen">Was wurde noch nie durchgeführt oder ist nicht belegt?</p>
 <ul class="punkte">
 <li>Ein echtes Ersetzen eines Originals (erprobt nur an Wegwerf-Maschinen).</li>
 <li>Die Rückholung auf einem neuen Mac.</li>
@@ -374,7 +374,7 @@
 <p class="zwischen">KI-Rettung (teilweise umgesetzt)</p>
 <ul class="punkte">
 <li>Ein eigenes Werkzeug am Mac für den Ernstfall. Im Terminal stellte es am 22.12.2026 vier ausgewählte Maschinen des Proxmox-Servers aus der Sicherung als Kopie ohne Netz bereit, ohne das Original zu verändern.</li>
-<li>Ein Original ersetzen, mit Vorabsicherung und Rückweg, kann es für zwei davon; ein echtes Ersetzen ist noch nie gelaufen.</li>
+<li>Ein Original ersetzen, mit Vorabsicherung und Rückweg, kann es für zwei davon; ein echtes Ersetzen wurde noch nie durchgeführt.</li>
 <li>Eine Mac-App holt die Daten des Macs zurück und beschreibt eine neue Karte für den Raspberry Pi.</li>
 </ul>
 <p class="zwischen">Wiederherstellungs-Prüflauf</p>
@@ -410,7 +410,7 @@
 <details class="textfassung vollskizze" id="vollskizze">
 <summary>Vollständige technische Skizze (26 Bausteine, 36 Verbindungen)</summary>
 <div class="vollskizze-inhalt">
-<p>Man liest sie von oben nach unten, beginnend beim orangefarbenen Punkt „Start“ am Mac. Streifen und Etikett eines Bausteins zeigen den Bereich, Lampe und Rahmen den Status.</p>
+<p>Die Skizze wird von oben nach unten gelesen, beginnend beim orangefarbenen Punkt „Start“ am Mac. Streifen und Etikett eines Bausteins zeigen den Bereich, Lampe und Rahmen den Status.</p>
 <div class="grafikrahmen" role="region" aria-label="Architektur-Grafik, bei schmalem Bildschirm seitlich verschiebbar" tabindex="0">
             <svg class="arch" viewBox="-36 -40 1316 1410" role="img" aria-labelledby="arch-titel arch-beschr">
             <title id="arch-titel">KI-Agenten-Infrastruktur: Ist und offene Integrationen</title>
@@ -564,7 +564,7 @@
               <p class="bindung-band"><span>SHA-256</span></p>
               <p class="bindung-kasten"><span class="kette-titel">Geprüfte Fassung</span> <span class="kette-text">Bei einer Änderung hält der Atlas an, bis sie geprüft und ausdrücklich übernommen ist. Bei fehlerhaften Quellen bleibt die letzte gültige Ansicht stehen</span></p>
             </div>
-            <h3>Was ihn besonders macht</h3>
+            <h3>Besondere Merkmale</h3>
             <ul class="belege">
               <li><strong>Belege statt Behauptungen</strong> Der Atlas erzeugt seine Anzeige aus dem Auftragsregister und aus Belegdateien. Ein Baustein wird nur „Fertig“, wenn ein Beleg dazu vorliegt oder der Inhaber ihn ausdrücklich für fertig erklärt; dann ist das so ausgewiesen. Es gibt vier Statusklassen (Fertig, Teilweise umgesetzt, Blockiert, Geplant), dazu „Beleg veraltet“ und „Reserve (bei Bedarf)“ für Bausteine, die derzeit nicht gebraucht werden oder nur als Regel festgelegt sind.</li>
               <li><strong>Aktualisiert sich selbst</strong> Ein kleiner Dienst auf dem Rechner des Inhabers bemerkt geänderte Quellen und erzeugt die Ansicht neu. Ein geöffneter Browser lädt den neuen Stand automatisch.</li>
