@@ -8,7 +8,7 @@ Persönliche Portfolio- und Bewerbungsseite: https://marcinsgeekom.de
 - Sprachassistent als TV-Fernbedienung: Hört auf Deutsch zu, antwortet und bedient einen LG-Fernseher mit webOS.
 - KI-Agenten-Infrastruktur (Referenzprojekt): Selbst gebaute Infrastruktur, in der KI-Agenten Aufträge planen, ausführen und prüfen lassen.
 - LG-TV-Control-Center: Fernbedienung für einen LG-Fernseher mit webOS als eigenes Dashboard in Home Assistant.
-- Website für einen Auftraggeber: aus dem Bereich Mode und Lifestyle, statische Seiten auf Deutsch und Englisch mit eigener Domain.
+- Website für meinen Bruder: aus dem Bereich Mode und Lifestyle, statische Seiten auf Deutsch und Englisch mit eigener Domain.
 - HomeLab: Proxmox, Proxmox Backup Server (PBS), virtuelle Maschinen und Container. Eigene Heimumgebung für Betrieb, Sicherung und Wiederherstellung.
 - Isolierte Testumgebung für eine Fachanwendung (IHK-Abschlussprojekt, 03/2026): Isolierte, dokumentierte Testumgebung mit Netzzonierung, Active Directory, Reverse Proxy, Applikationsserver und Backup mit nachgewiesener Wiederherstellung.
 

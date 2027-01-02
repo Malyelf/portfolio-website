@@ -41,7 +41,7 @@
         <dl class="kurzfassung">
           <div><dt>Aufgabe</dt><dd>Den Fernseher ohne Sprache vom Rechner und vom Handy aus bedienen: lokal, ohne zusätzliche App auf dem Handy und ohne zusätzliche Cloud.</dd></div>
           <div><dt>Lösung</dt><dd>Eine selbst geschriebene Karte mit eigenen Bedienelementen in Home Assistant. Die Befehle laufen über die offizielle webOS-Integration, das Einschalten über Wake on LAN.</dd></div>
-          <div><dt>Ergebnis</dt><dd>Die Fernbedienung ist abgeschlossen und bereitgestellt. Aus- und Einschalten, Lautstärke, Eingänge und fünf Apps sind am Fernseher bestätigt. Auf einem echten Android-Gerät ist das Dashboard noch nicht bestätigt.</dd></div>
+          <div><dt>Ergebnis</dt><dd>Die Fernbedienung ist abgeschlossen und bereitgestellt; Grundfunktionen wie Ein- und Ausschalten, Lautstärke, Eingänge sowie fünf Apps sind am Fernseher bestätigt (Echtgerät-Test unter Android steht noch aus).</dd></div>
         </dl>
         <p class="hinweis">Adressen und Hostnamen werden auf dieser Seite nicht genannt. Stand der Angaben: Ende Oktober 2026.</p>
       </div>
@@ -71,7 +71,7 @@
         <div class="lesespalte">
           <section aria-labelledby="nutzen">
             <h2 id="nutzen">Funktionsumfang</h2>
-            <p>Das Dashboard steht im Menü von Home Assistant und lässt sich im Browser auf Mac und Android öffnen. Eine zusätzliche App auf dem Handy ist nicht nötig; die normale Anmeldung von Home Assistant bleibt aktiv.</p>
+            <p>Das Dashboard steht im Menü von Home Assistant und lässt sich im Browser auf Mac und Android direkt öffnen – ohne separate Handy-App; die reguläre Anmeldung von Home Assistant bleibt aktiv.</p>
             <ul>
               <li><strong>Fernbedienung:</strong> eigene Bedienelemente für Ein- und Ausschalten, Lautstärke, Stumm, Richtungskreuz, OK, Home, Zurück, Menü, Eingänge, Apps und Wiedergabe. Es ist keine Standard-Media-Player-Karte.</li>
               <li><strong>App-Suche:</strong> filtert 20 Apps, die der Fernseher tatsächlich meldet und anzeigt. Versteckte Systemprogramme und Platzhalter-Einträge werden nicht angeboten.</li>
@@ -103,7 +103,7 @@
             </ol>
             <ul>
               <li>Wake on LAN ist die einzige zusätzlich eingerichtete Integration. Am Router wurden keine Ports geöffnet; Router und Einstellungen des Fernsehers wurden für das Einschalten nicht geändert.</li>
-              <li>Alles läuft lokal: kein HACS, kein CDN, keine zusätzliche Cloud.</li>
+              <li>Alles läuft lokal, ohne HACS, CDN oder zusätzliche Cloud.</li>
               <li>Schnell aufeinanderfolgende Pfeiltasten werden nacheinander abgearbeitet.</li>
               <li>Home Assistant läuft als virtuelle Maschine im <a href="projekt-homelab.html">HomeLab</a>.</li>
             </ul>
@@ -185,8 +185,7 @@
           </section>
           <section aria-labelledby="einordnung">
             <h2 id="einordnung">Einordnung</h2>
-            <p>Das LG-TV-Control-Center ist ein privates Projekt für den eigenen Haushalt und zu Hause im Einsatz. Es ist kein Produkt.</p>
-            <p>Zwei weitere Projekte hängen damit zusammen:</p>
+            <p>Das Dashboard entstand für den eigenen Bedarf und greift mit zwei weiteren Heimnetz-Projekten ineinander:</p>
             <ul>
               <li><a href="projekt-sprachassistent.html">Sprachassistent als TV-Fernbedienung</a>: bedient denselben Fernseher per Sprache, ebenfalls über Home Assistant.</li>
               <li><a href="projekt-homelab.html">HomeLab</a>: Dort läuft Home Assistant als virtuelle Maschine.</li>

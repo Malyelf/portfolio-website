@@ -32,16 +32,16 @@
         <p class="zurueck"><a href="projekte.html">Zurück zur Projektübersicht</a></p>
         <p class="vorzeile">Fallstudie</p>
         <h1>HomeLab</h1>
-        <p class="lead">Proxmox, Proxmox Backup Server (PBS), virtuelle Maschinen und Container. Eigene Heimumgebung für Betrieb, Sicherung und Wiederherstellung.</p>
+        <p class="lead">Eigene Serverumgebung zu Hause für Betrieb, Sicherung und Wiederherstellung mit Proxmox und Proxmox Backup Server (PBS).</p>
         <ul class="eckdaten">
           <li>Private Heimumgebung</li>
           <li>Zum Betreiben und Lernen</li>
-          <li>Alle Systeme stehen zu Hause</li>
+          <li>Betrieb vor Ort</li>
         </ul>
         <dl class="kurzfassung">
-          <div><dt>Aufbau</dt><dd>Ein Mini-PC als Virtualisierungsserver mit Proxmox VE 9, darauf derzeit 11 virtuelle Maschinen und 5 Container; weitere kommen hinzu. Dazu ein Raspberry Pi als Steuerknoten für die KI-Aufträge. Bei einem Ausfall des Macs übernimmt zuerst ein Reserve-Container auf dem Server, der Pi ist die zweite Reserve (in Proben mit angehaltenen Lebenszeichen belegt; ein echter Ausfall wurde nicht beobachtet).</dd></div>
-          <div><dt>Sicherung</dt><dd>Zwei Wege: Proxmox Backup Server mit einem wöchentlich eingerichteten Sicherungslauf der KI-Gäste, mit Aufbewahrung und Bereinigung, und zusätzlich ein verschlüsseltes Archiv mit Aufbewahrungsregel auf einer externen Festplatte. Der Proxmox Backup Server legt neue Sicherungen seit dem 28.12.2026 clientseitig verschlüsselt ab; eine verschlüsselte Container-Sicherung wurde im Probelauf erfolgreich zurückgespielt, gestartet und wieder entfernt.</dd></div>
-          <div><dt>Wiederherstellung</dt><dd>Praktisch erprobt (Dezember 2026): ein Container, eine virtuelle Maschine und die Systemkarte des Raspberry Pi.</dd></div>
+          <div><dt>Aufbau</dt><dd>Ein Mini-PC mit Proxmox VE 9 hostet virtuelle Maschinen und Container, ergänzt durch einen Raspberry Pi als Steuerknoten.</dd></div>
+          <div><dt>Sicherung</dt><dd>Zwei getrennte Sicherungswege über einen eigenen Proxmox Backup Server sowie ein verschlüsseltes Archiv auf externer Festplatte.</dd></div>
+          <div><dt>Wiederherstellung</dt><dd>Drei isolierte Probeläufe im Dezember 2026: ein Container, eine virtuelle Maschine und die Systemkarte des Raspberry Pi.</dd></div>
         </dl>
         <p class="hinweis">Adressen und Hostnamen der Umgebung werden auf dieser Seite nicht genannt.</p>
       </div>
@@ -157,8 +157,7 @@
           </section>
           <section aria-labelledby="einordnung">
             <h2 id="einordnung">Einordnung</h2>
-            <p>Das HomeLab ist eine private Heimumgebung zum Betreiben und Lernen. Ein Teil der Systeme läuft im Dauerbetrieb; die übrigen sind Labor- und Testsysteme, die nur bei Bedarf gestartet werden.</p>
-            <p>Drei weitere Projekte nutzen diese Umgebung:</p>
+            <p>Die Umgebung dient ausschließlich dem eigenen Betrieb und Lernen und bindet drei weitere Projekte ein:</p>
             <ul>
               <li><a href="projekt-sprachassistent.html">Sprachassistent als TV-Fernbedienung</a>: ein Container für den Sprachassistenten; Home Assistant ist seine Gegenstelle.</li>
               <li><a href="projekt-ki-infrastruktur.html">KI-Agenten-Infrastruktur</a>: Steuerknoten und zweite Reserve, Arbeits- und Prüfcontainer, Reserve-Container und Staging-VM.</li>

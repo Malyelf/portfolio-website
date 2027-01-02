@@ -33,7 +33,6 @@
         <p class="vorzeile">Fallstudie</p>
         <h1>Isolierte Testumgebung für eine Fachanwendung (<span class="fest">IHK-Abschlussprojekt</span>, 03/2026)</h1>
         <ul class="eckdaten">
-          <li>Umfang: 40 Stunden</li>
           <li>Projekt im März 2026, IHK-Abschluss im Mai 2026</li>
           <li>Im Pflichtpraktikum bei IT.NRW geplant und aufgebaut</li>
           <li>Eigenständig von Anfang bis Ende umgesetzt</li>
@@ -41,9 +40,9 @@
           <li>Projektarbeit mit 90&nbsp;% bewertet</li>
         </ul>
         <dl class="kurzfassung">
-          <div><dt>Aufgabe</dt><dd>Für Tests unter realitätsnahen Bedingungen gab es keine eigenständige Umgebung.</dd></div>
-          <div><dt>Lösung</dt><dd>Eine isolierte, dokumentierte Testumgebung, die die drei relevanten Sicherheitszonen der Zielarchitektur nachbildet.</dd></div>
-          <div><dt>Ergebnis</dt><dd>Alle Projektziele erfüllt, Zeitrahmen von 40 Stunden eingehalten. Die Projektarbeit wurde mit 90&nbsp;% bewertet.</dd></div>
+          <div><dt>Aufgabe</dt><dd>Schaffung einer realitätsnahen Testmöglichkeit abseits des Produktivbetriebs.</dd></div>
+          <div><dt>Lösung</dt><dd>Aufbau einer isolierten Testumgebung mit drei Sicherheitszonen auf einem dedizierten Server unter Proxmox VE mit pfSense, Active Directory und Proxmox Backup Server.</dd></div>
+          <div><dt>Ergebnis</dt><dd>Alle Ziele erreicht; die Umgebung wurde dokumentiert, per Restore-Test geprüft und betriebsbereit übergeben.</dd></div>
         </dl>
         <p class="hinweis">Die Beschreibung enthält keine Adressen, Hostnamen und Domains und keine Namen von Personen.</p>
       </div>
@@ -208,12 +207,10 @@
           </section>
               <section aria-labelledby="ergebnis">
             <h2 id="ergebnis">Ergebnis</h2>
-            <p>Alle Projektziele erfüllt: isolierte Testumgebung mit den Zonen betriebsbereit, Dienste bereitgestellt, Zugriff, Authentifizierung, Segmentierung sowie Backup und Wiederherstellung getestet.</p>
+            <p>Alle Projektziele erfüllt: Die Testumgebung ist betriebsbereit; Dienste sind eingerichtet, und Zugriff, Authentifizierung, Segmentierung, Backup und Wiederherstellung wurden getestet.</p>
             <ul>
               <li>Keine laufenden Lizenzkosten durch Open-Source-Komponenten.</li>
-              <li>Zeitrahmen von 40 Stunden eingehalten.</li>
-              <li>Die IHK hat die Projektarbeit mit 90&nbsp;% bewertet.</li>
-              <li>Ein ungeplantes Upgrade des Hypervisors zur Netzwerkstabilität wurde im Ablauf aufgefangen.</li>
+              <li>Ein ungeplantes Upgrade des Hypervisors zur Netzwerkstabilität wurde im geplanten Zeitrahmen aufgefangen.</li>
               <li>Gewonnene Vertiefung: Virtualisierung, Netzwerksicherheit, Systemhärtung, Berechtigungsverwaltung, Datensicherung.</li>
             </ul>
           </section>

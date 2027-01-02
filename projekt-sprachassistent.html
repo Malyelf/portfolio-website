@@ -41,7 +41,7 @@
         <dl class="kurzfassung">
           <div><dt>Aufgabe</dt><dd>Ein Sprachassistent, der auf Deutsch zuhört, antwortet und einen LG-Fernseher mit webOS bedient.</dd></div>
           <div><dt>Lösung</dt><dd>Er läuft in einem Linux-Container auf einem Proxmox-Server und steuert den Fernseher über Home Assistant. Die Sprachverarbeitung übernimmt wahlweise ein Echtzeit-Sprachmodell von Google (Gemini Live) oder von OpenAI (Realtime).</dd></div>
-          <div><dt>Ergebnis</dt><dd>Der Assistent ist bei mir zu Hause im Einsatz. Er ist für den eigenen Haushalt gebaut und kein Produkt für andere.</dd></div>
+          <div><dt>Ergebnis</dt><dd>Bedient den Fernseher und beantwortet Fragen im Alltag – gebaut für den eigenen Haushalt, kein Produkt.</dd></div>
         </dl>
         <p class="hinweis">Noch nicht systematisch gemessene Punkte sind unten aufgeführt unter <a href="#stand">Stand und offene Punkte</a>.</p>
       </div>
@@ -211,10 +211,10 @@
               <section aria-labelledby="tests">
             <h2 id="tests">Tests</h2>
             <ul class="belege">
-              <li><strong>Über 1000</strong> automatische Tests im Sprachteil, davon 161 für die Gemini-Anbindung. Es sind Offline-Tests mit Attrappen.</li>
+              <li><strong>Automatisierte Offline-Suite</strong> Über 1000 Modultests mit Attrappen decken den Sprachteil ab, darunter 161 speziell für die Gemini-Anbindung.</li>
               <li><strong>Stiller Test am echten Gemini-Dienst</strong> Aufnahmen aus Tondateien, Ausgabe in Tondateien, Werkzeuge als Attrappen; geprüft wurden dabei auch Google-Suche, Werkzeugaufrufe und Wiederaufnahme. Das war die einzige Messung am echten Dienst.</li>
               <li><strong>Messung der Treffsicherheit</strong> OpenAI-Variante im Textmodus mit Attrappen: Mit dem kleinen Modell bestanden nach den Anpassungen 58 von 69 Äußerungen (84,1 %, vorher 48) und 89 von allen 102 Szenarien (87,3 %). Das große Modell bestand 17 von 17 Fällen einer Kernauswahl. Das Ziel von 95 % wurde mit dem kleinen Modell nicht erreicht.</li>
-              <li><strong>0 Fälle</strong> von ungefragt abgespieltem Film, erfundenen Werkzeugnamen oder geschützten Maßnahmen ohne Freigabe in allen Läufen dieser Messung.</li>
+              <li><strong>Sicherheitsbilanz</strong> In keinem Lauf der Treffsicherheitsmessung wurde ein Film ungefragt abgespielt, ein Werkzeugname erfunden oder eine geschützte Maßnahme ohne Freigabe ausgelöst.</li>
             </ul>
             <p>Für die Gemini-Variante gibt es das Auswertungswerkzeug, aber noch keine Messwerte zur Treffsicherheit.</p>
           </section>
